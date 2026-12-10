@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support — KinoGlow for macOS</title>
+  <meta name="description" content="Get help with KinoGlow for macOS: adding playlists, QR setup, EPG time offsets, Audio Passthrough, KinoGlow Pro free trial, and restoring purchases.">
+  <meta name="theme-color" content="#08080c">
+  <link rel="canonical" href="https://kinoglow.com/support">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/assets/icon-128.png" alt="KinoGlow icon" width="34" height="34">
+        <span>KinoGlow</span>
+      </a>
+      <button class="mobile-menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false" data-menu-toggle>☰</button>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" data-nav-links>
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/privacy">Privacy</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/support" aria-current="page">Support</a></li>
+          <li><a href="/press">Press Kit</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="section-kicker">Help Center</div>
+        <h1>KinoGlow Support</h1>
+        <p>Setup guides, quick troubleshooting, and subscription help for KinoGlow on macOS (Apple Silicon, macOS 14.0+).</p>
+      </div>
+    </section>
+
+    <section class="container prose">
+      <div class="disclaimer" style="margin-top:0;margin-bottom:32px;">
+        <strong>Important Notice:</strong> KinoGlow is a media player only. KinoGlow does not provide, sell, endorse, or include any TV channels, movies, series, or playlists. You must connect your own legally obtained M3U, Xtream Codes, XMLTV EPG, Plex, Jellyfin/Emby, or local/SMB media sources.
+      </div>
+
+      <h2>Quick Troubleshooting</h2>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How do I add a playlist or media server?</summary>
+          <div class="faq-body">
+            <ol>
+              <li>Open KinoGlow (or go to <strong>Profile Hub → Switch Playlist → New Playlist</strong>).</li>
+              <li>Choose <strong>Xtream Codes</strong>, <strong>M3U URL</strong>, <strong>Local M3U File</strong>, <strong>Plex</strong>, <strong>Jellyfin / Emby</strong>, or <strong>Local / SMB Folder</strong>.</li>
+              <li>Tip: Scan the built-in <strong>QR code</strong> with your phone on the same Wi-Fi network to paste long server URLs effortlessly without typing.</li>
+            </ol>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>A stream won't play over HTTPS with a custom or self-signed certificate</summary>
+          <div class="faq-body">
+            <p>Enable <em>Allow self-signed HTTPS certificates</em> under <strong>App Settings → Network &amp; Buffer</strong>. For local NAS/Plex/Jellyfin servers on your LAN, verify that macOS Local Network permission is granted for KinoGlow in <strong>System Settings → Privacy &amp; Security → Local Network</strong>.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>EPG (TV Guide) times are shifted or channels aren't matched</summary>
+          <div class="faq-body">
+            <p>Adjust the global or per-channel EPG time offset under <strong>App Settings → TV Guide &amp; DVR</strong>. You can also run the built-in <strong>Fuzzy EPG Auto-Matcher</strong> to pair channels with XMLTV program entries automatically.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Audio is out of sync or I want Surround Sound Passthrough</summary>
+          <div class="faq-body">
+            <p>Adjust <strong>Audio Delay</strong>, <strong>Volume Boost</strong>, <strong>Night Mode</strong>, or enable <strong>Audio Passthrough (AC3 / E-AC3 / DTS / TrueHD)</strong> under <strong>App Settings → Audio</strong> or directly inside the Cinema Player Options menu.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>How do the 7-Day Free Trial, KinoGlow Pro &amp; Restore Purchases work?</summary>
+          <div class="faq-body">
+            <ul>
+              <li>New downloads include a <strong>7-day free trial</strong> with full features and no payment required upfront.</li>
+              <li>After 7 days, unlock <strong>KinoGlow Pro Monthly</strong>, <strong>KinoGlow Pro Yearly</strong>, or <strong>KinoGlow Pro Lifetime</strong> (one-time purchase with Apple Family Sharing).</li>
+              <li>Reinstalled macOS or switched Macs? Open <strong>App Settings → General → KinoGlow Pro → Restore</strong>.</li>
+              <li>Manage or cancel a subscription anytime in <strong>System Settings → Apple Account → Media &amp; Purchases → Subscriptions</strong>.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>Where are live and scheduled DVR recordings saved?</summary>
+          <div class="faq-body">
+            <p>By default, recordings are saved directly into <code>~/Movies/KinoGlow Recordings</code> via the in-process recording engine. You can also select a custom user-approved folder using macOS security-scoped bookmarks.</p>
+          </div>
+        </details>
+      </div>
+
+      <h2>Contact Support</h2>
+      <p>Still need help or want to report a bug? Email our support team directly and include your <strong>macOS version</strong>, <strong>KinoGlow version</strong> (from <em>About KinoGlow</em>), and brief steps to reproduce:</p>
+      <p style="margin-top:20px;">
+        <a class="btn btn-primary" href="mailto:support@kinoglow.com?subject=KinoGlow%20macOS%20Support" style="text-decoration:none;">Email support@kinoglow.com</a>
+      </p>
+
+      <h2>Security &amp; Privacy Inquiries</h2>
+      <ul>
+        <li>Privacy questions: <a href="mailto:privacy@kinoglow.com">privacy@kinoglow.com</a> (see our <a href="/privacy">Privacy Policy</a>)</li>
+        <li>Responsible security disclosure: <a href="mailto:security@kinoglow.com">security@kinoglow.com</a> (<a href="/.well-known/security.txt">security.txt</a>)</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--ink);">KinoGlow</strong> — Native macOS Media &amp; IPTV Center<br>
+        <span>© 2026 KinoGlow. All rights reserved.</span>
+      </div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/press">Press Kit</a>
+        <a href="mailto:support@kinoglow.com">support@kinoglow.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/main.js" defer></script>
+</body>
+</html>

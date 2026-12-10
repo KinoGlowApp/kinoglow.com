@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — KinoGlow for macOS</title>
+  <meta name="description" content="KinoGlow Privacy Policy: zero analytics, zero trackers, zero KinoGlow servers, Apple Keychain credential protection, and optional iCloud Private Database sync.">
+  <meta name="theme-color" content="#08080c">
+  <link rel="canonical" href="https://kinoglow.com/privacy">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/assets/icon-128.png" alt="KinoGlow icon" width="34" height="34">
+        <span>KinoGlow</span>
+      </a>
+      <button class="mobile-menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false" data-menu-toggle>☰</button>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" data-nav-links>
+          <li><a href="/#features">Features</a></li>
+          <li><a href="/privacy" aria-current="page">Privacy</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/support">Support</a></li>
+          <li><a href="/press">Press Kit</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <div class="section-kicker">Privacy First</div>
+        <h1>KinoGlow Privacy Policy</h1>
+        <p><strong>Effective Date:</strong> December 10, 2026 &nbsp;•&nbsp; <strong>Applies to:</strong> KinoGlow for macOS (<code>com.kinoglow.mac</code>) and <code>kinoglow.com</code></p>
+      </div>
+    </section>
+
+    <section class="container prose">
+      <h2>1. Zero Tracking &amp; Privacy First (KinoGlow App)</h2>
+      <p>KinoGlow is built with strict privacy by design:</p>
+      <ul>
+        <li><strong>No analytics, no telemetry, no crash trackers, and no third-party advertising SDKs.</strong></li>
+        <li><strong>No KinoGlow servers:</strong> KinoGlow does not operate any central account or media server. Your playlists, channel lists, profiles, favorites, PIN hashes, and watch history stay locally on your Mac.</li>
+      </ul>
+
+      <h2>2. Credentials &amp; Local Storage</h2>
+      <ul>
+        <li>Passwords, API tokens (Xtream Codes, Plex, Jellyfin/Emby, SMB, TMDB, OpenSubtitles), and playlist secrets are stored exclusively in <strong>Apple Keychain</strong> (Data Protection Keychain on Mac App Store builds).</li>
+        <li>Local catalog databases (<code>SQLite</code>) redact embedded URL passwords and sensitive HTTP authorization headers prior to writing to disk.</li>
+        <li>Exported backup snapshots automatically redact playlist credentials and TMDB API keys.</li>
+      </ul>
+
+      <h2>3. Optional iCloud Sync (CloudKit Private Database)</h2>
+      <ul>
+        <li>If you explicitly opt in to <strong>iCloud Sync</strong>, KinoGlow stores a secret-redacted snapshot of your profiles, favorites, and watch progress inside your personal <strong>Apple iCloud Private Database</strong> (<code>iCloud.com.kinoglow.sync</code>).</li>
+        <li>KinoGlow developers have zero access to your Private Database, and playlist passwords or tokens are never uploaded to iCloud.</li>
+      </ul>
+
+      <h2>4. Direct Connections to Your Own Services</h2>
+      <p>When you configure your own media sources or optional API keys, KinoGlow connects directly from your Mac to:</p>
+      <ul>
+        <li>Your user-supplied IPTV / M3U / Xtream Codes / XMLTV / Plex / Jellyfin / Emby / SMB NAS servers.</li>
+        <li>Optional metadata and subtitle providers (TMDB, TVMaze, OpenSubtitles) only when enabled by you.</li>
+        <li>Local network devices discovered via Bonjour (AirPlay, Google Cast, SMB) and the temporary local QR setup web server (active only while the <em>Add Playlist</em> sheet is open on your LAN).</li>
+      </ul>
+
+      <h2>5. Purchases &amp; Subscriptions</h2>
+      <p>In-app purchases and subscriptions (<code>KinoGlow Pro Monthly</code>, <code>KinoGlow Pro Yearly</code>, and <code>KinoGlow Pro Lifetime</code>) are processed exclusively by <strong>Apple</strong> via <strong>StoreKit 2</strong>. KinoGlow never receives, processes, or stores your payment details.</p>
+
+      <h2>6. Website Analytics (<code>kinoglow.com</code>)</h2>
+      <p>This informational website uses privacy-first <strong>Cloudflare Web Analytics</strong> solely to measure aggregated page views and site performance. It uses no cookies, no local storage tracking, no cross-site fingerprinting, and collects no personally identifiable information.</p>
+
+      <h2>7. Contact</h2>
+      <p>For any privacy questions or requests, contact us at <a href="mailto:privacy@kinoglow.com">privacy@kinoglow.com</a> or visit our <a href="/support">Support page</a>.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--ink);">KinoGlow</strong> — Native macOS Media &amp; IPTV Center<br>
+        <span>© 2026 KinoGlow. All rights reserved.</span>
+      </div>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/support">Support</a>
+        <a href="/press">Press Kit</a>
+        <a href="mailto:privacy@kinoglow.com">privacy@kinoglow.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/main.js" defer></script>
+</body>
+</html>

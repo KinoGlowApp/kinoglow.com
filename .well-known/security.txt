@@ -1,0 +1,4 @@
+Contact: mailto:security@kinoglow.com
+Preferred-Languages: en, nl
+Canonical: https://kinoglow.com/.well-known/security.txt
+Expires: 2028-12-10T23:59:59.000Z

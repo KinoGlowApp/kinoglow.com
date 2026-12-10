@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KinoGlow — Native macOS Cinema IPTV &amp; Media Center</title>
+  <meta name="description" content="KinoGlow is a fast, native cinema-grade IPTV and media center built for Apple Silicon Macs with Metal 4K HDR playback, TV Guide, DVR, Multi-Screen, AirPlay, and strict zero-tracking privacy.">
+  <meta name="theme-color" content="#08080c">
+  <link rel="canonical" href="https://kinoglow.com/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kinoglow.com/">
+  <meta property="og:title" content="KinoGlow — Native macOS Cinema IPTV &amp; Media Center">
+  <meta property="og:description" content="Crafted natively for Apple Silicon Macs with Metal 4K HDR playback, TV Guide, Live Timeshift, Series-Link DVR, Multi-Screen, and zero tracking.">
+  <meta property="og:image" content="https://kinoglow.com/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KinoGlow — Native macOS Cinema IPTV &amp; Media Center">
+  <meta name="twitter:description" content="Native Apple Silicon media center for Xtream Codes, M3U, XMLTV, Plex, Jellyfin &amp; SMB NAS.">
+  <meta name="twitter:image" content="https://kinoglow.com/assets/og-image.jpg">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="128x128" href="/assets/icon-128.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/assets/icon-128.png" alt="KinoGlow icon" width="34" height="34">
+        <span>KinoGlow</span>
+      </a>
+      <button class="mobile-menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false" data-menu-toggle>☰</button>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" data-nav-links>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#privacy">Privacy</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="/support">Support</a></li>
+          <li><a href="/press">Press Kit</a></li>
+          <li><a class="nav-cta" href="#pricing">Try Free 7 Days</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-icon-wrap">
+          <div class="hero-icon-glow" aria-hidden="true"></div>
+          <img class="hero-icon" src="/assets/icon-256.png" alt="KinoGlow macOS App Icon" width="112" height="112">
+        </div>
+        <div>
+          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Native macOS 14+ • Apple Silicon</span>
+        </div>
+        <h1>Your media, illuminated with <span class="gradient-text">cinema clarity.</span></h1>
+        <p class="hero-sub">
+          KinoGlow is a ground-up native macOS IPTV &amp; media center powered by SwiftUI, Metal, and hardware VideoToolbox 4K HDR decoding. Connect your own playlists, TV Guides, Plex, Jellyfin, or NAS libraries in seconds.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#pricing">
+            <span>Mac App Store — Coming Soon</span>
+          </a>
+          <a class="btn btn-secondary" href="#features">
+            <span>Explore Features</span>
+          </a>
+        </div>
+        <p class="hero-meta">7-day full free trial, no payment upfront • Zero ads, zero trackers • macOS 14 Sonoma &amp; later</p>
+      </div>
+    </section>
+
+    <!-- Interactive macOS Preview -->
+    <section class="showcase-section" aria-label="KinoGlow interface preview">
+      <div class="container">
+        <div class="mac-window" data-mac-window>
+          <div class="mac-titlebar">
+            <div class="traffic-lights" aria-hidden="true">
+              <span class="tl-red"></span>
+              <span class="tl-yellow"></span>
+              <span class="tl-green"></span>
+            </div>
+            <div class="mac-titlebar-label">KinoGlow — Cinema Player &amp; TV Guide</div>
+            <div class="mac-badge" data-theme-name>KinoGlow</div>
+          </div>
+          <div class="mac-body">
+            <aside class="mac-sidebar" aria-hidden="true">
+              <div class="sidebar-heading">Library</div>
+              <div class="sidebar-item active"><span>Live TV</span><span class="sidebar-pill">4K</span></div>
+              <div class="sidebar-item"><span>TV Guide (EPG)</span><span class="sidebar-pill">SQLite</span></div>
+              <div class="sidebar-item"><span>Movies &amp; Series</span></div>
+              <div class="sidebar-item"><span>Recordings &amp; DVR</span></div>
+              <div class="sidebar-heading">Sources</div>
+              <div class="sidebar-item"><span>Xtream &amp; M3U</span></div>
+              <div class="sidebar-item"><span>Plex / Jellyfin</span></div>
+              <div class="sidebar-item"><span>Local &amp; SMB NAS</span></div>
+            </aside>
+            <div class="mac-main">
+              <div class="player-stage">
+                <div class="player-top">
+                  <span class="live-chip"><span class="live-dot"></span> Live • Timeshift 60m</span>
+                  <div class="codec-tags">
+                    <span class="codec-tag">Metal gpu-next</span>
+                    <span class="codec-tag">VideoToolbox HDR</span>
+                    <span class="codec-tag">AC3 Passthrough</span>
+                  </div>
+                </div>
+                <div class="player-info">
+                  <h3>Cinema HUD • Multi-Screen 2×2 • Floating PiP</h3>
+                  <p>Hardware-accelerated 4K HDR playback with instant reconnect, subtitle sync, Skip Intro, and 1-click AirPlay or Google Cast.</p>
+                  <div class="progress-track"><div class="progress-fill"></div></div>
+                </div>
+              </div>
+              <div class="epg-strip">
+                <div class="epg-card">
+                  <div class="epg-time">NOW • 20:00 – 21:30</div>
+                  <div class="epg-title">Instant FTS5 Search</div>
+                  <div class="epg-sub">⌘K across channels, EPG &amp; VOD</div>
+                </div>
+                <div class="epg-card">
+                  <div class="epg-time">CATCH-UP • DVR</div>
+                  <div class="epg-title">Series-Link Recording</div>
+                  <div class="epg-sub">Scheduled &amp; live recording to Movies</div>
+                </div>
+                <div class="epg-card">
+                  <div class="epg-time">ONBOARDING</div>
+                  <div class="epg-title">QR Code Setup</div>
+                  <div class="epg-sub">Paste URLs from your phone over LAN</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Real KinoGlow Theme Switcher -->
+        <div class="theme-picker" role="group" aria-label="Preview KinoGlow themes">
+          <span class="theme-picker-label">Preview profile themes:</span>
+          <button class="theme-dot-btn active" type="button" data-theme-btn data-label="KinoGlow" data-c1="#FFB238" data-c2="#FF5E7E">
+            <span class="theme-swatch" style="background:linear-gradient(135deg,#FFB238,#FF5E7E)"></span>KinoGlow
+          </button>
+          <button class="theme-dot-btn" type="button" data-theme-btn data-label="Obsidian Aurora" data-c1="#22D3EE" data-c2="#7C3AED">
+            <span class="theme-swatch" style="background:linear-gradient(135deg,#22D3EE,#7C3AED)"></span>Obsidian Aurora
+          </button>
+          <button class="theme-dot-btn" type="button" data-theme-btn data-label="Crimson Velvet" data-c1="#E11D48" data-c2="#9F1239">
+            <span class="theme-swatch" style="background:linear-gradient(135deg,#E11D48,#9F1239)"></span>Crimson Velvet
+          </button>
+          <button class="theme-dot-btn" type="button" data-theme-btn data-label="Cobalt Prism" data-c1="#3B82F6" data-c2="#38BDF8">
+            <span class="theme-swatch" style="background:linear-gradient(135deg,#3B82F6,#38BDF8)"></span>Cobalt Prism
+          </button>
+          <button class="theme-dot-btn" type="button" data-theme-btn data-label="Emerald Pulse" data-c1="#10B981" data-c2="#06B6D4">
+            <span class="theme-swatch" style="background:linear-gradient(135deg,#10B981,#06B6D4)"></span>Emerald Pulse
+          </button>
+          <button class="theme-dot-btn" type="button" data-theme-btn data-label="Amethyst Mist" data-c1="#A855F7" data-c2="#6366F1">
+            <span class="theme-swatch" style="background:linear-gradient(135deg,#A855F7,#6366F1)"></span>Amethyst Mist
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Engineered for macOS</div>
+          <h2>Everything a modern media center should be — with zero bloat.</h2>
+          <p>Built from scratch in Swift and SwiftUI. No Electron wrappers, no Homebrew dependencies, no compromises.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card span-2">
+            <div class="card-icon" aria-hidden="true">▶</div>
+            <h3>In-Process Metal &amp; VideoToolbox 4K HDR Engine</h3>
+            <p>Self-contained LGPL MPVKit pipeline paired with native AVFoundation AirPlay handoff. Enjoy whisper-quiet Apple Silicon hardware decoding, automatic Live TV reconnect with backoff, subtitle delay &amp; styling, deinterlacing, and 1-click Skip Intro / Next Episode pills.</p>
+            <div class="pill-list">
+              <span class="pill">4K / HDR</span>
+              <span class="pill">Multi-Screen 2×2 Quad</span>
+              <span class="pill">Floating PiP &amp; MiniPlayer</span>
+              <span class="pill">Menu Bar Controller</span>
+            </div>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-icon" aria-hidden="true">▤</div>
+            <h3>TV Guide, Catch-Up &amp; DVR</h3>
+            <p>Cold-start SQLite EPG timeline with Fuzzy EPG Auto-Matcher, per-channel offsets, catch-up replay, 15–120 min live Timeshift buffer, scheduled recordings, and Series-Link DVR.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-icon" aria-hidden="true">◎</div>
+            <h3>All Your Sources, One Hub</h3>
+            <p>Connect Xtream Codes API, remote &amp; local M3U/M3U8 playlists, XMLTV guides, Plex, Jellyfin/Emby, or local &amp; SMB NAS folders — plus instant LAN QR code onboarding from your phone.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-icon" aria-hidden="true">♪</div>
+            <h3>Cinema Audio &amp; Casting</h3>
+            <p>Native AirPlay routing plus a built-in pure-Swift Google Cast v2 sender via Bonjour. Unlock Audio Passthrough (AC3, E-AC3, DTS, TrueHD), Night Mode, and Volume Boost.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-icon" aria-hidden="true">✦</div>
+            <h3>Profiles, Search &amp; 6 Languages</h3>
+            <p>Instant SQLite FTS5 search (⌘K) across tens of thousands of titles. Multi-user profiles with custom themes, Kids PIN lock, optional TMDB artwork, and optional iCloud Private sync.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="section" id="privacy">
+      <div class="container">
+        <div class="privacy-banner">
+          <div>
+            <div class="section-kicker">Privacy by Architecture</div>
+            <h2>Zero trackers. Zero KinoGlow servers. Your credentials never leave your Mac.</h2>
+            <p>KinoGlow runs inside macOS App Sandbox and Hardened Runtime with zero analytics SDKs and zero ads. Read our plain-English privacy commitment anytime.</p>
+            <a class="btn btn-secondary" href="/privacy">Read Privacy Policy →</a>
+          </div>
+          <ul class="check-list">
+            <li>
+              <span class="check-badge" aria-hidden="true">✓</span>
+              <span><strong>Apple Keychain Protection:</strong> Playlist passwords, Xtream credentials, Plex/Jellyfin tokens, and API keys are encrypted in Apple Data Protection Keychain.</span>
+            </li>
+            <li>
+              <span class="check-badge" aria-hidden="true">✓</span>
+              <span><strong>Private iCloud Sync Only:</strong> Optional sync uses your personal Apple CloudKit Private Database — inaccessible to KinoGlow developers, with secrets redacted.</span>
+            </li>
+            <li>
+              <span class="check-badge" aria-hidden="true">✓</span>
+              <span><strong>App Sandbox + Hardened Runtime:</strong> Zero JIT exceptions, bundled Apple Privacy Manifest, and direct Mac-to-server connections only.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Simple Pricing</div>
+          <h2>Try every feature free for 7 days.</h2>
+          <p>Download free with no credit card or payment required upfront. Continue with flexible monthly, annual, or one-time Lifetime access via Apple StoreKit 2.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card">
+            <h3>KinoGlow Pro Monthly</h3>
+            <div class="price-amount">€2.49 <span>/ month</span></div>
+            <p class="price-desc">Flexible monthly subscription, cancel anytime in macOS System Settings.</p>
+            <ul class="price-features">
+              <li>All KinoGlow Pro features</li>
+              <li>Multi-Screen 2×2, DVR &amp; Timeshift</li>
+              <li>Audio Passthrough &amp; Profiles</li>
+              <li>Optional iCloud Private Sync</li>
+            </ul>
+          </article>
+
+          <article class="price-card featured">
+            <span class="price-tag">One-Time Unlock</span>
+            <h3>KinoGlow Pro Lifetime</h3>
+            <div class="price-amount">€29.99 <span>once</span></div>
+            <p class="price-desc">Pay once, own KinoGlow Pro forever — with Apple Family Sharing included.</p>
+            <ul class="price-features">
+              <li>Everything in KinoGlow Pro</li>
+              <li>Apple Family Sharing enabled</li>
+              <li>No recurring subscription</li>
+              <li>Processed securely by Apple</li>
+            </ul>
+          </article>
+
+          <article class="price-card">
+            <h3>KinoGlow Pro Yearly</h3>
+            <div class="price-amount">€19.99 <span>/ year</span></div>
+            <p class="price-desc">Save over 30% compared to monthly billing with one annual renewal.</p>
+            <ul class="price-features">
+              <li>All KinoGlow Pro features</li>
+              <li>Multi-Screen 2×2, DVR &amp; Timeshift</li>
+              <li>Audio Passthrough &amp; Profiles</li>
+              <li>Cancel anytime via Apple Account</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="trial-note">Prices shown in EUR; local Mac App Store pricing may vary by region.</p>
+      </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section class="section" aria-label="Platform roadmap">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Roadmap</div>
+          <h2>Starting rock-solid on macOS, expanding across your screens.</h2>
+          <p>Built on a modular Swift core (<code>KinoGlowCore</code>) designed to scale cleanly beyond the Mac.</p>
+        </div>
+
+        <div class="roadmap-grid">
+          <div class="roadmap-item current">
+            <span class="roadmap-status">Launching First • v1.0</span>
+            <h3>macOS (Apple Silicon)</h3>
+            <p>macOS 14 Sonoma &amp; later via Mac App Store. Full native SwiftUI, Metal, DVR &amp; Quad View.</p>
+          </div>
+          <div class="roadmap-item">
+            <span class="roadmap-status">Next Up</span>
+            <h3>iOS &amp; iPadOS</h3>
+            <p>Shared Swift core and iCloud Private sync for seamless watching on iPhone and iPad.</p>
+          </div>
+          <div class="roadmap-item">
+            <span class="roadmap-status">Planned</span>
+            <h3>Apple TV (tvOS)</h3>
+            <p>Living-room cinema interface built for Siri Remote and surround-sound setups.</p>
+          </div>
+          <div class="roadmap-item">
+            <span class="roadmap-status">Planned</span>
+            <h3>Android &amp; Google TV</h3>
+            <p>Expanding KinoGlow's clean cinema experience to big-screen Android TV devices.</p>
+          </div>
+        </div>
+
+        <div class="disclaimer">
+          <strong>Important Disclaimer:</strong> KinoGlow is a media player only. KinoGlow does not provide, sell, endorse, or include any TV channels, movies, series, or playlists. You must connect your own legally obtained M3U, Xtream Codes, XMLTV EPG, Plex, Jellyfin/Emby, or local/SMB media sources.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--ink);">KinoGlow</strong> — Native macOS Media &amp; IPTV Center<br>
+        <span>© 2026 KinoGlow. All rights reserved.</span>
+      </div>
+      <div class="footer-links">
+        <a href="/support">Support</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/press">Press Kit</a>
+        <a href="mailto:support@kinoglow.com">support@kinoglow.com</a>
+        <a href="/.well-known/security.txt">Security</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/main.js" defer></script>
+</body>
+</html>
