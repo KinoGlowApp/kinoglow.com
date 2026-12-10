@@ -23,7 +23,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="128x128" href="/assets/icon-128.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/styles.css?v=5">
+  <link rel="stylesheet" href="/assets/styles.css?v=6">
 </head>
 <body>
   <header class="site-header">
@@ -68,18 +68,25 @@
     <!-- Hero -->
     <section class="hero">
       <div class="container">
-        <div class="hero-icon-wrap">
+        <div class="hero-icon-wrap hero-anim-1" data-hero-emblem>
           <div class="hero-icon-glow" aria-hidden="true"></div>
-          <img class="hero-icon" src="/assets/icon-256.png" alt="KinoGlow macOS App Icon" width="108" height="108">
+          <div class="hero-pulse-ring" aria-hidden="true"></div>
+          <div class="hero-orbit-ring" aria-hidden="true"></div>
+          <div class="hero-icon-frame" data-hero-frame>
+            <img class="hero-icon" src="/assets/icon-256.png" alt="KinoGlow App Icon" width="112" height="112">
+          </div>
         </div>
         <div>
+          <div class="hero-wordmark" aria-hidden="true"><span>Kino</span><span class="hero-wordmark-glow">Glow</span></div>
+        </div>
+        <div class="hero-anim-2">
           <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> <span data-i18n="hero.eyebrow">Built for Every Screen • Launching First on Mac</span></span>
         </div>
-        <h1><span data-i18n="hero.title_pre">Your media, illuminated with </span><span class="gradient-text" data-i18n="hero.title_grad">cinema clarity.</span></h1>
-        <p class="hero-sub" data-i18n="hero.sub">
+        <h1 class="hero-anim-3"><span data-i18n="hero.title_pre">Your media, illuminated with </span><span class="gradient-text" data-i18n="hero.title_grad">cinema clarity.</span></h1>
+        <p class="hero-sub hero-anim-4" data-i18n="hero.sub">
           A fast, native media player crafted for your screens. Bring your own playlists, TV guides, Plex, Jellyfin, and local libraries together in one calm, private app.
         </p>
-        <div class="hero-actions">
+        <div class="hero-actions hero-anim-5">
           <a class="btn btn-primary" href="#pricing">
             <span data-i18n="hero.btn_primary">Coming Soon — Starting on Mac</span>
           </a>
@@ -87,7 +94,7 @@
             <span data-i18n="hero.btn_secondary">Explore Features</span>
           </a>
         </div>
-        <p class="hero-meta" data-i18n="hero.meta">7 days free with everything included • No ads, no data collected • Mac first, expanding to iPhone, iPad, Apple TV &amp; Android TV</p>
+        <p class="hero-meta hero-anim-5" data-i18n="hero.meta">7 days free with everything included • No ads, no data collected • Mac first, expanding to iPhone, iPad, Apple TV &amp; Android TV</p>
       </div>
     </section>
 
@@ -333,14 +340,14 @@
     <!-- Features -->
     <section class="section" id="features">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <div class="section-kicker" data-i18n="feat.kicker">Designed for Cinema</div>
           <h2 data-i18n="feat.title">Everything you love to watch. Nothing in your way.</h2>
           <p data-i18n="feat.sub">Built natively from the ground up — fast, whisper-quiet, and effortless from the moment you press play.</p>
         </div>
 
         <div class="bento-grid">
-          <article class="bento-card span-2">
+          <article class="bento-card spotlight-card reveal span-2" style="--delay:40ms">
             <div class="card-icon" aria-hidden="true">▶</div>
             <h3 data-i18n="feat.c1.title">Effortless 4K HDR Playback</h3>
             <p data-i18n="feat.c1.body">Smooth, cool, and ultra-responsive playback across your devices. Watch up to four live channels at once with Multi-Screen or keep a show floating in Picture-in-Picture.</p>
@@ -352,25 +359,25 @@
             </div>
           </article>
 
-          <article class="bento-card">
+          <article class="bento-card spotlight-card reveal" style="--delay:120ms">
             <div class="card-icon" aria-hidden="true">▤</div>
             <h3 data-i18n="feat.c2.title">TV Guide &amp; Recordings</h3>
             <p data-i18n="feat.c2.body">See what's on at a glance with smart guide matching. Pause and rewind live TV up to 2 hours, replay missed programs, or schedule automatic series recordings.</p>
           </article>
 
-          <article class="bento-card">
+          <article class="bento-card spotlight-card reveal" style="--delay:80ms">
             <div class="card-icon" aria-hidden="true">◎</div>
             <h3 data-i18n="feat.c3.title">All Your Sources, One Place</h3>
             <p data-i18n="feat.c3.body">Connect M3U and Xtream playlists, Plex, Jellyfin, or local and network folders in seconds — or scan a QR code with your phone to skip typing long links.</p>
           </article>
 
-          <article class="bento-card">
+          <article class="bento-card spotlight-card reveal" style="--delay:150ms">
             <div class="card-icon" aria-hidden="true">♪</div>
             <h3 data-i18n="feat.c4.title">Big-Screen Casting &amp; Sound</h3>
             <p data-i18n="feat.c4.body">Stream to your TV with AirPlay or Chromecast. Fine-tune audio sync, turn on Night Mode for late-night viewing, or send surround sound straight to your receiver.</p>
           </article>
 
-          <article class="bento-card">
+          <article class="bento-card spotlight-card reveal" style="--delay:220ms">
             <div class="card-icon" aria-hidden="true">✦</div>
             <h3 data-i18n="feat.c5.title">Profiles for the Whole Home</h3>
             <p data-i18n="feat.c5.body">Everyone gets their own favorites, watch progress, color theme, and language — with PIN-protected Kids mode, instant global search, and optional private cloud sync.</p>
@@ -382,7 +389,7 @@
     <!-- Privacy -->
     <section class="section" id="privacy">
       <div class="container">
-        <div class="privacy-banner">
+        <div class="privacy-banner spotlight-card reveal">
           <div>
             <div class="section-kicker" data-i18n="priv.kicker">Private by Design</div>
             <h2 data-i18n="priv.title">No ads. No trackers. No accounts required.</h2>
@@ -410,13 +417,13 @@
     <!-- Pricing -->
     <section class="section" id="pricing">
       <div class="container">
-        <div class="section-header">
+        <div class="section-header reveal">
           <div class="section-kicker" data-i18n="price.kicker">All or Nothing. Zero Catches.</div>
           <h2 data-i18n="price.title">Try the full app free for 7 days.</h2>
           <p data-i18n="price.sub">No tiers, no locked features, no upsells, no ads, and no data collected. Use everything free for 7 days — after that, choose how you'd like to keep using KinoGlow.</p>
         </div>
 
-        <div class="currency-bar">
+        <div class="currency-bar reveal" style="--delay:60ms">
           <div class="currency-switch" role="group" aria-label="Display currency">
             <button class="currency-btn active" type="button" data-currency-btn="USD">$ USD</button>
             <button class="currency-btn" type="button" data-currency-btn="EUR">€ EUR</button>
@@ -425,32 +432,32 @@
         </div>
 
         <div class="pricing-grid">
-          <article class="price-card">
+          <article class="price-card spotlight-card reveal" style="--delay:60ms">
             <h3 data-i18n="price.m.title">Monthly</h3>
             <div class="price-amount"><strong data-price-key="monthly">$2.49</strong> <span data-i18n="price.m.unit">/ month</span></div>
-            <p class="price-desc" data-i18n="price.m.desc">Full access to the complete app. Cancel anytime in System Settings.</p>
+            <p class="price-desc" data-i18n="price.m.desc">Full access to the complete app. Cancel anytime in your store settings.</p>
             <ul class="price-features">
               <li data-i18n="price.f1">The entire app — no locked features or tiers</li>
               <li data-i18n="price.f2">Zero ads, zero tracking, zero fine print</li>
               <li data-i18n="price.f3">All updates included</li>
-              <li data-i18n="price.f4">Cancel anytime via your Apple Account</li>
+              <li data-i18n="price.f4">Cancel anytime via your app store account</li>
             </ul>
           </article>
 
-          <article class="price-card featured">
+          <article class="price-card featured spotlight-card reveal" style="--delay:140ms">
             <span class="price-tag" data-i18n="price.l.badge">One-Time Purchase</span>
             <h3 data-i18n="price.l.title">Lifetime</h3>
             <div class="price-amount"><strong data-price-key="lifetime">$29.99</strong> <span data-i18n="price.l.unit">once</span></div>
-            <p class="price-desc" data-i18n="price.l.desc">Pay once and keep full access forever — with Apple Family Sharing included.</p>
+            <p class="price-desc" data-i18n="price.l.desc">Pay once and keep full access forever — with Family Sharing supported where available.</p>
             <ul class="price-features">
               <li data-i18n="price.f1">The entire app — no locked features or tiers</li>
               <li data-i18n="price.f2">Zero ads, zero tracking, zero fine print</li>
-              <li data-i18n="price.fl3">Apple Family Sharing included</li>
+              <li data-i18n="price.fl3">Family Sharing included where supported</li>
               <li data-i18n="price.fl4">Pay once — no recurring subscription</li>
             </ul>
           </article>
 
-          <article class="price-card">
+          <article class="price-card spotlight-card reveal" style="--delay:220ms">
             <h3 data-i18n="price.y.title">Yearly</h3>
             <div class="price-amount"><strong data-price-key="yearly">$19.99</strong> <span data-i18n="price.y.unit">/ year</span></div>
             <p class="price-desc" data-i18n="price.y.desc">Full access to the complete app and save over 30% compared to monthly.</p>
@@ -458,48 +465,48 @@
               <li data-i18n="price.f1">The entire app — no locked features or tiers</li>
               <li data-i18n="price.f2">Zero ads, zero tracking, zero fine print</li>
               <li data-i18n="price.f3">All updates included</li>
-              <li data-i18n="price.f4">Cancel anytime via your Apple Account</li>
+              <li data-i18n="price.f4">Cancel anytime via your app store account</li>
             </ul>
           </article>
         </div>
 
-        <p class="trial-note" data-i18n="price.note">Exact pricing in your local currency is shown automatically in the Mac App Store.</p>
+        <p class="trial-note reveal" data-i18n="price.note">Exact pricing in your local currency is shown automatically in your device's App Store.</p>
       </div>
     </section>
 
     <!-- Roadmap -->
     <section class="section" aria-label="Platform roadmap">
       <div class="container">
-        <div class="section-header">
-          <div class="section-kicker" data-i18n="road.kicker">Coming Next</div>
-          <h2 data-i18n="road.title">Starting on Mac. Expanding to every screen.</h2>
-          <p data-i18n="road.sub">We're perfecting KinoGlow on macOS first, then bringing the same calm cinema experience to your other devices.</p>
+        <div class="section-header reveal">
+          <div class="section-kicker" data-i18n="road.kicker">Platforms</div>
+          <h2 data-i18n="road.title">Starting on Mac. Built for every screen.</h2>
+          <p data-i18n="road.sub">We're launching on macOS first, then bringing the same calm, native cinema experience to all your devices.</p>
         </div>
 
         <div class="roadmap-grid">
-          <div class="roadmap-item current">
+          <div class="roadmap-item current spotlight-card reveal" style="--delay:40ms">
             <span class="roadmap-status" data-i18n="road.s1">Launching First</span>
             <h3>Mac</h3>
-            <p data-i18n="road.d1">macOS 14 and later on Apple Silicon via the Mac App Store.</p>
+            <p data-i18n="road.d1">Native macOS app designed for Apple Silicon.</p>
           </div>
-          <div class="roadmap-item">
+          <div class="roadmap-item spotlight-card reveal" style="--delay:110ms">
             <span class="roadmap-status" data-i18n="road.s2">Next Up</span>
             <h3>iPhone &amp; iPad</h3>
-            <p data-i18n="road.d2">Seamless watching on the go with iCloud sync for your profiles and progress.</p>
+            <p data-i18n="road.d2">Seamless watching on the go with private sync for your profiles and progress.</p>
           </div>
-          <div class="roadmap-item">
+          <div class="roadmap-item spotlight-card reveal" style="--delay:180ms">
             <span class="roadmap-status" data-i18n="road.s3">Planned</span>
             <h3>Apple TV</h3>
-            <p data-i18n="road.d3">Big-screen cinema built for Siri Remote and your living room.</p>
+            <p data-i18n="road.d3">Big-screen cinema built for the living room and remote control.</p>
           </div>
-          <div class="roadmap-item">
+          <div class="roadmap-item spotlight-card reveal" style="--delay:250ms">
             <span class="roadmap-status" data-i18n="road.s3">Planned</span>
             <h3>Android &amp; Google TV</h3>
             <p data-i18n="road.d4">Bringing KinoGlow's clean viewing experience to smart TVs.</p>
           </div>
         </div>
 
-        <div class="disclaimer" data-i18n="disclaimer">
+        <div class="disclaimer reveal" data-i18n="disclaimer">
           Important Notice: KinoGlow is a media player only. KinoGlow does not provide, sell, endorse, or include any TV channels, movies, shows, or playlists. You must connect your own legally obtained media sources.
         </div>
       </div>
@@ -522,7 +529,7 @@
     </div>
   </footer>
 
-  <script src="/assets/i18n.js?v=5" defer></script>
-  <script src="/assets/main.js?v=5" defer></script>
+  <script src="/assets/i18n.js?v=6" defer></script>
+  <script src="/assets/main.js?v=6" defer></script>
 </body>
 </html>

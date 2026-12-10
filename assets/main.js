@@ -171,12 +171,22 @@
   const quadBtn = document.querySelector("[data-quad-toggle]");
 
   let isPlaying = true;
+  let progressPct = 62;
   if (playBtn) {
     playBtn.addEventListener("click", () => {
       isPlaying = !isPlaying;
       playBtn.textContent = isPlaying ? "❚❚" : "▶";
       playBtn.setAttribute("aria-label", isPlaying ? "Pause preview" : "Play preview");
     });
+  }
+
+  // Gentle live progress ticker inside the MacBook preview player
+  if (chProgress && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    setInterval(() => {
+      if (!isPlaying) return;
+      progressPct = progressPct >= 96 ? 12 : progressPct + 0.35;
+      chProgress.style.width = `${progressPct.toFixed(1)}%`;
+    }, 900);
   }
 
   if (quadBtn && stageEl) {
@@ -196,7 +206,8 @@
       if (chTitle) chTitle.textContent = btn.dataset.title || "";
       if (chDesc) chDesc.textContent = btn.dataset.desc || "";
       if (chQuality) chQuality.textContent = btn.dataset.quality || "4K HDR";
-      if (chProgress) chProgress.style.width = btn.dataset.progress || "58%";
+      progressPct = parseFloat(btn.dataset.progress || "58") || 58;
+      if (chProgress) chProgress.style.width = `${progressPct}%`;
     });
   });
 
@@ -208,6 +219,7 @@
       if (chTitle) chTitle.textContent = el.dataset.playItem || "";
       if (chDesc) chDesc.textContent = el.dataset.playSub || "Playing in 4K HDR with surround sound.";
       if (chQuality) chQuality.textContent = el.dataset.playQuality || "4K HDR";
+      progressPct = 38;
       if (chProgress) chProgress.style.width = "38%";
     });
   });
@@ -228,13 +240,13 @@
     });
   }
 
-  // 7. Auto-detected International Currency Display (USD / EUR / GBP — zero IP/cookies)
+  // 7. Auto-detected International Currency Display (Apple App Store equalized tiers)
   const currencyBtns = document.querySelectorAll("[data-currency-btn]");
   const priceEls = document.querySelectorAll("[data-price-key]");
   const CURRENCIES = {
     USD: { monthly: "$2.49", yearly: "$19.99", lifetime: "$29.99" },
     EUR: { monthly: "€2.49", yearly: "€19.99", lifetime: "€29.99" },
-    GBP: { monthly: "£2.49", yearly: "£19.99", lifetime: "£29.99" },
+    GBP: { monthly: "£1.99", yearly: "£17.99", lifetime: "£24.99" },
   };
 
   const detectCurrency = () => {
@@ -249,11 +261,18 @@
     }
   };
 
-  const applyCurrency = (code) => {
+  const applyCurrency = (code, animate = false) => {
     const map = CURRENCIES[code] || CURRENCIES.USD;
     priceEls.forEach((el) => {
       const k = el.dataset.priceKey;
-      if (map[k]) el.textContent = map[k];
+      if (map[k]) {
+        el.textContent = map[k];
+        if (animate) {
+          el.classList.remove("price-pop");
+          void el.offsetWidth;
+          el.classList.add("price-pop");
+        }
+      }
     });
     currencyBtns.forEach((btn) => {
       btn.classList.toggle("active", btn.dataset.currencyBtn === code);
@@ -261,13 +280,58 @@
   };
 
   if (priceEls.length) {
-    applyCurrency(detectCurrency());
+    applyCurrency(detectCurrency(), false);
     currencyBtns.forEach((btn) => {
-      btn.addEventListener("click", () => applyCurrency(btn.dataset.currencyBtn));
+      btn.addEventListener("click", () => applyCurrency(btn.dataset.currencyBtn, true));
     });
   }
 
-  // 8. Click-to-copy color swatches on /press
+  // 8. Apple-style Scroll Reveals (IntersectionObserver)
+  const revealEls = document.querySelectorAll(".reveal");
+  if (revealEls.length) {
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("in-view");
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14, rootMargin: "0px 0px -40px 0px" }
+      );
+      revealEls.forEach((el) => io.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add("in-view"));
+    }
+  }
+
+  // 9. Cursor-tracking Frosted Glass Spotlight on Cards
+  document.querySelectorAll(".spotlight-card").forEach((card) => {
+    card.addEventListener("pointermove", (e) => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    });
+  });
+
+  // 10. Subtle 3D Magnetic Tilt on the Hero KinoGlow Emblem
+  const heroWrap = document.querySelector("[data-hero-emblem]");
+  const heroFrame = document.querySelector("[data-hero-frame]");
+  if (heroWrap && heroFrame && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    heroWrap.addEventListener("pointermove", (e) => {
+      const r = heroWrap.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      const y = ((e.clientY - r.top) / r.height - 0.5) * 2;
+      heroFrame.style.transform = `rotateY(${(x * 12).toFixed(1)}deg) rotateX(${(-y * 12).toFixed(1)}deg) scale(1.04)`;
+    });
+    heroWrap.addEventListener("pointerleave", () => {
+      heroFrame.style.transform = "rotateY(0deg) rotateX(0deg) scale(1)";
+    });
+  }
+
+  // 11. Click-to-copy color swatches on /press
   document.querySelectorAll("[data-copy-hex]").forEach((card) => {
     card.addEventListener("click", async () => {
       const hex = card.dataset.copyHex;

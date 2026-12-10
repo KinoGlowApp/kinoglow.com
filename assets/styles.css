@@ -48,14 +48,50 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background:
-    radial-gradient(900px 540px at 14% -4%, rgba(255, 178, 56, 0.14), transparent 62%),
-    radial-gradient(860px 560px at 88% 6%, rgba(139, 92, 246, 0.16), transparent 64%),
-    radial-gradient(760px 460px at 52% 28%, rgba(255, 94, 126, 0.08), transparent 65%),
-    var(--bg);
+  position: relative;
+  background: var(--bg);
   color: var(--ink);
   line-height: 1.6;
   overflow-x: clip;
+}
+
+/* Subtle drifting ambient cinema backdrop (Apple keynote feel) */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  width: 780px;
+  height: 780px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: -1;
+  filter: blur(110px);
+  opacity: 0.22;
+  will-change: transform;
+}
+
+body::before {
+  top: -260px;
+  left: -180px;
+  background: radial-gradient(circle, rgba(255, 178, 56, 0.52) 0%, rgba(255, 94, 126, 0.26) 48%, transparent 72%);
+  animation: ambientFloatA 18s ease-in-out infinite alternate;
+}
+
+body::after {
+  top: -160px;
+  right: -220px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.56) 0%, rgba(255, 94, 126, 0.22) 52%, transparent 72%);
+  animation: ambientFloatB 22s ease-in-out infinite alternate;
+}
+
+@keyframes ambientFloatA {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(90px, 60px, 0) scale(1.12); }
+}
+
+@keyframes ambientFloatB {
+  0% { transform: translate3d(0, 0, 0) scale(1.05); }
+  100% { transform: translate3d(-85px, 70px, 0) scale(0.95); }
 }
 
 a {
@@ -253,9 +289,9 @@ img {
   font-size: 1rem;
 }
 
-/* Hero */
+/* Hero & Signature KinoGlow Animated Emblem */
 .hero {
-  padding: 78px 0 38px;
+  padding: 78px 0 42px;
   text-align: center;
 }
 
@@ -264,27 +300,151 @@ img {
   display: inline-flex;
   justify-content: center;
   align-items: center;
-  margin-bottom: 26px;
+  width: 148px;
+  height: 148px;
+  margin-bottom: 18px;
+  perspective: 700px;
 }
 
 .hero-icon-glow {
   position: absolute;
-  width: 170px;
-  height: 170px;
+  width: 210px;
+  height: 210px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 178, 56, 0.36) 0%, rgba(255, 94, 126, 0.24) 45%, rgba(139, 92, 246, 0.18) 72%, transparent 100%);
-  filter: blur(26px);
+  background: radial-gradient(circle, rgba(255, 178, 56, 0.44) 0%, rgba(255, 94, 126, 0.30) 42%, rgba(139, 92, 246, 0.24) 70%, transparent 100%);
+  filter: blur(30px);
   z-index: 0;
+  animation: kinoHaloBreathe 5.6s ease-in-out infinite;
+}
+
+.hero-orbit-ring {
+  position: absolute;
+  inset: 2px;
+  border-radius: 36px;
+  padding: 2px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgba(255, 178, 56, 0.85) 65deg,
+    rgba(255, 94, 126, 0.85) 130deg,
+    rgba(139, 92, 246, 0.75) 195deg,
+    transparent 265deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.72;
+  animation: kinoOrbitSpin 7.5s linear infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.hero-pulse-ring {
+  position: absolute;
+  inset: 8px;
+  border-radius: 32px;
+  border: 1px solid rgba(255, 178, 56, 0.35);
+  animation: kinoPulseWave 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero-icon-frame {
+  position: relative;
+  z-index: 2;
+  width: 112px;
+  height: 112px;
+  border-radius: 26px;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.62));
+}
+
+.hero-icon-frame::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(115deg, transparent 36%, rgba(255, 255, 255, 0.32) 49%, transparent 62%);
+  transform: translateX(-110%);
+  animation: kinoGlassSheen 5.5s ease-in-out infinite;
+  pointer-events: none;
 }
 
 .hero-icon {
   position: relative;
   z-index: 1;
-  width: 108px;
-  height: 108px;
+  width: 112px;
+  height: 112px;
   border-radius: 26px;
-  filter: drop-shadow(0 20px 36px rgba(0, 0, 0, 0.55));
+  display: block;
 }
+
+.hero-wordmark {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  margin-bottom: 18px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0;
+  animation: heroRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
+}
+
+.hero-wordmark-glow {
+  background: linear-gradient(120deg, var(--gold) 0%, var(--coral) 52%, var(--violet) 100%);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientFlow 6s ease-in-out infinite;
+  filter: drop-shadow(0 0 18px rgba(255, 178, 56, 0.32));
+}
+
+@keyframes kinoHaloBreathe {
+  0%, 100% { transform: scale(0.94); opacity: 0.72; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+
+@keyframes kinoOrbitSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes kinoPulseWave {
+  0% { transform: scale(0.96); opacity: 0.62; }
+  70% { transform: scale(1.36); opacity: 0; }
+  100% { transform: scale(1.36); opacity: 0; }
+}
+
+@keyframes kinoGlassSheen {
+  0%, 62% { transform: translateX(-120%); }
+  88%, 100% { transform: translateX(120%); }
+}
+
+@keyframes gradientFlow {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.985);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.hero-anim-1 { animation: heroRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.04s both; }
+.hero-anim-2 { animation: heroRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both; }
+.hero-anim-3 { animation: heroRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both; }
+.hero-anim-4 { animation: heroRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both; }
+.hero-anim-5 { animation: heroRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.44s both; }
 
 .eyebrow {
   display: inline-flex;
@@ -307,6 +467,12 @@ img {
   border-radius: 50%;
   background: var(--gold);
   box-shadow: 0 0 10px var(--gold);
+  animation: livePulse 2.2s ease-in-out infinite;
+}
+
+@keyframes livePulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.55; }
 }
 
 .hero h1 {
@@ -319,10 +485,12 @@ img {
 }
 
 .gradient-text {
-  background: linear-gradient(120deg, var(--gold) 0%, var(--coral) 52%, var(--violet) 100%);
+  background: linear-gradient(120deg, var(--gold) 0%, var(--coral) 45%, var(--violet) 85%, var(--gold) 100%);
+  background-size: 220% 220%;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  animation: gradientFlow 7s ease-in-out infinite;
 }
 
 .hero-sub {
@@ -722,6 +890,12 @@ img {
 
 .app-panel.active {
   display: flex;
+  animation: panelFadeIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes panelFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* Live Cinema Stage */
@@ -825,6 +999,7 @@ img {
   border-radius: 50%;
   background: #ff453a;
   box-shadow: 0 0 8px #ff453a;
+  animation: livePulse 1.8s ease-in-out infinite;
 }
 
 .codec-tags {
@@ -1676,8 +1851,80 @@ img {
   color: var(--ink);
 }
 
+/* Scroll-triggered Apple Reveal Animations & Interactive Glass Spotlight */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px) scale(0.985);
+  filter: blur(4px);
+  transition:
+    opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--delay, 0ms);
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.09), transparent 58%);
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
+}
+
+.price-pop {
+  display: inline-block;
+  animation: priceMorph 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes priceMorph {
+  0% { opacity: 0.25; transform: translateY(6px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
 /* Responsive & Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after,
+  .hero-icon-glow,
+  .hero-orbit-ring,
+  .hero-pulse-ring,
+  .hero-icon-frame::after,
+  .hero-wordmark,
+  .hero-wordmark-glow,
+  .gradient-text,
+  .eyebrow-dot,
+  .live-dot,
+  .hero-anim-1,
+  .hero-anim-2,
+  .hero-anim-3,
+  .hero-anim-4,
+  .hero-anim-5 {
+    animation: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
   .macbook-stage {
     min-height: auto;
     --open: 1 !important;
