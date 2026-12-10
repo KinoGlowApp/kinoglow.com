@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Privacy Policy — KinoGlow for macOS</title>
-  <meta name="description" content="KinoGlow Privacy Policy: zero analytics, zero trackers, zero KinoGlow servers, Apple Keychain credential protection, and optional iCloud Private Database sync.">
+  <title>Privacy Policy — KinoGlow</title>
+  <meta name="description" content="KinoGlow Privacy Policy: zero tracking, zero ads, no KinoGlow servers, Apple Keychain protection, and optional private iCloud sync.">
   <meta name="theme-color" content="#08080c">
   <link rel="canonical" href="https://kinoglow.com/privacy">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
@@ -35,55 +35,54 @@
     <section class="page-hero">
       <div class="container">
         <div class="section-kicker">Privacy First</div>
-        <h1>KinoGlow Privacy Policy</h1>
-        <p><strong>Effective Date:</strong> December 10, 2026 &nbsp;•&nbsp; <strong>Applies to:</strong> KinoGlow for macOS (<code>com.kinoglow.mac</code>) and <code>kinoglow.com</code></p>
+        <h1>Privacy Policy</h1>
+        <p><strong>Effective Date:</strong> December 10, 2026 &nbsp;•&nbsp; Applies to KinoGlow for Mac and kinoglow.com</p>
       </div>
     </section>
 
     <section class="container prose">
-      <h2>1. Zero Tracking &amp; Privacy First (KinoGlow App)</h2>
-      <p>KinoGlow is built with strict privacy by design:</p>
+      <h2>1. Zero Tracking in KinoGlow</h2>
+      <p>KinoGlow is designed from day one to respect your privacy:</p>
       <ul>
-        <li><strong>No analytics, no telemetry, no crash trackers, and no third-party advertising SDKs.</strong></li>
-        <li><strong>No KinoGlow servers:</strong> KinoGlow does not operate any central account or media server. Your playlists, channel lists, profiles, favorites, PIN hashes, and watch history stay locally on your Mac.</li>
+        <li><strong>No analytics, no ads, and no tracking:</strong> We do not collect usage analytics, crash reports, or advertising identifiers.</li>
+        <li><strong>No KinoGlow servers:</strong> We do not require an account and do not store your playlists, channels, profiles, favorites, or watch history on any server we operate. Everything stays on your Mac.</li>
       </ul>
 
-      <h2>2. Credentials &amp; Local Storage</h2>
+      <h2>2. Passwords &amp; Local Data</h2>
       <ul>
-        <li>Passwords, API tokens (Xtream Codes, Plex, Jellyfin/Emby, SMB, TMDB, OpenSubtitles), and playlist secrets are stored exclusively in <strong>Apple Keychain</strong> (Data Protection Keychain on Mac App Store builds).</li>
-        <li>Local catalog databases (<code>SQLite</code>) redact embedded URL passwords and sensitive HTTP authorization headers prior to writing to disk.</li>
-        <li>Exported backup snapshots automatically redact playlist credentials and TMDB API keys.</li>
+        <li>Your playlist passwords, media server logins, and optional keys are stored securely inside <strong>Apple Keychain</strong> on your Mac.</li>
+        <li>Exported backups automatically strip passwords and private keys so your credentials stay safe.</li>
       </ul>
 
-      <h2>3. Optional iCloud Sync (CloudKit Private Database)</h2>
+      <h2>3. Optional iCloud Sync</h2>
       <ul>
-        <li>If you explicitly opt in to <strong>iCloud Sync</strong>, KinoGlow stores a secret-redacted snapshot of your profiles, favorites, and watch progress inside your personal <strong>Apple iCloud Private Database</strong> (<code>iCloud.com.kinoglow.sync</code>).</li>
-        <li>KinoGlow developers have zero access to your Private Database, and playlist passwords or tokens are never uploaded to iCloud.</li>
+        <li>If you choose to turn on <strong>iCloud Sync</strong>, your profiles, favorites, and watch progress sync through your own private <strong>Apple iCloud</strong> account.</li>
+        <li>KinoGlow developers cannot view or access your iCloud data, and playlist passwords are never uploaded to iCloud.</li>
       </ul>
 
-      <h2>4. Direct Connections to Your Own Services</h2>
-      <p>When you configure your own media sources or optional API keys, KinoGlow connects directly from your Mac to:</p>
+      <h2>4. Direct Connections to Your Sources</h2>
+      <p>Your Mac connects directly to the services you configure — never through KinoGlow:</p>
       <ul>
-        <li>Your user-supplied IPTV / M3U / Xtream Codes / XMLTV / Plex / Jellyfin / Emby / SMB NAS servers.</li>
-        <li>Optional metadata and subtitle providers (TMDB, TVMaze, OpenSubtitles) only when enabled by you.</li>
-        <li>Local network devices discovered via Bonjour (AirPlay, Google Cast, SMB) and the temporary local QR setup web server (active only while the <em>Add Playlist</em> sheet is open on your LAN).</li>
+        <li>Your own playlists, TV guide links, Plex, Jellyfin/Emby, or local network folders.</li>
+        <li>Optional artwork and subtitle services (such as TMDB or OpenSubtitles) only if you turn them on.</li>
+        <li>Devices on your home Wi-Fi for AirPlay, Chromecast, and optional QR code setup from your phone.</li>
       </ul>
 
       <h2>5. Purchases &amp; Subscriptions</h2>
-      <p>In-app purchases and subscriptions (<code>KinoGlow Pro Monthly</code>, <code>KinoGlow Pro Yearly</code>, and <code>KinoGlow Pro Lifetime</code>) are processed exclusively by <strong>Apple</strong> via <strong>StoreKit 2</strong>. KinoGlow never receives, processes, or stores your payment details.</p>
+      <p>All purchases and subscriptions are handled directly by <strong>Apple</strong> through the Mac App Store. KinoGlow never sees or stores your payment details.</p>
 
-      <h2>6. Website Analytics (<code>kinoglow.com</code>)</h2>
-      <p>This informational website uses privacy-first <strong>Cloudflare Web Analytics</strong> solely to measure aggregated page views and site performance. It uses no cookies, no local storage tracking, no cross-site fingerprinting, and collects no personally identifiable information.</p>
+      <h2>6. Website Visits (<code>kinoglow.com</code>)</h2>
+      <p>This website uses cookie-free Cloudflare Web Analytics solely to see aggregate page views and loading speed. No cookies, no cross-site tracking, and no personal data are collected.</p>
 
       <h2>7. Contact</h2>
-      <p>For any privacy questions or requests, contact us at <a href="mailto:privacy@kinoglow.com">privacy@kinoglow.com</a> or visit our <a href="/support">Support page</a>.</p>
+      <p>Have a privacy question? Reach out anytime at <a href="mailto:privacy@kinoglow.com">privacy@kinoglow.com</a> or visit <a href="/support">Support</a>.</p>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong style="color:var(--ink);">KinoGlow</strong> — Native macOS Media &amp; IPTV Center<br>
+        <strong style="color:var(--ink);">KinoGlow</strong> — Cinema Media &amp; Live TV for Mac<br>
         <span>© 2026 KinoGlow. All rights reserved.</span>
       </div>
       <div class="footer-links">
