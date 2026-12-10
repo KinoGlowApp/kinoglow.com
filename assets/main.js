@@ -1,4 +1,4 @@
-// KinoGlow Website — Scroll-opening MacBook Pro + Interactive KinoGlow App Preview
+// KinoGlow Website — Natural Scroll-Opening MacBook Pro + Interactive Preview + 6-Language Switcher
 (() => {
   // 1. Mobile nav toggle
   const menuBtn = document.querySelector("[data-menu-toggle]");
@@ -11,14 +11,96 @@
     });
   }
 
-  // 2. Scroll-driven 3D MacBook Pro lid opening
+  // 2. 6-Language Globe Switcher (EN, NL, DE, FR, ES, IT — zero cookies/localStorage)
+  const dict = window.KINOGLOW_I18N || {};
+  const supported = Object.keys(dict);
+  const langBtn = document.querySelector("[data-lang-btn]");
+  const langMenu = document.querySelector("[data-lang-menu]");
+  const langCodeEl = document.querySelector("[data-lang-code]");
+  const langOptions = document.querySelectorAll("[data-lang-choice]");
+
+  const detectInitialLang = () => {
+    const params = new URLSearchParams(window.location.search);
+    const fromQuery = (params.get("lang") || "").toLowerCase().slice(0, 2);
+    if (supported.includes(fromQuery)) return fromQuery;
+    const navLang = (navigator.language || "en").toLowerCase().slice(0, 2);
+    if (supported.includes(navLang)) return navLang;
+    return "en";
+  };
+
+  const applyLanguage = (lang, updateURL = false) => {
+    const t = dict[lang] || dict.en;
+    if (!t) return;
+    document.documentElement.lang = lang;
+    if (langCodeEl) langCodeEl.textContent = t.code || lang.toUpperCase();
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.dataset.i18n;
+      if (t[key]) el.textContent = t[key];
+    });
+
+    langOptions.forEach((opt) => {
+      opt.classList.toggle("active", opt.dataset.langChoice === lang);
+    });
+
+    // Preserve ?lang= across internal navigation links without using cookies/localStorage
+    document.querySelectorAll('a[href^="/"]').forEach((a) => {
+      const raw = a.getAttribute("href");
+      if (!raw || raw.startsWith("/assets/") || raw.startsWith("/.well-known/")) return;
+      const url = new URL(raw, window.location.origin);
+      if (lang === "en") url.searchParams.delete("lang");
+      else url.searchParams.set("lang", lang);
+      a.setAttribute("href", url.pathname + url.search + url.hash);
+    });
+
+    if (updateURL && window.history && window.history.replaceState) {
+      const url = new URL(window.location.href);
+      if (lang === "en") url.searchParams.delete("lang");
+      else url.searchParams.set("lang", lang);
+      window.history.replaceState({}, "", url.pathname + url.search + url.hash);
+    }
+  };
+
+  if (supported.length) {
+    applyLanguage(detectInitialLang(), false);
+  }
+
+  if (langBtn && langMenu) {
+    const closeMenu = () => {
+      langMenu.classList.remove("open");
+      langBtn.setAttribute("aria-expanded", "false");
+    };
+
+    langBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const open = langMenu.classList.toggle("open");
+      langBtn.setAttribute("aria-expanded", String(open));
+    });
+
+    langOptions.forEach((opt) => {
+      opt.addEventListener("click", () => {
+        applyLanguage(opt.dataset.langChoice, true);
+        closeMenu();
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      if (!langMenu.contains(e.target) && !langBtn.contains(e.target)) closeMenu();
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeMenu();
+    });
+  }
+
+  // 3. Natural Scroll-Driven 3D MacBook Pro Opening (zero sticky scroll trap)
   const stage = document.querySelector("[data-macbook-stage]");
   const scrollHint = document.querySelector("[data-open-now]");
   if (stage) {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const isSmall = () => window.innerWidth <= 720;
 
-    let current = prefersReduced || isSmall() ? 1 : 0.14;
+    let current = prefersReduced || isSmall() ? 1 : 0.16;
     let target = current;
     let rafId = null;
 
@@ -28,11 +110,11 @@
       if (prefersReduced || isSmall()) return 1;
       const rect = stage.getBoundingClientRect();
       const vh = window.innerHeight || 800;
-      // Starts gently ajar as it enters view, fully open by the time it pins
-      const start = vh * 0.72;
-      const end = 120;
+      // Opens smoothly as the MacBook enters from the bottom and reaches 100% open at comfortable reading position
+      const start = vh * 0.86;
+      const end = vh * 0.22;
       const raw = (start - rect.top) / (start - end);
-      const clamped = Math.max(0.08, Math.min(1, raw));
+      const clamped = Math.max(0.12, Math.min(1, raw));
       return easeOutCubic(clamped);
     };
 
@@ -44,7 +126,7 @@
         rafId = null;
         return;
       }
-      current += diff * 0.16;
+      current += diff * 0.18;
       stage.style.setProperty("--open", current.toFixed(4));
       rafId = requestAnimationFrame(tick);
     };
@@ -61,13 +143,13 @@
 
     if (scrollHint) {
       scrollHint.addEventListener("click", () => {
-        const y = stage.getBoundingClientRect().top + window.scrollY - 96;
+        const y = stage.getBoundingClientRect().top + window.scrollY - Math.round((window.innerHeight || 800) * 0.16);
         window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
       });
     }
   }
 
-  // 3. Interactive KinoGlow Sidebar Tabs
+  // 4. Interactive KinoGlow Sidebar Tabs
   const tabs = document.querySelectorAll("[data-app-tab]");
   const panels = document.querySelectorAll("[data-app-panel]");
   const activateTab = (name) => {
@@ -78,7 +160,7 @@
     tab.addEventListener("click", () => activateTab(tab.dataset.appTab));
   });
 
-  // 4. Interactive Channel Switcher + Play/Pause + 2x2 Multi-Screen
+  // 5. Interactive Channel Switcher + Play/Pause + 2x2 Multi-Screen
   const stageEl = document.querySelector("[data-cinema-canvas]");
   const chTitle = document.querySelector("[data-ch-title]");
   const chDesc = document.querySelector("[data-ch-desc]");
@@ -118,7 +200,6 @@
     });
   });
 
-  // Clicking a Movie or Guide slot jumps into the Live Cinema stage
   document.querySelectorAll("[data-play-item]").forEach((el) => {
     el.addEventListener("click", () => {
       activateTab("live");
@@ -131,7 +212,7 @@
     });
   });
 
-  // 5. Interactive KinoGlow Color Theme Switcher
+  // 6. Interactive KinoGlow Color Theme Switcher
   const themeButtons = document.querySelectorAll("[data-theme-btn]");
   const macStage = document.querySelector("[data-macbook-stage]");
   const badgeEl = document.querySelector("[data-theme-name]");
@@ -147,7 +228,7 @@
     });
   }
 
-  // 6. Click-to-copy color swatches on /press
+  // 7. Click-to-copy color swatches on /press
   document.querySelectorAll("[data-copy-hex]").forEach((card) => {
     card.addEventListener("click", async () => {
       const hex = card.dataset.copyHex;

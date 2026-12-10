@@ -23,7 +23,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="128x128" href="/assets/icon-128.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/styles.css?v=2">
+  <link rel="stylesheet" href="/assets/styles.css?v=3">
 </head>
 <body>
   <header class="site-header">
@@ -35,12 +35,30 @@
       <button class="mobile-menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false" data-menu-toggle>☰</button>
       <nav aria-label="Main navigation">
         <ul class="nav-links" data-nav-links>
-          <li><a href="#features">Features</a></li>
-          <li><a href="#privacy">Privacy</a></li>
-          <li><a href="#pricing">Pricing</a></li>
-          <li><a href="/support">Support</a></li>
-          <li><a href="/press">Press Kit</a></li>
-          <li><a class="nav-cta" href="#pricing">Try Free 7 Days</a></li>
+          <li><a href="#features" data-i18n="nav.features">Features</a></li>
+          <li><a href="#privacy" data-i18n="nav.privacy">Privacy</a></li>
+          <li><a href="#pricing" data-i18n="nav.pricing">Pricing</a></li>
+          <li><a href="/support" data-i18n="nav.support">Support</a></li>
+          <li><a href="/press" data-i18n="nav.press">Press Kit</a></li>
+          <li class="lang-wrap">
+            <button class="lang-btn" type="button" aria-label="Choose language" aria-haspopup="true" aria-expanded="false" data-lang-btn>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M2 12h20"></path>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+              <span data-lang-code>EN</span>
+            </button>
+            <div class="lang-menu" role="menu" data-lang-menu>
+              <button class="lang-option active" type="button" role="menuitem" data-lang-choice="en"><span>English</span><span class="lang-option-code">EN</span></button>
+              <button class="lang-option" type="button" role="menuitem" data-lang-choice="nl"><span>Nederlands</span><span class="lang-option-code">NL</span></button>
+              <button class="lang-option" type="button" role="menuitem" data-lang-choice="de"><span>Deutsch</span><span class="lang-option-code">DE</span></button>
+              <button class="lang-option" type="button" role="menuitem" data-lang-choice="fr"><span>Français</span><span class="lang-option-code">FR</span></button>
+              <button class="lang-option" type="button" role="menuitem" data-lang-choice="es"><span>Español</span><span class="lang-option-code">ES</span></button>
+              <button class="lang-option" type="button" role="menuitem" data-lang-choice="it"><span>Italiano</span><span class="lang-option-code">IT</span></button>
+            </div>
+          </li>
+          <li><a class="nav-cta" href="#pricing" data-i18n="nav.cta">Try Free 7 Days</a></li>
         </ul>
       </nav>
     </div>
@@ -52,24 +70,24 @@
       <div class="container">
         <div class="hero-icon-wrap">
           <div class="hero-icon-glow" aria-hidden="true"></div>
-          <img class="hero-icon" src="/assets/icon-256.png" alt="KinoGlow macOS App Icon" width="112" height="112">
+          <img class="hero-icon" src="/assets/icon-256.png" alt="KinoGlow macOS App Icon" width="108" height="108">
         </div>
         <div>
-          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> Made for Mac • Apple Silicon</span>
+          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> <span data-i18n="hero.eyebrow">Made for Mac • Apple Silicon</span></span>
         </div>
-        <h1>Your media, illuminated with <span class="gradient-text">cinema clarity.</span></h1>
-        <p class="hero-sub">
+        <h1><span data-i18n="hero.title_pre">Your media, illuminated with </span><span class="gradient-text" data-i18n="hero.title_grad">cinema clarity.</span></h1>
+        <p class="hero-sub" data-i18n="hero.sub">
           A fast, native media player crafted for Mac. Bring your own playlists, TV guides, Plex, Jellyfin, and local libraries together in one calm, private app.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#pricing">
-            <span>Mac App Store — Coming Soon</span>
+            <span data-i18n="hero.btn_primary">Mac App Store — Coming Soon</span>
           </a>
           <a class="btn btn-secondary" href="#features">
-            <span>Explore Features</span>
+            <span data-i18n="hero.btn_secondary">Explore Features</span>
           </a>
         </div>
-        <p class="hero-meta">7-day free trial, no card required • Zero ads or trackers • Requires macOS 14 or later</p>
+        <p class="hero-meta" data-i18n="hero.meta">7-day free trial, no card required • Zero ads or trackers • Requires macOS 14 or later</p>
       </div>
     </section>
 
@@ -90,7 +108,7 @@
                   <span class="tl-green"></span>
                 </div>
                 <div class="app-topbar-right">
-                  <button class="app-mini-btn" type="button" data-quad-toggle>⊞ 2×2 Multi-Screen</button>
+                  <button class="app-mini-btn" type="button" data-quad-toggle data-i18n="app.quad">⊞ 2×2 Multi-Screen</button>
                   <span class="mac-badge" data-theme-name>KinoGlow</span>
                 </div>
               </div>
@@ -98,15 +116,15 @@
               <!-- Interactive KinoGlow Interface -->
               <div class="app-shell">
                 <aside class="app-sidebar" aria-label="Preview sections">
-                  <div class="sidebar-heading">Watch</div>
-                  <button class="sidebar-tab active" type="button" data-app-tab="live"><span>Live TV</span><span class="sidebar-pill">4K</span></button>
-                  <button class="sidebar-tab" type="button" data-app-tab="guide"><span>TV Guide</span></button>
-                  <button class="sidebar-tab" type="button" data-app-tab="movies"><span>Movies &amp; Shows</span></button>
-                  <button class="sidebar-tab" type="button" data-app-tab="recordings"><span>Recordings</span></button>
-                  <div class="sidebar-heading">Sources</div>
-                  <div class="sidebar-static">My Playlists</div>
+                  <div class="sidebar-heading" data-i18n="app.watch">Watch</div>
+                  <button class="sidebar-tab active" type="button" data-app-tab="live"><span data-i18n="app.live">Live TV</span><span class="sidebar-pill">4K</span></button>
+                  <button class="sidebar-tab" type="button" data-app-tab="guide"><span data-i18n="app.guide">TV Guide</span></button>
+                  <button class="sidebar-tab" type="button" data-app-tab="movies"><span data-i18n="app.movies">Movies &amp; Shows</span></button>
+                  <button class="sidebar-tab" type="button" data-app-tab="recordings"><span data-i18n="app.recordings">Recordings</span></button>
+                  <div class="sidebar-heading" data-i18n="app.sources">Sources</div>
+                  <div class="sidebar-static" data-i18n="app.playlists">My Playlists</div>
                   <div class="sidebar-static">Plex &amp; Jellyfin</div>
-                  <div class="sidebar-static">Local Folders</div>
+                  <div class="sidebar-static" data-i18n="app.local">Local Folders</div>
                 </aside>
 
                 <div class="app-content">
@@ -115,10 +133,10 @@
                     <div class="cinema-canvas" data-cinema-canvas>
                       <div class="single-stage">
                         <div class="player-top">
-                          <span class="live-chip"><span class="live-dot"></span> Live • Pause &amp; Rewind</span>
+                          <span class="live-chip"><span class="live-dot"></span> <span data-i18n="app.live_chip">Live • Pause &amp; Rewind</span></span>
                           <div class="codec-tags">
                             <span class="codec-tag" data-ch-quality>4K HDR</span>
-                            <span class="codec-tag">Surround Sound</span>
+                            <span class="codec-tag" data-i18n="app.surround">Surround Sound</span>
                             <span class="codec-tag">AirPlay</span>
                           </div>
                         </div>
@@ -180,8 +198,8 @@
                   <!-- Panel 2: TV Guide -->
                   <div class="app-panel" data-app-panel="guide">
                     <div style="display:flex;justify-content:space-between;align-items:center;">
-                      <strong style="font-size:0.95rem;">Tonight's TV Guide</strong>
-                      <span style="font-size:0.74rem;color:var(--ink-muted);">Click any program to watch</span>
+                      <strong style="font-size:0.95rem;" data-i18n="app.guide_title">Tonight's TV Guide</strong>
+                      <span style="font-size:0.74rem;color:var(--ink-muted);" data-i18n="app.guide_hint">Click any program to watch</span>
                     </div>
                     <div class="guide-grid">
                       <div class="guide-row">
@@ -223,8 +241,8 @@
                   <!-- Panel 3: Movies & Shows -->
                   <div class="app-panel" data-app-panel="movies">
                     <div style="display:flex;justify-content:space-between;align-items:center;">
-                      <strong style="font-size:0.95rem;">Continue Watching</strong>
-                      <span style="font-size:0.74rem;color:var(--ink-muted);">Click a title to preview playback</span>
+                      <strong style="font-size:0.95rem;" data-i18n="app.movies_title">Continue Watching</strong>
+                      <span style="font-size:0.74rem;color:var(--ink-muted);" data-i18n="app.movies_hint">Click a title to preview playback</span>
                     </div>
                     <div class="poster-grid">
                       <button class="poster-card" type="button" style="background:linear-gradient(150deg, rgba(255,178,56,0.34), rgba(14,12,22,0.94));" data-play-item="Solstice — Episode 4" data-play-sub="Resuming at 24:18 • Skip Intro &amp; Next Episode ready" data-play-quality="4K HDR">
@@ -248,8 +266,8 @@
                   <!-- Panel 4: Recordings -->
                   <div class="app-panel" data-app-panel="recordings">
                     <div style="display:flex;justify-content:space-between;align-items:center;">
-                      <strong style="font-size:0.95rem;">Saved &amp; Scheduled Recordings</strong>
-                      <span style="font-size:0.74rem;color:var(--ink-muted);">Saved in ~/Movies/KinoGlow Recordings</span>
+                      <strong style="font-size:0.95rem;" data-i18n="app.rec_title">Saved &amp; Scheduled Recordings</strong>
+                      <span style="font-size:0.74rem;color:var(--ink-muted);">~/Movies/KinoGlow Recordings</span>
                     </div>
                     <div class="rec-list">
                       <div class="rec-row">
@@ -285,11 +303,11 @@
           <div class="macbook-shadow" aria-hidden="true"></div>
         </div>
 
-        <button class="scroll-hint" type="button" data-open-now>↓ Scroll to open MacBook — or click to explore</button>
+        <button class="scroll-hint" type="button" data-open-now>↓ Scroll to open MacBook</button>
 
         <!-- Theme Switcher -->
         <div class="theme-picker" role="group" aria-label="Preview KinoGlow themes">
-          <span class="theme-picker-label">Try a theme:</span>
+          <span class="theme-picker-label" data-i18n="app.theme_label">Try a theme:</span>
           <button class="theme-dot-btn active" type="button" data-theme-btn data-label="KinoGlow" data-c1="#FFB238" data-c2="#FF5E7E">
             <span class="theme-swatch" style="background:linear-gradient(135deg,#FFB238,#FF5E7E)"></span>KinoGlow
           </button>
@@ -316,46 +334,46 @@
     <section class="section" id="features">
       <div class="container">
         <div class="section-header">
-          <div class="section-kicker">Designed for Mac</div>
-          <h2>Everything you love to watch. Nothing in your way.</h2>
-          <p>Built natively for Apple Silicon from the ground up — fast, whisper-quiet, and effortless from the moment you press play.</p>
+          <div class="section-kicker" data-i18n="feat.kicker">Designed for Mac</div>
+          <h2 data-i18n="feat.title">Everything you love to watch. Nothing in your way.</h2>
+          <p data-i18n="feat.sub">Built natively for Apple Silicon from the ground up — fast, whisper-quiet, and effortless from the moment you press play.</p>
         </div>
 
         <div class="bento-grid">
           <article class="bento-card span-2">
             <div class="card-icon" aria-hidden="true">▶</div>
-            <h3>Effortless 4K HDR Playback</h3>
-            <p>Smooth, cool, and responsive on Apple Silicon. Watch up to four live channels at once with Multi-Screen, keep a show floating in Picture-in-Picture, or control playback right from your menu bar.</p>
+            <h3 data-i18n="feat.c1.title">Effortless 4K HDR Playback</h3>
+            <p data-i18n="feat.c1.body">Smooth, cool, and responsive on Apple Silicon. Watch up to four live channels at once with Multi-Screen, keep a show floating in Picture-in-Picture, or control playback right from your menu bar.</p>
             <div class="pill-list">
               <span class="pill">4K HDR</span>
-              <span class="pill">Multi-Screen (Up to 4)</span>
-              <span class="pill">Floating Picture-in-Picture</span>
-              <span class="pill">Menu Bar Controls</span>
+              <span class="pill" data-i18n="feat.c1.p2">Multi-Screen (Up to 4)</span>
+              <span class="pill" data-i18n="feat.c1.p3">Floating Picture-in-Picture</span>
+              <span class="pill" data-i18n="feat.c1.p4">Menu Bar Controls</span>
             </div>
           </article>
 
           <article class="bento-card">
             <div class="card-icon" aria-hidden="true">▤</div>
-            <h3>TV Guide &amp; Recordings</h3>
-            <p>See what's on at a glance with smart guide matching. Pause and rewind live TV up to 2 hours, replay missed programs, or schedule automatic series recordings.</p>
+            <h3 data-i18n="feat.c2.title">TV Guide &amp; Recordings</h3>
+            <p data-i18n="feat.c2.body">See what's on at a glance with smart guide matching. Pause and rewind live TV up to 2 hours, replay missed programs, or schedule automatic series recordings.</p>
           </article>
 
           <article class="bento-card">
             <div class="card-icon" aria-hidden="true">◎</div>
-            <h3>All Your Sources, One Place</h3>
-            <p>Connect M3U and Xtream playlists, Plex, Jellyfin, or local and network folders in seconds — or scan a QR code with your iPhone to skip typing long links.</p>
+            <h3 data-i18n="feat.c3.title">All Your Sources, One Place</h3>
+            <p data-i18n="feat.c3.body">Connect M3U and Xtream playlists, Plex, Jellyfin, or local and network folders in seconds — or scan a QR code with your iPhone to skip typing long links.</p>
           </article>
 
           <article class="bento-card">
             <div class="card-icon" aria-hidden="true">♪</div>
-            <h3>Big-Screen Casting &amp; Sound</h3>
-            <p>Stream to your TV with AirPlay or Chromecast. Fine-tune audio sync, turn on Night Mode for late-night viewing, or send surround sound straight to your receiver.</p>
+            <h3 data-i18n="feat.c4.title">Big-Screen Casting &amp; Sound</h3>
+            <p data-i18n="feat.c4.body">Stream to your TV with AirPlay or Chromecast. Fine-tune audio sync, turn on Night Mode for late-night viewing, or send surround sound straight to your receiver.</p>
           </article>
 
           <article class="bento-card">
             <div class="card-icon" aria-hidden="true">✦</div>
-            <h3>Profiles for the Whole Home</h3>
-            <p>Everyone gets their own favorites, watch progress, color theme, and language — with PIN-protected Kids mode, instant ⌘K search, and optional iCloud sync.</p>
+            <h3 data-i18n="feat.c5.title">Profiles for the Whole Home</h3>
+            <p data-i18n="feat.c5.body">Everyone gets their own favorites, watch progress, color theme, and language — with PIN-protected Kids mode, instant ⌘K search, and optional iCloud sync.</p>
           </article>
         </div>
       </div>
@@ -366,23 +384,23 @@
       <div class="container">
         <div class="privacy-banner">
           <div>
-            <div class="section-kicker">Private by Design</div>
-            <h2>No ads. No trackers. No accounts required.</h2>
-            <p>KinoGlow doesn't run central servers or track what you watch. Your playlists, history, and passwords stay strictly yours.</p>
-            <a class="btn btn-secondary" href="/privacy">Read Privacy Policy →</a>
+            <div class="section-kicker" data-i18n="priv.kicker">Private by Design</div>
+            <h2 data-i18n="priv.title">No ads. No trackers. No accounts required.</h2>
+            <p data-i18n="priv.body">KinoGlow doesn't run central servers or track what you watch. Your playlists, history, and passwords stay strictly yours.</p>
+            <a class="btn btn-secondary" href="/privacy" data-i18n="priv.btn">Read Privacy Policy →</a>
           </div>
           <ul class="check-list">
             <li>
               <span class="check-badge" aria-hidden="true">✓</span>
-              <span><strong>Protected by Apple Keychain:</strong> Playlist passwords and keys stay encrypted right on your Mac.</span>
+              <span data-i18n="priv.b1">Protected by Apple Keychain: Playlist passwords and keys stay encrypted right on your Mac.</span>
             </li>
             <li>
               <span class="check-badge" aria-hidden="true">✓</span>
-              <span><strong>Private iCloud Sync:</strong> Optionally sync profiles, favorites, and progress through your own iCloud — passwords are never uploaded.</span>
+              <span data-i18n="priv.b2">Private iCloud Sync: Optionally sync profiles, favorites, and progress through your own iCloud — passwords are never uploaded.</span>
             </li>
             <li>
               <span class="check-badge" aria-hidden="true">✓</span>
-              <span><strong>Direct Connections Only:</strong> Your Mac connects straight to your own media servers, with nothing in between.</span>
+              <span data-i18n="priv.b3">Direct Connections Only: Your Mac connects straight to your own media servers, with nothing in between.</span>
             </li>
           </ul>
         </div>
@@ -393,51 +411,51 @@
     <section class="section" id="pricing">
       <div class="container">
         <div class="section-header">
-          <div class="section-kicker">Simple Pricing</div>
-          <h2>Try everything free for 7 days.</h2>
-          <p>Download free with no payment card required upfront. Continue with monthly, yearly, or a one-time Lifetime unlock through the Mac App Store.</p>
+          <div class="section-kicker" data-i18n="price.kicker">Simple Pricing</div>
+          <h2 data-i18n="price.title">Try everything free for 7 days.</h2>
+          <p data-i18n="price.sub">Download free with no payment card required upfront. Continue with monthly, yearly, or a one-time Lifetime unlock through the Mac App Store.</p>
         </div>
 
         <div class="pricing-grid">
           <article class="price-card">
-            <h3>Monthly</h3>
-            <div class="price-amount">€2.49 <span>/ month</span></div>
-            <p class="price-desc">Flexible monthly plan. Cancel anytime in System Settings.</p>
+            <h3 data-i18n="price.m.title">Monthly</h3>
+            <div class="price-amount">€2.49 <span data-i18n="price.m.unit">/ month</span></div>
+            <p class="price-desc" data-i18n="price.m.desc">Flexible monthly plan. Cancel anytime in System Settings.</p>
             <ul class="price-features">
-              <li>Every KinoGlow Pro feature</li>
-              <li>Multi-Screen, Pause Live TV &amp; Recordings</li>
-              <li>Profiles, Themes &amp; Kids Lock</li>
-              <li>Optional iCloud Sync</li>
+              <li data-i18n="price.f1">Every KinoGlow Pro feature</li>
+              <li data-i18n="price.f2">Multi-Screen, Pause Live TV &amp; Recordings</li>
+              <li data-i18n="price.f3">Profiles, Themes &amp; Kids Lock</li>
+              <li data-i18n="price.f4">Optional iCloud Sync</li>
             </ul>
           </article>
 
           <article class="price-card featured">
-            <span class="price-tag">One-Time Unlock</span>
-            <h3>Lifetime</h3>
-            <div class="price-amount">€29.99 <span>once</span></div>
-            <p class="price-desc">Pay once and enjoy KinoGlow Pro forever — with Apple Family Sharing included.</p>
+            <span class="price-tag" data-i18n="price.l.badge">One-Time Unlock</span>
+            <h3 data-i18n="price.l.title">Lifetime</h3>
+            <div class="price-amount">€29.99 <span data-i18n="price.l.unit">once</span></div>
+            <p class="price-desc" data-i18n="price.l.desc">Pay once and enjoy KinoGlow Pro forever — with Apple Family Sharing included.</p>
             <ul class="price-features">
-              <li>Every KinoGlow Pro feature</li>
-              <li>Apple Family Sharing included</li>
-              <li>No recurring subscription</li>
-              <li>Secure Mac App Store purchase</li>
+              <li data-i18n="price.f1">Every KinoGlow Pro feature</li>
+              <li data-i18n="price.fl2">Apple Family Sharing included</li>
+              <li data-i18n="price.fl3">No recurring subscription</li>
+              <li data-i18n="price.fl4">Secure Mac App Store purchase</li>
             </ul>
           </article>
 
           <article class="price-card">
-            <h3>Yearly</h3>
-            <div class="price-amount">€19.99 <span>/ year</span></div>
-            <p class="price-desc">Save over 30% compared to monthly with one simple annual plan.</p>
+            <h3 data-i18n="price.y.title">Yearly</h3>
+            <div class="price-amount">€19.99 <span data-i18n="price.y.unit">/ year</span></div>
+            <p class="price-desc" data-i18n="price.y.desc">Save over 30% compared to monthly with one simple annual plan.</p>
             <ul class="price-features">
-              <li>Every KinoGlow Pro feature</li>
-              <li>Multi-Screen, Pause Live TV &amp; Recordings</li>
-              <li>Profiles, Themes &amp; Kids Lock</li>
-              <li>Cancel anytime via Apple Account</li>
+              <li data-i18n="price.f1">Every KinoGlow Pro feature</li>
+              <li data-i18n="price.f2">Multi-Screen, Pause Live TV &amp; Recordings</li>
+              <li data-i18n="price.f3">Profiles, Themes &amp; Kids Lock</li>
+              <li data-i18n="price.fy4">Cancel anytime via Apple Account</li>
             </ul>
           </article>
         </div>
 
-        <p class="trial-note">Prices shown in EUR; local Mac App Store pricing may vary by region.</p>
+        <p class="trial-note" data-i18n="price.note">Prices shown in EUR; local Mac App Store pricing may vary by region.</p>
       </div>
     </section>
 
@@ -445,36 +463,36 @@
     <section class="section" aria-label="Platform roadmap">
       <div class="container">
         <div class="section-header">
-          <div class="section-kicker">Coming Next</div>
-          <h2>Starting on Mac. Expanding to every screen.</h2>
-          <p>We're perfecting KinoGlow on macOS first, then bringing the same calm cinema experience to your other devices.</p>
+          <div class="section-kicker" data-i18n="road.kicker">Coming Next</div>
+          <h2 data-i18n="road.title">Starting on Mac. Expanding to every screen.</h2>
+          <p data-i18n="road.sub">We're perfecting KinoGlow on macOS first, then bringing the same calm cinema experience to your other devices.</p>
         </div>
 
         <div class="roadmap-grid">
           <div class="roadmap-item current">
-            <span class="roadmap-status">Launching First</span>
+            <span class="roadmap-status" data-i18n="road.s1">Launching First</span>
             <h3>Mac</h3>
-            <p>macOS 14 and later on Apple Silicon via the Mac App Store.</p>
+            <p data-i18n="road.d1">macOS 14 and later on Apple Silicon via the Mac App Store.</p>
           </div>
           <div class="roadmap-item">
-            <span class="roadmap-status">Next Up</span>
+            <span class="roadmap-status" data-i18n="road.s2">Next Up</span>
             <h3>iPhone &amp; iPad</h3>
-            <p>Seamless watching on the go with iCloud sync for your profiles and progress.</p>
+            <p data-i18n="road.d2">Seamless watching on the go with iCloud sync for your profiles and progress.</p>
           </div>
           <div class="roadmap-item">
-            <span class="roadmap-status">Planned</span>
+            <span class="roadmap-status" data-i18n="road.s3">Planned</span>
             <h3>Apple TV</h3>
-            <p>Big-screen cinema built for Siri Remote and your living room.</p>
+            <p data-i18n="road.d3">Big-screen cinema built for Siri Remote and your living room.</p>
           </div>
           <div class="roadmap-item">
-            <span class="roadmap-status">Planned</span>
+            <span class="roadmap-status" data-i18n="road.s3">Planned</span>
             <h3>Android &amp; Google TV</h3>
-            <p>Bringing KinoGlow's clean viewing experience to smart TVs.</p>
+            <p data-i18n="road.d4">Bringing KinoGlow's clean viewing experience to smart TVs.</p>
           </div>
         </div>
 
-        <div class="disclaimer">
-          <strong>Important Notice:</strong> KinoGlow is a media player only. KinoGlow does not provide, sell, endorse, or include any TV channels, movies, shows, or playlists. You must connect your own legally obtained media sources.
+        <div class="disclaimer" data-i18n="disclaimer">
+          Important Notice: KinoGlow is a media player only. KinoGlow does not provide, sell, endorse, or include any TV channels, movies, shows, or playlists. You must connect your own legally obtained media sources.
         </div>
       </div>
     </section>
@@ -483,19 +501,20 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>
-        <strong style="color:var(--ink);">KinoGlow</strong> — Cinema Media &amp; Live TV for Mac<br>
-        <span>© 2026 KinoGlow. All rights reserved.</span>
+        <strong style="color:var(--ink);">KinoGlow</strong> — <span data-i18n="footer.tag">Cinema Media &amp; Live TV for Mac</span><br>
+        <span data-i18n="footer.copy">© 2026 KinoGlow. All rights reserved.</span>
       </div>
       <div class="footer-links">
-        <a href="/support">Support</a>
-        <a href="/privacy">Privacy Policy</a>
-        <a href="/press">Press Kit</a>
+        <a href="/support" data-i18n="nav.support">Support</a>
+        <a href="/privacy" data-i18n="nav.privacy">Privacy Policy</a>
+        <a href="/press" data-i18n="nav.press">Press Kit</a>
         <a href="mailto:support@kinoglow.com">support@kinoglow.com</a>
         <a href="/.well-known/security.txt">Security</a>
       </div>
     </div>
   </footer>
 
-  <script src="/assets/main.js?v=2" defer></script>
+  <script src="/assets/i18n.js?v=3" defer></script>
+  <script src="/assets/main.js?v=3" defer></script>
 </body>
 </html>
