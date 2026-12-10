@@ -73,74 +73,223 @@
       </div>
     </section>
 
-    <!-- Studio Visual + Interactive Preview -->
-    <section class="showcase-section" aria-label="KinoGlow interface preview">
-      <div class="container">
-        <div class="studio-visual-wrap">
-          <img src="/assets/promo-macos-showcase.jpg" alt="KinoGlow running natively on a Space Black MacBook Pro" width="1600" height="900">
-        </div>
-        <div class="mac-window" data-mac-window>
-          <div class="mac-titlebar">
-            <div class="traffic-lights" aria-hidden="true">
-              <span class="tl-red"></span>
-              <span class="tl-yellow"></span>
-              <span class="tl-green"></span>
-            </div>
-            <div class="mac-titlebar-label">KinoGlow</div>
-            <div class="mac-badge" data-theme-name>KinoGlow</div>
-          </div>
-          <div class="mac-body">
-            <aside class="mac-sidebar" aria-hidden="true">
-              <div class="sidebar-heading">Watch</div>
-              <div class="sidebar-item active"><span>Live TV</span><span class="sidebar-pill">4K</span></div>
-              <div class="sidebar-item"><span>TV Guide</span></div>
-              <div class="sidebar-item"><span>Movies &amp; Shows</span></div>
-              <div class="sidebar-item"><span>Recordings</span></div>
-              <div class="sidebar-heading">Library</div>
-              <div class="sidebar-item"><span>Playlists</span></div>
-              <div class="sidebar-item"><span>Plex &amp; Jellyfin</span></div>
-              <div class="sidebar-item"><span>Local Folders</span></div>
-            </aside>
-            <div class="mac-main">
-              <div class="player-stage">
-                <div class="player-top">
-                  <span class="live-chip"><span class="live-dot"></span> Live • Pause &amp; Rewind</span>
-                  <div class="codec-tags">
-                    <span class="codec-tag">4K HDR</span>
-                    <span class="codec-tag">Surround Sound</span>
-                    <span class="codec-tag">AirPlay</span>
+    <!-- 3D Scroll-Opening MacBook Pro + Interactive KinoGlow App -->
+    <section class="macbook-stage" data-macbook-stage aria-label="Interactive KinoGlow MacBook Pro preview">
+      <div class="container macbook-sticky">
+        <div class="macbook-scene">
+          <div class="macbook-halo" aria-hidden="true"></div>
+
+          <div class="macbook-lid">
+            <div class="macbook-notch" aria-hidden="true"></div>
+            <div class="macbook-screen">
+              <!-- macOS Window Bar -->
+              <div class="app-topbar">
+                <div class="traffic-lights" aria-hidden="true">
+                  <span class="tl-red"></span>
+                  <span class="tl-yellow"></span>
+                  <span class="tl-green"></span>
+                </div>
+                <div class="app-topbar-right">
+                  <button class="app-mini-btn" type="button" data-quad-toggle>⊞ 2×2 Multi-Screen</button>
+                  <span class="mac-badge" data-theme-name>KinoGlow</span>
+                </div>
+              </div>
+
+              <!-- Interactive KinoGlow Interface -->
+              <div class="app-shell">
+                <aside class="app-sidebar" aria-label="Preview sections">
+                  <div class="sidebar-heading">Watch</div>
+                  <button class="sidebar-tab active" type="button" data-app-tab="live"><span>Live TV</span><span class="sidebar-pill">4K</span></button>
+                  <button class="sidebar-tab" type="button" data-app-tab="guide"><span>TV Guide</span></button>
+                  <button class="sidebar-tab" type="button" data-app-tab="movies"><span>Movies &amp; Shows</span></button>
+                  <button class="sidebar-tab" type="button" data-app-tab="recordings"><span>Recordings</span></button>
+                  <div class="sidebar-heading">Sources</div>
+                  <div class="sidebar-static">My Playlists</div>
+                  <div class="sidebar-static">Plex &amp; Jellyfin</div>
+                  <div class="sidebar-static">Local Folders</div>
+                </aside>
+
+                <div class="app-content">
+                  <!-- Panel 1: Live TV -->
+                  <div class="app-panel active" data-app-panel="live">
+                    <div class="cinema-canvas" data-cinema-canvas>
+                      <div class="single-stage">
+                        <div class="player-top">
+                          <span class="live-chip"><span class="live-dot"></span> Live • Pause &amp; Rewind</span>
+                          <div class="codec-tags">
+                            <span class="codec-tag" data-ch-quality>4K HDR</span>
+                            <span class="codec-tag">Surround Sound</span>
+                            <span class="codec-tag">AirPlay</span>
+                          </div>
+                        </div>
+                        <div class="player-info">
+                          <h3 data-ch-title>Alpine Horizon — Cinema 4K</h3>
+                          <p data-ch-desc>Fluid Apple Silicon playback with instant channel switching, Skip Intro, and custom subtitles.</p>
+                          <div class="player-controls-row">
+                            <button class="play-toggle-btn" type="button" data-play-toggle aria-label="Pause preview">❚❚</button>
+                            <div class="progress-track"><div class="progress-fill" data-ch-progress></div></div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Interactive 2x2 Multi-Screen Quad Mode -->
+                      <div class="quad-grid" aria-label="Multi-Screen 2 by 2 view">
+                        <div class="quad-cell focused">
+                          <span class="live-chip" style="width:fit-content;"><span class="live-dot"></span> Audio Active</span>
+                          <div><div class="quad-cell-title">Cinema 4K</div><div class="quad-cell-sub">Alpine Horizon • 4K HDR</div></div>
+                        </div>
+                        <div class="quad-cell">
+                          <span class="live-chip" style="width:fit-content;"><span class="live-dot"></span> Live</span>
+                          <div><div class="quad-cell-title">Sports Live</div><div class="quad-cell-sub">Grand Prix Qualifying • 60 fps</div></div>
+                        </div>
+                        <div class="quad-cell">
+                          <span class="live-chip" style="width:fit-content;"><span class="live-dot"></span> Live</span>
+                          <div><div class="quad-cell-title">Nature HDR</div><div class="quad-cell-sub">Northern Lights • Dolby Audio</div></div>
+                        </div>
+                        <div class="quad-cell">
+                          <span class="live-chip" style="width:fit-content;"><span class="live-dot"></span> Live</span>
+                          <div><div class="quad-cell-title">World News</div><div class="quad-cell-sub">Evening Briefing • Live</div></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="channel-switcher" role="group" aria-label="Switch demo channel">
+                      <button class="channel-pill active" type="button" data-channel-btn data-title="Alpine Horizon — Cinema 4K" data-desc="Fluid Apple Silicon playback with instant channel switching, Skip Intro, and custom subtitles." data-quality="4K HDR" data-progress="62%">
+                        <span class="channel-pill-tag">Ch 1 • 4K</span>
+                        <span class="channel-pill-name">Cinema 4K</span>
+                        <span class="channel-pill-show">Alpine Horizon</span>
+                      </button>
+                      <button class="channel-pill" type="button" data-channel-btn data-title="Grand Prix Qualifying — Sports Live" data-desc="Ultra-smooth 60 fps live sports with 2-hour pause and instant rewind." data-quality="4K 60fps" data-progress="44%">
+                        <span class="channel-pill-tag">Ch 2 • Live</span>
+                        <span class="channel-pill-name">Sports Live</span>
+                        <span class="channel-pill-show">Grand Prix Qualifying</span>
+                      </button>
+                      <button class="channel-pill" type="button" data-channel-btn data-title="Northern Lights — Nature HDR" data-desc="Rich HDR contrast and surround sound passthrough to your living room receiver." data-quality="HDR10" data-progress="78%">
+                        <span class="channel-pill-tag">Ch 3 • HDR</span>
+                        <span class="channel-pill-name">Nature HDR</span>
+                        <span class="channel-pill-show">Northern Lights</span>
+                      </button>
+                      <button class="channel-pill" type="button" data-channel-btn data-title="Evening Briefing — World News" data-desc="Keep live news floating in Picture-in-Picture while you work on your Mac." data-quality="Full HD" data-progress="31%">
+                        <span class="channel-pill-tag">Ch 4 • HD</span>
+                        <span class="channel-pill-name">World News</span>
+                        <span class="channel-pill-show">Evening Briefing</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Panel 2: TV Guide -->
+                  <div class="app-panel" data-app-panel="guide">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <strong style="font-size:0.95rem;">Tonight's TV Guide</strong>
+                      <span style="font-size:0.74rem;color:var(--ink-muted);">Click any program to watch</span>
+                    </div>
+                    <div class="guide-grid">
+                      <div class="guide-row">
+                        <div class="guide-ch">Cinema 4K</div>
+                        <button class="guide-slot live-now" type="button" data-play-item="Alpine Horizon — Cinema 4K" data-play-sub="Now playing • Live with Catch-Up available" data-play-quality="4K HDR">
+                          <span class="guide-slot-time">NOW • 20:00 – 21:45</span>
+                          <span class="guide-slot-title">Alpine Horizon</span>
+                        </button>
+                        <button class="guide-slot" type="button" data-play-item="Midnight Express — Reminder Set" data-play-sub="Starts at 21:45 • Tap to schedule recording" data-play-quality="4K HDR">
+                          <span class="guide-slot-time">UP NEXT • 21:45 – 23:30</span>
+                          <span class="guide-slot-title">Midnight Express</span>
+                        </button>
+                      </div>
+                      <div class="guide-row">
+                        <div class="guide-ch">Sports Live</div>
+                        <button class="guide-slot live-now" type="button" data-play-item="Grand Prix Qualifying — Sports Live" data-play-sub="Live in 60 fps • Rewind up to 2 hours" data-play-quality="4K 60fps">
+                          <span class="guide-slot-time">NOW • 19:30 – 21:00</span>
+                          <span class="guide-slot-title">Grand Prix Qualifying</span>
+                        </button>
+                        <button class="guide-slot" type="button" data-play-item="Post-Race Analysis — Sports Live" data-play-sub="Starts at 21:00 • Series recording ready" data-play-quality="4K 60fps">
+                          <span class="guide-slot-time">UP NEXT • 21:00 – 22:00</span>
+                          <span class="guide-slot-title">Post-Race Analysis</span>
+                        </button>
+                      </div>
+                      <div class="guide-row">
+                        <div class="guide-ch">Nature HDR</div>
+                        <button class="guide-slot live-now" type="button" data-play-item="Northern Lights — Nature HDR" data-play-sub="Now playing in HDR with surround sound" data-play-quality="HDR10">
+                          <span class="guide-slot-time">NOW • 20:15 – 21:15</span>
+                          <span class="guide-slot-title">Northern Lights</span>
+                        </button>
+                        <button class="guide-slot" type="button" data-play-item="Deep Pacific — Nature HDR" data-play-sub="Starts at 21:15 • Catch-Up enabled" data-play-quality="HDR10">
+                          <span class="guide-slot-time">UP NEXT • 21:15 – 22:30</span>
+                          <span class="guide-slot-title">Deep Pacific</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Panel 3: Movies & Shows -->
+                  <div class="app-panel" data-app-panel="movies">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <strong style="font-size:0.95rem;">Continue Watching</strong>
+                      <span style="font-size:0.74rem;color:var(--ink-muted);">Click a title to preview playback</span>
+                    </div>
+                    <div class="poster-grid">
+                      <button class="poster-card" type="button" style="background:linear-gradient(150deg, rgba(255,178,56,0.34), rgba(14,12,22,0.94));" data-play-item="Solstice — Episode 4" data-play-sub="Resuming at 24:18 • Skip Intro &amp; Next Episode ready" data-play-quality="4K HDR">
+                        <span class="poster-meta">CONTINUE • S1 E4</span>
+                        <span class="poster-title">Solstice</span>
+                        <span class="poster-sub">Sci-Fi Drama • 4K HDR</span>
+                      </button>
+                      <button class="poster-card" type="button" style="background:linear-gradient(150deg, rgba(255,94,126,0.34), rgba(14,12,22,0.94));" data-play-item="Velvet Dusk" data-play-sub="From your Plex library • Subtitles synced" data-play-quality="4K Dolby">
+                        <span class="poster-meta">PLEX LIBRARY</span>
+                        <span class="poster-title">Velvet Dusk</span>
+                        <span class="poster-sub">Feature Film • 2h 08m</span>
+                      </button>
+                      <button class="poster-card" type="button" style="background:linear-gradient(150deg, rgba(139,92,246,0.38), rgba(14,12,22,0.94));" data-play-item="Beyond the Peaks" data-play-sub="From your local Mac folder • Instant playback" data-play-quality="4K HDR">
+                        <span class="poster-meta">LOCAL FOLDER</span>
+                        <span class="poster-title">Beyond the Peaks</span>
+                        <span class="poster-sub">Documentary • 54m</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Panel 4: Recordings -->
+                  <div class="app-panel" data-app-panel="recordings">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <strong style="font-size:0.95rem;">Saved &amp; Scheduled Recordings</strong>
+                      <span style="font-size:0.74rem;color:var(--ink-muted);">Saved in ~/Movies/KinoGlow Recordings</span>
+                    </div>
+                    <div class="rec-list">
+                      <div class="rec-row">
+                        <div>
+                          <div class="rec-title">Grand Prix Weekend</div>
+                          <div class="rec-sub">Sports Live • Automatic Series Recording</div>
+                        </div>
+                        <span class="rec-badge">Series Rule</span>
+                      </div>
+                      <div class="rec-row">
+                        <div>
+                          <div class="rec-title">Northern Lights — Full Broadcast</div>
+                          <div class="rec-sub">Nature HDR • Recorded Today • 58 min</div>
+                        </div>
+                        <button class="app-mini-btn active" type="button" data-play-item="Northern Lights — Recorded" data-play-sub="Playing from your local Recordings folder" data-play-quality="HDR10">▶ Play</button>
+                      </div>
+                      <div class="rec-row">
+                        <div>
+                          <div class="rec-title">Midnight Express</div>
+                          <div class="rec-sub">Cinema 4K • Scheduled Tonight at 21:45</div>
+                        </div>
+                        <span class="rec-badge">Scheduled</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
-                <div class="player-info">
-                  <h3>Cinema Player • Multi-Screen • Picture-in-Picture</h3>
-                  <p>Fluid 4K HDR playback with instant channel switching, Skip Intro, custom subtitles, and one-click AirPlay or Chromecast.</p>
-                  <div class="progress-track"><div class="progress-fill"></div></div>
-                </div>
-              </div>
-              <div class="epg-strip">
-                <div class="epg-card">
-                  <div class="epg-time">SEARCH • ⌘K</div>
-                  <div class="epg-title">Find Anything Instantly</div>
-                  <div class="epg-sub">Across channels, guide, movies &amp; shows</div>
-                </div>
-                <div class="epg-card">
-                  <div class="epg-time">TV GUIDE</div>
-                  <div class="epg-title">Catch-Up &amp; Recordings</div>
-                  <div class="epg-sub">Replay missed shows or record series</div>
-                </div>
-                <div class="epg-card">
-                  <div class="epg-time">QUICK SETUP</div>
-                  <div class="epg-title">Scan from iPhone</div>
-                  <div class="epg-sub">Add long playlist links with a QR code</div>
-                </div>
               </div>
             </div>
           </div>
+
+          <div class="macbook-hinge" aria-hidden="true"></div>
+          <div class="macbook-base" aria-hidden="true"></div>
+          <div class="macbook-shadow" aria-hidden="true"></div>
         </div>
+
+        <button class="scroll-hint" type="button" data-open-now>↓ Scroll to open MacBook — or click to explore</button>
 
         <!-- Theme Switcher -->
         <div class="theme-picker" role="group" aria-label="Preview KinoGlow themes">
-          <span class="theme-picker-label">Make it yours:</span>
+          <span class="theme-picker-label">Try a theme:</span>
           <button class="theme-dot-btn active" type="button" data-theme-btn data-label="KinoGlow" data-c1="#FFB238" data-c2="#FF5E7E">
             <span class="theme-swatch" style="background:linear-gradient(135deg,#FFB238,#FF5E7E)"></span>KinoGlow
           </button>
