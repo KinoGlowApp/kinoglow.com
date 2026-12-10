@@ -1284,6 +1284,42 @@ img {
 }
 
 /* Pricing */
+.currency-bar {
+  display: flex;
+  justify-content: center;
+  margin: -20px 0 28px;
+}
+
+.currency-switch {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--border);
+  gap: 2px;
+}
+
+.currency-btn {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--ink-secondary);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.currency-btn:hover {
+  color: var(--ink);
+}
+
+.currency-btn.active {
+  background: rgba(255, 255, 255, 0.13);
+  color: var(--ink);
+}
+
 .pricing-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

@@ -23,7 +23,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="128x128" href="/assets/icon-128.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/styles.css?v=3">
+  <link rel="stylesheet" href="/assets/styles.css?v=4">
 </head>
 <body>
   <header class="site-header">
@@ -411,51 +411,59 @@
     <section class="section" id="pricing">
       <div class="container">
         <div class="section-header">
-          <div class="section-kicker" data-i18n="price.kicker">Simple Pricing</div>
-          <h2 data-i18n="price.title">Try everything free for 7 days.</h2>
-          <p data-i18n="price.sub">Download free with no payment card required upfront. Continue with monthly, yearly, or a one-time Lifetime unlock through the Mac App Store.</p>
+          <div class="section-kicker" data-i18n="price.kicker">All or Nothing. Zero Catches.</div>
+          <h2 data-i18n="price.title">Try the full app free for 7 days.</h2>
+          <p data-i18n="price.sub">No tiers, no locked features, no upsells, no ads, and no data collected. Use everything free for 7 days — after that, choose how you'd like to keep using KinoGlow.</p>
+        </div>
+
+        <div class="currency-bar">
+          <div class="currency-switch" role="group" aria-label="Display currency">
+            <button class="currency-btn active" type="button" data-currency-btn="USD">$ USD</button>
+            <button class="currency-btn" type="button" data-currency-btn="EUR">€ EUR</button>
+            <button class="currency-btn" type="button" data-currency-btn="GBP">£ GBP</button>
+          </div>
         </div>
 
         <div class="pricing-grid">
           <article class="price-card">
             <h3 data-i18n="price.m.title">Monthly</h3>
-            <div class="price-amount">€2.49 <span data-i18n="price.m.unit">/ month</span></div>
-            <p class="price-desc" data-i18n="price.m.desc">Flexible monthly plan. Cancel anytime in System Settings.</p>
+            <div class="price-amount"><strong data-price-key="monthly">$2.49</strong> <span data-i18n="price.m.unit">/ month</span></div>
+            <p class="price-desc" data-i18n="price.m.desc">Full access to the complete app. Cancel anytime in System Settings.</p>
             <ul class="price-features">
-              <li data-i18n="price.f1">Every KinoGlow Pro feature</li>
-              <li data-i18n="price.f2">Multi-Screen, Pause Live TV &amp; Recordings</li>
-              <li data-i18n="price.f3">Profiles, Themes &amp; Kids Lock</li>
-              <li data-i18n="price.f4">Optional iCloud Sync</li>
+              <li data-i18n="price.f1">The entire app — no locked features or tiers</li>
+              <li data-i18n="price.f2">Zero ads, zero tracking, zero fine print</li>
+              <li data-i18n="price.f3">All updates included</li>
+              <li data-i18n="price.f4">Cancel anytime via your Apple Account</li>
             </ul>
           </article>
 
           <article class="price-card featured">
-            <span class="price-tag" data-i18n="price.l.badge">One-Time Unlock</span>
+            <span class="price-tag" data-i18n="price.l.badge">One-Time Purchase</span>
             <h3 data-i18n="price.l.title">Lifetime</h3>
-            <div class="price-amount">€29.99 <span data-i18n="price.l.unit">once</span></div>
-            <p class="price-desc" data-i18n="price.l.desc">Pay once and enjoy KinoGlow Pro forever — with Apple Family Sharing included.</p>
+            <div class="price-amount"><strong data-price-key="lifetime">$29.99</strong> <span data-i18n="price.l.unit">once</span></div>
+            <p class="price-desc" data-i18n="price.l.desc">Pay once and keep full access forever — with Apple Family Sharing included.</p>
             <ul class="price-features">
-              <li data-i18n="price.f1">Every KinoGlow Pro feature</li>
-              <li data-i18n="price.fl2">Apple Family Sharing included</li>
-              <li data-i18n="price.fl3">No recurring subscription</li>
-              <li data-i18n="price.fl4">Secure Mac App Store purchase</li>
+              <li data-i18n="price.f1">The entire app — no locked features or tiers</li>
+              <li data-i18n="price.f2">Zero ads, zero tracking, zero fine print</li>
+              <li data-i18n="price.fl3">Apple Family Sharing included</li>
+              <li data-i18n="price.fl4">Pay once — no recurring subscription</li>
             </ul>
           </article>
 
           <article class="price-card">
             <h3 data-i18n="price.y.title">Yearly</h3>
-            <div class="price-amount">€19.99 <span data-i18n="price.y.unit">/ year</span></div>
-            <p class="price-desc" data-i18n="price.y.desc">Save over 30% compared to monthly with one simple annual plan.</p>
+            <div class="price-amount"><strong data-price-key="yearly">$19.99</strong> <span data-i18n="price.y.unit">/ year</span></div>
+            <p class="price-desc" data-i18n="price.y.desc">Full access to the complete app and save over 30% compared to monthly.</p>
             <ul class="price-features">
-              <li data-i18n="price.f1">Every KinoGlow Pro feature</li>
-              <li data-i18n="price.f2">Multi-Screen, Pause Live TV &amp; Recordings</li>
-              <li data-i18n="price.f3">Profiles, Themes &amp; Kids Lock</li>
-              <li data-i18n="price.fy4">Cancel anytime via Apple Account</li>
+              <li data-i18n="price.f1">The entire app — no locked features or tiers</li>
+              <li data-i18n="price.f2">Zero ads, zero tracking, zero fine print</li>
+              <li data-i18n="price.f3">All updates included</li>
+              <li data-i18n="price.f4">Cancel anytime via your Apple Account</li>
             </ul>
           </article>
         </div>
 
-        <p class="trial-note" data-i18n="price.note">Prices shown in EUR; local Mac App Store pricing may vary by region.</p>
+        <p class="trial-note" data-i18n="price.note">Exact pricing in your local currency is shown automatically in the Mac App Store.</p>
       </div>
     </section>
 
@@ -514,7 +522,7 @@
     </div>
   </footer>
 
-  <script src="/assets/i18n.js?v=3" defer></script>
-  <script src="/assets/main.js?v=3" defer></script>
+  <script src="/assets/i18n.js?v=4" defer></script>
+  <script src="/assets/main.js?v=4" defer></script>
 </body>
 </html>

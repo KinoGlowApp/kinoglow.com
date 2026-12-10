@@ -228,7 +228,46 @@
     });
   }
 
-  // 7. Click-to-copy color swatches on /press
+  // 7. Auto-detected International Currency Display (USD / EUR / GBP — zero IP/cookies)
+  const currencyBtns = document.querySelectorAll("[data-currency-btn]");
+  const priceEls = document.querySelectorAll("[data-price-key]");
+  const CURRENCIES = {
+    USD: { monthly: "$2.49", yearly: "$19.99", lifetime: "$29.99" },
+    EUR: { monthly: "€2.49", yearly: "€19.99", lifetime: "€29.99" },
+    GBP: { monthly: "£2.49", yearly: "£19.99", lifetime: "£29.99" },
+  };
+
+  const detectCurrency = () => {
+    try {
+      const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+      const nav = (navigator.language || "").toUpperCase();
+      if (tz === "Europe/London" || nav.endsWith("-GB")) return "GBP";
+      if (tz.startsWith("Europe/") || ["NL", "DE", "FR", "ES", "IT"].some((c) => nav.startsWith(c))) return "EUR";
+      return "USD";
+    } catch {
+      return "USD";
+    }
+  };
+
+  const applyCurrency = (code) => {
+    const map = CURRENCIES[code] || CURRENCIES.USD;
+    priceEls.forEach((el) => {
+      const k = el.dataset.priceKey;
+      if (map[k]) el.textContent = map[k];
+    });
+    currencyBtns.forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.currencyBtn === code);
+    });
+  };
+
+  if (priceEls.length) {
+    applyCurrency(detectCurrency());
+    currencyBtns.forEach((btn) => {
+      btn.addEventListener("click", () => applyCurrency(btn.dataset.currencyBtn));
+    });
+  }
+
+  // 8. Click-to-copy color swatches on /press
   document.querySelectorAll("[data-copy-hex]").forEach((card) => {
     card.addEventListener("click", async () => {
       const hex = card.dataset.copyHex;
