@@ -43,6 +43,8 @@ html {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  max-width: 100%;
 }
 
 body {
@@ -53,6 +55,7 @@ body {
   color: var(--ink);
   line-height: 1.6;
   overflow-x: clip;
+  max-width: 100%;
 }
 
 /* Subtle drifting ambient cinema backdrop (Apple keynote feel) */
@@ -524,6 +527,43 @@ img {
 .hero-meta {
   font-size: 0.86rem;
   color: var(--ink-muted);
+}
+
+/* Hero Platform Icons Strip */
+.hero-platforms {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 6px auto 14px;
+}
+
+.platform-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid var(--border);
+  color: var(--ink-secondary);
+  font-size: 0.8rem;
+  font-weight: 500;
+  transition: border-color 0.18s ease, background 0.18s ease, color 0.18s ease, transform 0.18s ease;
+}
+
+.platform-chip:hover {
+  border-color: rgba(255, 178, 56, 0.42);
+  background: rgba(255, 255, 255, 0.085);
+  color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.platform-chip svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: var(--champagne);
 }
 
 /* =====================================================================
@@ -1557,47 +1597,248 @@ img {
   color: var(--ink-secondary);
 }
 
-/* Roadmap */
-.roadmap-grid {
+/* Supported Sources Grid */
+.sources-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 14px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
 }
 
-.roadmap-item {
-  padding: 22px 20px;
-  border-radius: var(--radius-sm);
+.source-card {
+  padding: 24px 22px;
+  border-radius: var(--radius-md);
   background: var(--bg-card);
   border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
 }
 
-.roadmap-item.current {
-  border-color: rgba(255, 178, 56, 0.4);
+.source-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--border-strong);
+  background: var(--bg-card-hover);
 }
 
-.roadmap-status {
-  display: inline-block;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  margin-bottom: 8px;
+.source-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.source-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(255, 178, 56, 0.16), rgba(255, 94, 126, 0.14));
+  border: 1px solid rgba(255, 178, 56, 0.26);
+  color: var(--champagne);
+  flex-shrink: 0;
+}
+
+.source-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.source-card h3 {
+  margin: 0;
+  font-size: 1.04rem;
+  letter-spacing: -0.01em;
+}
+
+.source-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+  line-height: 1.55;
+}
+
+.sources-note {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 0.86rem;
   color: var(--ink-muted);
 }
 
-.roadmap-item.current .roadmap-status {
-  color: var(--gold);
+/* Platforms Grid (Launch-Ready — All 5 Platforms with Icons) */
+.platforms-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
 }
 
-.roadmap-item h3 {
-  margin: 0 0 6px;
+.platform-card {
+  padding: 22px 18px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+}
+
+.platform-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 178, 56, 0.42);
+  background: var(--bg-card-hover);
+}
+
+.platform-card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(255, 178, 56, 0.18), rgba(139, 92, 246, 0.16));
+  border: 1px solid rgba(255, 178, 56, 0.28);
+  color: var(--champagne);
+}
+
+.platform-card-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.platform-card h3 {
+  margin: 2px 0 0;
   font-size: 1.05rem;
+  letter-spacing: -0.015em;
 }
 
-.roadmap-item p {
+.platform-card p {
   margin: 0;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   color: var(--ink-secondary);
+  line-height: 1.48;
+  flex: 1;
+}
+
+.platform-store-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: center;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.platform-store-link:hover {
+  background: linear-gradient(135deg, var(--gold), var(--coral));
+  border-color: transparent;
+  color: #0b0a0e;
+}
+
+/* Platform-Specific Feature Matrix Table */
+.platform-matrix-wrap {
+  margin-top: 34px;
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+
+.platform-matrix {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.platform-matrix th,
+.platform-matrix td {
+  padding: 14px 16px;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+
+.platform-matrix tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.platform-matrix th:first-child,
+.platform-matrix td:first-child {
+  text-align: left;
+  padding-left: 22px;
+  font-weight: 500;
+  color: var(--ink);
+  min-width: 210px;
+}
+
+.platform-matrix thead th {
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.84rem;
+  padding-top: 16px;
+  padding-bottom: 16px;
+}
+
+.matrix-th-inner {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.matrix-th-inner svg {
+  width: 18px;
+  height: 18px;
+  color: var(--champagne);
+}
+
+.platform-matrix tbody tr:hover {
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.matrix-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(46, 160, 67, 0.16);
+  border: 1px solid rgba(46, 160, 67, 0.42);
+  color: #4ade80;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.matrix-tag {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--ink-secondary);
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.matrix-footnote {
+  margin-top: 14px;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  text-align: center;
 }
 
 /* Disclaimer box */
@@ -1914,9 +2155,16 @@ img {
   }
 }
 
+@media (max-width: 1024px) {
+  .platforms-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
 @media (max-width: 960px) {
   .bento-grid,
-  .pricing-grid {
+  .pricing-grid,
+  .sources-grid {
     grid-template-columns: 1fr 1fr;
   }
   .bento-card.span-2 {
@@ -1926,7 +2174,7 @@ img {
     grid-template-columns: 1fr;
     padding: 32px;
   }
-  .roadmap-grid {
+  .platforms-grid {
     grid-template-columns: 1fr 1fr;
   }
   .app-shell {
@@ -1952,25 +2200,19 @@ img {
   }
 }
 
-@media (max-width: 720px) {
-  .macbook-stage {
-    min-height: auto;
-    --open: 1 !important;
-  }
-  .macbook-sticky {
-    position: relative;
-    top: 0;
-  }
-  .macbook-lid {
-    width: 100%;
-    padding: 8px;
-  }
-  .macbook-notch,
-  .scroll-hint {
-    display: none;
+@media (max-width: 860px) {
+  .nav-inner > nav {
+    display: contents;
   }
   .mobile-menu-btn {
     display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: auto;
+    width: 42px;
+    height: 42px;
+    padding: 0;
+    flex-shrink: 0;
   }
   .nav-links {
     display: none;
@@ -1981,27 +2223,118 @@ img {
     flex-direction: column;
     align-items: stretch;
     gap: 6px;
-    padding: 16px 24px 20px;
-    background: rgba(10, 10, 15, 0.96);
+    padding: 16px 24px 22px;
+    background: rgba(10, 10, 15, 0.98);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
     border-bottom: 1px solid var(--border);
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
+    z-index: 120;
   }
   .nav-links.open {
     display: flex;
   }
   .nav-links a {
     padding: 10px 4px;
+    display: block;
+  }
+  .nav-links .nav-cta {
+    justify-content: center;
+    margin-top: 6px;
+    padding: 12px 16px;
+  }
+  .lang-wrap {
+    margin-top: 4px;
+  }
+  .lang-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 10px 14px;
+  }
+  .lang-menu {
+    position: static;
+    width: 100%;
+    margin-top: 8px;
+    box-shadow: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .container {
+    padding: 0 18px;
+  }
+  .macbook-stage {
+    min-height: auto;
+    padding: 8px 0 40px;
+    --open: 1 !important;
+  }
+  .macbook-sticky {
+    position: relative;
+    top: 0;
+  }
+  .macbook-halo {
+    inset: -16px 0 0;
+  }
+  .macbook-lid {
+    width: 100%;
+    padding: 8px;
+    border-radius: 16px 16px 6px 6px;
+  }
+  .macbook-screen {
+    min-height: auto;
+  }
+  .macbook-base {
+    width: 100%;
+  }
+  .macbook-shadow {
+    width: 90%;
+  }
+  .macbook-notch,
+  .scroll-hint {
+    display: none;
   }
   .bento-grid,
   .pricing-grid,
-  .roadmap-grid,
+  .sources-grid,
+  .platforms-grid,
   .poster-grid,
-  .guide-row {
+  .guide-row,
+  .channel-switcher {
     grid-template-columns: 1fr;
   }
   .bento-card.span-2 {
     grid-column: span 1;
   }
   .hero {
-    padding: 56px 0 32px;
+    padding: 44px 0 28px;
+  }
+  .hero-actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  .hero-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .privacy-banner {
+    padding: 26px 20px;
+    gap: 24px;
+  }
+  .section {
+    padding: 58px 0;
+  }
+  .platform-matrix th:first-child,
+  .platform-matrix td:first-child {
+    position: sticky;
+    left: 0;
+    background: #121118;
+    z-index: 2;
+    min-width: 160px;
+    padding-left: 14px;
+    font-size: 0.82rem;
+    box-shadow: 6px 0 12px rgba(0, 0, 0, 0.28);
+  }
+  .platform-matrix thead th:first-child {
+    background: #16151e;
   }
 }
