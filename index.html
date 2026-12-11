@@ -23,7 +23,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="128x128" href="/assets/icon-128.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/styles.css?v=8">
+  <link rel="stylesheet" href="/assets/styles.css?v=9">
 </head>
 <body>
   <header class="site-header">
@@ -119,30 +119,83 @@
       </div>
     </section>
 
-    <!-- 3D Scroll-Opening MacBook Pro + Interactive KinoGlow App -->
-    <section class="macbook-stage" data-macbook-stage aria-label="Interactive KinoGlow MacBook Pro preview">
-      <div class="container macbook-sticky">
-        <div class="macbook-scene">
-          <div class="macbook-halo" aria-hidden="true"></div>
+    <!-- Cinema OLED Television + Animated Boot Splash & Interactive KinoGlow App -->
+    <section class="tv-stage" data-tv-stage aria-label="Interactive KinoGlow Television preview">
+      <div class="container tv-sticky">
+        <div class="tv-scene">
+          <div class="tv-ambilight" aria-hidden="true"></div>
 
-          <div class="macbook-lid">
-            <div class="macbook-notch" aria-hidden="true"></div>
-            <div class="macbook-screen">
-              <!-- macOS Window Bar -->
-              <div class="app-topbar">
-                <div class="traffic-lights" aria-hidden="true">
-                  <span class="tl-red"></span>
-                  <span class="tl-yellow"></span>
-                  <span class="tl-green"></span>
-                </div>
-                <div class="app-topbar-right">
-                  <button class="app-mini-btn" type="button" data-quad-toggle data-i18n="app.quad">⊞ 2×2 Multi-Screen</button>
-                  <span class="mac-badge" data-theme-name>KinoGlow</span>
+          <div class="tv-frame">
+            <div class="tv-screen" data-tv-screen>
+              <!-- Animated KinoGlow Boot Splash Screen (matches macOS/TV app 1:1) -->
+              <div class="tv-boot-overlay" data-tv-boot aria-label="KinoGlow boot screen">
+                <div class="tv-boot-bloom tv-boot-bloom-gold" aria-hidden="true"></div>
+                <div class="tv-boot-bloom tv-boot-bloom-violet" aria-hidden="true"></div>
+                <div class="tv-boot-center">
+                  <div class="tv-boot-emblem-wrap">
+                    <div class="tv-boot-shockwave" aria-hidden="true"></div>
+                    <svg class="tv-boot-svg" viewBox="0 0 200 200" width="136" height="136" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="kgHaloGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#FFD27C"/>
+                          <stop offset="28%" stop-color="#FFB238"/>
+                          <stop offset="64%" stop-color="#FF5E7E"/>
+                          <stop offset="100%" stop-color="#8B5CF6"/>
+                        </linearGradient>
+                        <linearGradient id="kgBezelGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="#33303B"/>
+                          <stop offset="50%" stop-color="#17171F"/>
+                          <stop offset="100%" stop-color="#0D0D12"/>
+                        </linearGradient>
+                        <linearGradient id="kgBezelStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                          <stop offset="0%" stop-color="rgba(255,255,255,0.48)"/>
+                          <stop offset="55%" stop-color="rgba(255,255,255,0.10)"/>
+                          <stop offset="100%" stop-color="rgba(139,92,246,0.36)"/>
+                        </linearGradient>
+                        <radialGradient id="kgDiscGrad" cx="30%" cy="25%" r="75%">
+                          <stop offset="0%" stop-color="#1A141F"/>
+                          <stop offset="100%" stop-color="#0A0A0F"/>
+                        </radialGradient>
+                        <filter id="kgGlow" x="-30%" y="-30%" width="160%" height="160%">
+                          <feGaussianBlur stdDeviation="5.5" result="blur"/>
+                          <feMerge>
+                            <feMergeNode in="blur"/>
+                            <feMergeNode in="SourceGraphic"/>
+                          </feMerge>
+                        </filter>
+                      </defs>
+                      <circle class="tv-boot-disc" cx="100" cy="100" r="76" fill="url(#kgDiscGrad)"/>
+                      <circle class="tv-boot-ring-glow" cx="100" cy="100" r="80" fill="none" stroke="url(#kgHaloGrad)" stroke-width="15" opacity="0.34" filter="url(#kgGlow)"/>
+                      <circle class="tv-boot-ring" cx="100" cy="100" r="80" fill="none" stroke="url(#kgHaloGrad)" stroke-width="11" stroke-linecap="round" transform="rotate(-135 100 100)"/>
+                      <g class="tv-boot-play-group">
+                        <path class="tv-boot-play-glow" d="M77 75 C77 65 86 60 95 65 L133 88 C142 93 142 107 133 112 L95 135 C86 140 77 135 77 125 Z" fill="url(#kgHaloGrad)" opacity="0.58" filter="url(#kgGlow)"/>
+                        <path class="tv-boot-bezel" d="M77 75 C77 65 86 60 95 65 L133 88 C142 93 142 107 133 112 L95 135 C86 140 77 135 77 125 Z" fill="url(#kgBezelGrad)" stroke="url(#kgBezelStroke)" stroke-width="1.8"/>
+                        <path class="tv-boot-core" d="M83 78.5 C83 72.2 89 69.2 94.6 72.5 L127.6 92.2 C133.2 95.6 133.2 104.4 127.6 107.8 L94.6 127.5 C89 130.8 83 127.8 83 121.5 Z" fill="url(#kgHaloGrad)" stroke="rgba(255,255,255,0.44)" stroke-width="1.1"/>
+                      </g>
+                    </svg>
+                  </div>
+                  <div class="tv-boot-wordmark" aria-hidden="true">
+                    <span class="tv-boot-kino">Kino</span><span class="tv-boot-glow">Glow</span>
+                  </div>
                 </div>
               </div>
 
-              <!-- Interactive KinoGlow Interface -->
-              <div class="app-shell">
+              <!-- Interactive KinoGlow App Content (revealed cleanly after boot splash) -->
+              <div class="tv-app-layer" data-tv-app>
+                <!-- TV-Native Top Bar -->
+                <div class="app-topbar">
+                  <div class="tv-app-brand">
+                    <img src="/assets/icon-128.png" alt="" width="20" height="20" aria-hidden="true">
+                    <span>KinoGlow</span>
+                  </div>
+                  <div class="app-topbar-right">
+                    <button class="app-mini-btn" type="button" data-quad-toggle data-i18n="app.quad">⊞ 2×2 Multi-Screen</button>
+                    <span class="mac-badge" data-theme-name>KinoGlow</span>
+                  </div>
+                </div>
+
+                <!-- Interactive KinoGlow Interface -->
+                <div class="app-shell">
                 <aside class="app-sidebar" aria-label="Preview sections">
                   <div class="sidebar-heading" data-i18n="app.watch">Watch</div>
                   <button class="sidebar-tab active" type="button" data-app-tab="live"><span data-i18n="app.live">Live TV</span><span class="sidebar-pill">UHD</span></button>
@@ -323,15 +376,29 @@
                   </div>
                 </div>
               </div>
+              </div>
+            </div>
+            <div class="tv-chin" aria-hidden="true">
+              <span class="tv-chin-brand">KINOGLOW OLED</span>
+              <span class="tv-power-led" data-tv-led></span>
             </div>
           </div>
 
-          <div class="macbook-hinge" aria-hidden="true"></div>
-          <div class="macbook-base" aria-hidden="true"></div>
-          <div class="macbook-shadow" aria-hidden="true"></div>
+          <div class="tv-stand-neck" aria-hidden="true"></div>
+          <div class="tv-stand-base" aria-hidden="true"></div>
+          <div class="tv-shadow" aria-hidden="true"></div>
         </div>
 
-        <button class="scroll-hint" type="button" data-open-now>↓ Scroll to open MacBook</button>
+        <div class="tv-controls-bar">
+          <button class="tv-ctrl-btn" type="button" data-tv-replay>
+            <span aria-hidden="true">↻</span>
+            <span data-i18n="tv.replay">Replay TV Startup</span>
+          </button>
+          <button class="tv-ctrl-btn" type="button" data-tv-sound aria-pressed="true">
+            <span data-tv-sound-icon aria-hidden="true">🔊</span>
+            <span data-tv-sound-label data-i18n="tv.sound_on">Sound On</span>
+          </button>
+        </div>
 
         <!-- Theme Switcher -->
         <div class="theme-picker" role="group" aria-label="Preview KinoGlow themes">
@@ -726,7 +793,7 @@
     </div>
   </footer>
 
-  <script src="/assets/i18n.js?v=8" defer></script>
-  <script src="/assets/main.js?v=8" defer></script>
+  <script src="/assets/i18n.js?v=9" defer></script>
+  <script src="/assets/main.js?v=9" defer></script>
 </body>
 </html>

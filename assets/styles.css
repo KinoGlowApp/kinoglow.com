@@ -567,163 +567,328 @@ img {
 }
 
 /* =====================================================================
-   3D Scroll-Opening Space Black MacBook Pro + Interactive KinoGlow App
-   Zero sticky dead-scroll — opens smoothly as it scrolls into center view
+/* =====================================================================
+   Cinema OLED Television + Animated Boot Splash & Interactive KinoGlow App
    ===================================================================== */
-.macbook-stage {
-  --open: 1;
+.tv-stage {
   position: relative;
   padding: 20px 0 56px;
 }
 
-.macbook-sticky {
+.tv-sticky {
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-.macbook-scene {
+.tv-scene {
   position: relative;
   width: 100%;
-  max-width: 960px;
+  max-width: 980px;
   margin: 0 auto;
-  perspective: 2200px;
-  perspective-origin: 50% 42%;
 }
 
-/* Ambient backlight glow that wakes up as the lid opens */
-.macbook-halo {
+.tv-ambilight {
   position: absolute;
-  inset: -40px -30px 10px;
+  inset: -44px -36px 26px;
   border-radius: 50%;
   background:
-    radial-gradient(52% 58% at 28% 48%, color-mix(in srgb, var(--accent-1) 34%, transparent), transparent 72%),
-    radial-gradient(50% 56% at 72% 45%, color-mix(in srgb, var(--accent-2) 30%, transparent), transparent 72%),
-    radial-gradient(46% 50% at 50% 30%, rgba(139, 92, 246, 0.24), transparent 74%);
-  filter: blur(52px);
-  opacity: calc(0.18 + var(--open) * 0.82);
-  transform: scale(calc(0.84 + var(--open) * 0.16));
+    radial-gradient(52% 58% at 24% 48%, color-mix(in srgb, var(--accent-1) 36%, transparent), transparent 72%),
+    radial-gradient(50% 56% at 76% 45%, color-mix(in srgb, var(--accent-2) 32%, transparent), transparent 72%),
+    radial-gradient(46% 50% at 50% 28%, rgba(139, 92, 246, 0.24), transparent 74%);
+  filter: blur(56px);
+  opacity: 0.92;
   pointer-events: none;
-  transition: background 0.35s ease;
+  transition: background 0.45s ease, opacity 0.6s ease;
   z-index: 0;
 }
 
-/* MacBook Pro Lid (3D Hinged Display) */
-.macbook-lid {
+.tv-frame {
   position: relative;
   z-index: 2;
-  width: 90%;
-  margin: 0 auto;
-  border-radius: 22px 22px 6px 6px;
-  padding: 11px 11px 14px;
-  background: linear-gradient(160deg, #2a2a30 0%, #141418 45%, #0c0c0f 100%);
+  width: 100%;
+  border-radius: 20px;
+  padding: 10px 10px 0;
+  background: linear-gradient(160deg, #2d2d35 0%, #15151a 42%, #0a0a0e 100%);
   box-shadow:
-    0 0 0 1px rgba(255, 255, 255, 0.16) inset,
-    0 1px 0 rgba(255, 255, 255, 0.24) inset,
-    0 34px 70px rgba(0, 0, 0, 0.72);
-  transform-origin: bottom center;
-  transform: rotateX(calc((1 - var(--open)) * -76deg));
-  transform-style: preserve-3d;
-  will-change: transform;
+    0 0 0 1px rgba(255, 255, 255, 0.17) inset,
+    0 1px 0 rgba(255, 255, 255, 0.28) inset,
+    0 36px 80px rgba(0, 0, 0, 0.78);
 }
 
-/* Subtle screen glass sheen when lid is tilted closed */
-.macbook-lid::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(125deg, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 42%, transparent 65%);
-  opacity: calc((1 - var(--open)) * 0.75);
+.tv-screen {
+  position: relative;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #040407;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  min-height: 490px;
+  display: flex;
+  flex-direction: column;
+}
+
+.tv-app-layer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 490px;
+  background:
+    radial-gradient(560px 300px at 18% 0%, color-mix(in srgb, var(--accent-1) 18%, transparent), transparent 65%),
+    radial-gradient(540px 300px at 88% 100%, color-mix(in srgb, var(--accent-2) 16%, transparent), transparent 65%),
+    #0b0a10;
+  opacity: 0;
+  transform: scale(0.985);
+  filter: blur(8px);
+  transition: opacity 0.78s cubic-bezier(0.18, 0.96, 0.3, 1), transform 0.78s cubic-bezier(0.18, 0.96, 0.3, 1), filter 0.78s ease, background 0.35s ease;
   pointer-events: none;
 }
 
-/* Authentic MacBook Pro top camera notch */
-.macbook-notch {
+.tv-screen.is-ready .tv-app-layer {
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0);
+  pointer-events: auto;
+}
+
+.tv-boot-overlay {
   position: absolute;
-  top: 11px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 114px;
-  height: 17px;
-  background: #070709;
-  border-radius: 0 0 9px 9px;
-  z-index: 12;
+  inset: 0;
+  z-index: 20;
+  background: #020205;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0);
+  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), filter 0.72s ease;
+}
+
+.tv-screen.is-ready .tv-boot-overlay {
+  opacity: 0;
+  transform: scale(1.05);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+.tv-boot-bloom {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  filter: blur(44px);
+  opacity: 0;
+  transform: scale(0.45);
+  transition: opacity 0.85s ease, transform 0.85s ease;
+  pointer-events: none;
+}
+
+.tv-boot-bloom-gold {
+  background: radial-gradient(circle, rgba(255, 178, 56, 0.32), rgba(255, 94, 126, 0.12) 55%, transparent 74%);
+  margin-left: -120px;
+  margin-top: -70px;
+}
+
+.tv-boot-bloom-violet {
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.28), rgba(255, 94, 126, 0.10) 55%, transparent 74%);
+  margin-left: 110px;
+  margin-top: 70px;
+}
+
+.tv-boot-overlay.boot-active .tv-boot-bloom {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.tv-boot-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.tv-boot-emblem-wrap {
+  position: relative;
+  width: 136px;
+  height: 136px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.macbook-notch::before {
-  content: "";
-  width: 5px;
-  height: 5px;
+.tv-boot-shockwave {
+  position: absolute;
+  width: 120px;
+  height: 120px;
   border-radius: 50%;
-  background: radial-gradient(circle, #385898 0%, #111827 70%);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08);
+  border: 1.6px solid rgba(255, 210, 124, 0.72);
+  opacity: 0;
+  transform: scale(0.48);
+  pointer-events: none;
 }
 
-/* Inner Retina Display */
-.macbook-screen {
-  position: relative;
-  border-radius: 12px 12px 4px 4px;
-  overflow: hidden;
-  background:
-    radial-gradient(560px 300px at 18% 0%, color-mix(in srgb, var(--accent-1) 18%, transparent), transparent 65%),
-    radial-gradient(540px 300px at 88% 100%, color-mix(in srgb, var(--accent-2) 16%, transparent), transparent 65%),
-    #0b0a10;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  min-height: 465px;
+.tv-boot-overlay.boot-ignited .tv-boot-shockwave {
+  animation: tvShockwave 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes tvShockwave {
+  0% { opacity: 0.82; transform: scale(0.5); }
+  100% { opacity: 0; transform: scale(1.68); }
+}
+
+.tv-boot-svg {
+  opacity: 0;
+  transform: translateY(14px) scale(0.9);
+  transition: opacity 0.65s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tv-boot-overlay.boot-active .tv-boot-svg {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.tv-boot-overlay.boot-ignited .tv-boot-svg {
+  animation: tvLogoFloat 3.2s ease-in-out infinite;
+}
+
+@keyframes tvLogoFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.tv-boot-ring {
+  stroke-dasharray: 503;
+  stroke-dashoffset: 503;
+  transition: stroke-dashoffset 0.88s cubic-bezier(0.32, 0.08, 0.24, 1);
+}
+
+.tv-boot-overlay.boot-active .tv-boot-ring {
+  stroke-dashoffset: 0;
+}
+
+.tv-boot-play-group {
+  transform-origin: 100px 100px;
+  opacity: 0;
+  transform: scale(0.82);
+  transition: opacity 0.52s ease 0.28s, transform 0.56s cubic-bezier(0.22, 1, 0.36, 1) 0.28s;
+}
+
+.tv-boot-overlay.boot-active .tv-boot-play-group {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.tv-boot-core,
+.tv-boot-play-glow {
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+
+.tv-boot-overlay.boot-ignited .tv-boot-core {
+  opacity: 1;
+}
+
+.tv-boot-overlay.boot-ignited .tv-boot-play-glow {
+  opacity: 0.65;
+}
+
+.tv-boot-wordmark {
+  font-size: 2.35rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
   display: flex;
-  flex-direction: column;
-  opacity: calc(0.28 + var(--open) * 0.72);
-  transition: background 0.35s ease;
 }
 
-/* MacBook Hinge & Space Black Aluminum Deck */
-.macbook-hinge {
+.tv-boot-kino {
+  color: #fbf9f5;
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(8px);
+  transition: opacity 0.55s ease, filter 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tv-boot-glow {
+  background: linear-gradient(135deg, #FFD27C 0%, #FFB238 45%, #FF5E7E 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  opacity: 0;
+  filter: blur(8px);
+  transform: translateY(8px) scale(0.95);
+  transition: opacity 0.58s ease 0.1s, filter 0.58s ease 0.1s, transform 0.58s cubic-bezier(0.22, 1, 0.36, 1) 0.1s;
+}
+
+.tv-boot-overlay.boot-wordmark .tv-boot-kino,
+.tv-boot-overlay.boot-wordmark .tv-boot-glow {
+  opacity: 1;
+  filter: blur(0);
+  transform: translateY(0) scale(1);
+}
+
+.tv-chin {
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   position: relative;
-  z-index: 3;
-  width: 78%;
-  height: 8px;
-  margin: -1px auto 0;
-  border-radius: 0 0 6px 6px;
-  background: linear-gradient(180deg, #070709 0%, #24242a 60%, #101014 100%);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
 }
 
-.macbook-base {
+.tv-chin-brand {
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  color: rgba(255, 255, 255, 0.28);
+}
+
+.tv-power-led {
+  position: absolute;
+  right: 18px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff5f57;
+  box-shadow: 0 0 6px rgba(255, 95, 87, 0.7);
+  transition: background 0.5s ease, box-shadow 0.5s ease;
+}
+
+.tv-power-led.on {
+  background: var(--accent-1);
+  box-shadow: 0 0 10px var(--accent-1);
+}
+
+.tv-stand-neck {
+  width: 118px;
+  height: 36px;
+  margin: -1px auto 0;
+  background: linear-gradient(90deg, #121218 0%, #2a2a33 30%, #3a3a44 50%, #24242c 70%, #101016 100%);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.75);
   position: relative;
   z-index: 1;
-  width: 100%;
-  height: 22px;
-  margin-top: -2px;
-  border-radius: 4px 4px 18px 18px;
-  background: linear-gradient(180deg, #34343c 0%, #202026 36%, #141418 82%, #0b0b0e 100%);
+}
+
+.tv-stand-base {
+  width: 340px;
+  max-width: 68%;
+  height: 14px;
+  margin: -2px auto 0;
+  border-radius: 10px 10px 14px 14px;
+  background: linear-gradient(180deg, #3c3c46 0%, #23232a 48%, #111116 100%);
   box-shadow:
-    0 1px 0 rgba(255, 255, 255, 0.24) inset,
-    0 -1px 0 rgba(0, 0, 0, 0.7) inset,
-    0 24px 46px rgba(0, 0, 0, 0.82);
+    0 1px 0 rgba(255, 255, 255, 0.26) inset,
+    0 20px 44px rgba(0, 0, 0, 0.85);
+  position: relative;
+  z-index: 2;
 }
 
-/* Front thumb indent on the MacBook Pro deck */
-.macbook-base::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 128px;
-  height: 7px;
-  border-radius: 0 0 8px 8px;
-  background: linear-gradient(180deg, #16161b 0%, #25252d 100%);
-  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.14);
-}
-
-/* Subtle floor reflection under the MacBook */
-.macbook-shadow {
-  width: 88%;
+.tv-shadow {
+  width: 78%;
   height: 24px;
   margin: -6px auto 0;
   border-radius: 50%;
@@ -732,27 +897,57 @@ img {
   pointer-events: none;
 }
 
-.scroll-hint {
-  margin-top: 14px;
-  font-size: 0.82rem;
-  color: var(--ink-muted);
+.tv-controls-bar {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.tv-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  background: rgba(255, 255, 255, 0.055);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.tv-ctrl-btn:hover {
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+.tv-ctrl-btn.pulse-sound {
+  color: #0b0a0e;
+  background: var(--accent-1);
+  border-color: var(--accent-1);
+}
+
+.tv-app-brand {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  opacity: calc(1 - var(--open) * 1.15);
-  transition: opacity 0.25s ease;
-  cursor: pointer;
-  background: none;
-  border: none;
-  padding: 4px 10px;
-}
-
-.scroll-hint:hover {
+  font-size: 0.82rem;
+  font-weight: 700;
   color: var(--ink);
 }
 
+.tv-app-brand img {
+  border-radius: 5px;
+}
+
 /* =====================================================================
-   Interactive KinoGlow App UI inside the MacBook Display
+   Interactive KinoGlow App UI inside the Television Display
    ===================================================================== */
 .app-topbar {
   display: flex;
@@ -2142,16 +2337,14 @@ img {
     filter: none !important;
     transition: none !important;
   }
-  .macbook-stage {
-    min-height: auto;
-    --open: 1 !important;
-  }
-  .macbook-sticky {
-    position: relative;
-    top: 0;
-  }
-  .scroll-hint {
+  .tv-boot-overlay {
     display: none;
+  }
+  .tv-app-layer {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    pointer-events: auto !important;
   }
 }
 
@@ -2263,35 +2456,27 @@ img {
   .container {
     padding: 0 18px;
   }
-  .macbook-stage {
-    min-height: auto;
+  .tv-stage {
     padding: 8px 0 40px;
-    --open: 1 !important;
   }
-  .macbook-sticky {
-    position: relative;
-    top: 0;
-  }
-  .macbook-halo {
+  .tv-ambilight {
     inset: -16px 0 0;
   }
-  .macbook-lid {
-    width: 100%;
-    padding: 8px;
-    border-radius: 16px 16px 6px 6px;
+  .tv-frame {
+    padding: 7px 7px 0;
+    border-radius: 14px;
   }
-  .macbook-screen {
-    min-height: auto;
+  .tv-screen,
+  .tv-app-layer {
+    min-height: 410px;
   }
-  .macbook-base {
-    width: 100%;
+  .tv-stand-neck {
+    width: 78px;
+    height: 22px;
   }
-  .macbook-shadow {
-    width: 90%;
-  }
-  .macbook-notch,
-  .scroll-hint {
-    display: none;
+  .tv-stand-base {
+    width: 210px;
+    height: 10px;
   }
   .bento-grid,
   .pricing-grid,

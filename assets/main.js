@@ -93,58 +93,140 @@
     });
   }
 
-  // 3. Natural Scroll-Driven 3D MacBook Pro Opening (zero sticky scroll trap)
-  const stage = document.querySelector("[data-macbook-stage]");
-  const scrollHint = document.querySelector("[data-open-now]");
-  if (stage) {
+  // 3. Cinema OLED Television Boot Splash + Chime Audio + Reveal into Interactive App
+  const tvStage = document.querySelector("[data-tv-stage]");
+  const tvScreen = document.querySelector("[data-tv-screen]");
+  const tvBoot = document.querySelector("[data-tv-boot]");
+  const tvLed = document.querySelector("[data-tv-led]");
+  const tvReplayBtn = document.querySelector("[data-tv-replay]");
+  const tvSoundBtn = document.querySelector("[data-tv-sound]");
+  const tvSoundIcon = document.querySelector("[data-tv-sound-icon]");
+  const tvSoundLabel = document.querySelector("[data-tv-sound-label]");
+
+  if (tvStage && tvScreen && tvBoot) {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const isSmall = () => window.innerWidth <= 720;
+    const bootAudio = new Audio("/assets/kinoglow_boot_chime.m4a");
+    const revealAudio = new Audio("/assets/kinoglow_reveal_chime.m4a");
+    bootAudio.volume = 0.48;
+    revealAudio.volume = 0.42;
+    bootAudio.preload = "auto";
+    revealAudio.preload = "auto";
 
-    let current = prefersReduced || isSmall() ? 1 : 0.16;
-    let target = current;
-    let rafId = null;
+    let soundEnabled = true;
+    let bootTimers = [];
+    let hasAutoBooted = false;
 
-    const easeOutCubic = (t) => 1 - Math.pow(1 - t, 3);
-
-    const computeTarget = () => {
-      if (prefersReduced || isSmall()) return 1;
-      const rect = stage.getBoundingClientRect();
-      const vh = window.innerHeight || 800;
-      // Opens smoothly as the MacBook enters from the bottom and reaches 100% open at comfortable reading position
-      const start = vh * 0.86;
-      const end = vh * 0.22;
-      const raw = (start - rect.top) / (start - end);
-      const clamped = Math.max(0.12, Math.min(1, raw));
-      return easeOutCubic(clamped);
+    const clearBootTimers = () => {
+      bootTimers.forEach((id) => clearTimeout(id));
+      bootTimers = [];
     };
 
-    const tick = () => {
-      const diff = target - current;
-      if (Math.abs(diff) < 0.002) {
-        current = target;
-        stage.style.setProperty("--open", current.toFixed(4));
-        rafId = null;
+    const updateSoundUI = (blockedByAutoplay = false) => {
+      if (!tvSoundBtn) return;
+      tvSoundBtn.setAttribute("aria-pressed", String(soundEnabled));
+      tvSoundBtn.classList.toggle("pulse-sound", blockedByAutoplay && soundEnabled);
+      if (tvSoundIcon) tvSoundIcon.textContent = soundEnabled ? "🔊" : "🔇";
+      if (tvSoundLabel) {
+        const lang = document.documentElement.lang || "en";
+        const t = dict[lang] || dict.en || {};
+        if (blockedByAutoplay && soundEnabled) {
+          tvSoundLabel.textContent = t["tv.enable_sound"] || "Play with Sound";
+        } else {
+          tvSoundLabel.textContent = soundEnabled ? (t["tv.sound_on"] || "Sound On") : (t["tv.sound_off"] || "Sound Off");
+        }
+      }
+    };
+
+    const tryPlayAudio = (audioEl, isBoot) => {
+      if (!soundEnabled) return;
+      try {
+        audioEl.currentTime = 0;
+        const p = audioEl.play();
+        if (p && typeof p.catch === "function") {
+          p.catch(() => {
+            if (isBoot) updateSoundUI(true);
+          });
+        }
+      } catch {
+        if (isBoot) updateSoundUI(true);
+      }
+    };
+
+    const runTVBootSequence = (fromUserGesture = false) => {
+      clearBootTimers();
+      if (prefersReduced) {
+        if (tvLed) tvLed.classList.add("on");
+        tvScreen.classList.add("is-ready");
         return;
       }
-      current += diff * 0.18;
-      stage.style.setProperty("--open", current.toFixed(4));
-      rafId = requestAnimationFrame(tick);
+
+      tvScreen.classList.remove("is-ready");
+      tvBoot.classList.remove("boot-active", "boot-ignited", "boot-wordmark");
+      if (tvLed) tvLed.classList.remove("on");
+      if (fromUserGesture) updateSoundUI(false);
+
+      void tvBoot.offsetWidth;
+
+      bootTimers.push(setTimeout(() => {
+        if (tvLed) tvLed.classList.add("on");
+        tvBoot.classList.add("boot-active");
+      }, 90));
+
+      bootTimers.push(setTimeout(() => {
+        tvBoot.classList.add("boot-ignited");
+        tryPlayAudio(bootAudio, true);
+      }, 520));
+
+      bootTimers.push(setTimeout(() => {
+        tvBoot.classList.add("boot-wordmark");
+      }, 760));
+
+      bootTimers.push(setTimeout(() => {
+        tryPlayAudio(revealAudio, false);
+        tvScreen.classList.add("is-ready");
+      }, 2250));
     };
 
-    const onScroll = () => {
-      target = computeTarget();
-      if (!rafId) rafId = requestAnimationFrame(tick);
-    };
+    if ("IntersectionObserver" in window && !prefersReduced) {
+      const tvObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && !hasAutoBooted) {
+              hasAutoBooted = true;
+              runTVBootSequence(false);
+              tvObserver.unobserve(tvStage);
+            }
+          });
+        },
+        { threshold: 0.08 }
+      );
+      tvObserver.observe(tvStage);
+    } else {
+      hasAutoBooted = true;
+      runTVBootSequence(false);
+    }
 
-    stage.style.setProperty("--open", current.toFixed(4));
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
+    if (tvReplayBtn) {
+      tvReplayBtn.addEventListener("click", () => {
+        hasAutoBooted = true;
+        runTVBootSequence(true);
+      });
+    }
 
-    if (scrollHint) {
-      scrollHint.addEventListener("click", () => {
-        const y = stage.getBoundingClientRect().top + window.scrollY - Math.round((window.innerHeight || 800) * 0.16);
-        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    if (tvSoundBtn) {
+      tvSoundBtn.addEventListener("click", () => {
+        if (tvSoundBtn.classList.contains("pulse-sound")) {
+          soundEnabled = true;
+          updateSoundUI(false);
+          runTVBootSequence(true);
+          return;
+        }
+        soundEnabled = !soundEnabled;
+        if (!soundEnabled) {
+          bootAudio.pause();
+          revealAudio.pause();
+        }
+        updateSoundUI(false);
       });
     }
   }
@@ -226,15 +308,15 @@
 
   // 6. Interactive KinoGlow Color Theme Switcher
   const themeButtons = document.querySelectorAll("[data-theme-btn]");
-  const macStage = document.querySelector("[data-macbook-stage]");
+  const tvThemeStage = document.querySelector("[data-tv-stage]");
   const badgeEl = document.querySelector("[data-theme-name]");
-  if (themeButtons.length && macStage) {
+  if (themeButtons.length && tvThemeStage) {
     themeButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         themeButtons.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        macStage.style.setProperty("--accent-1", btn.dataset.c1);
-        macStage.style.setProperty("--accent-2", btn.dataset.c2);
+        tvThemeStage.style.setProperty("--accent-1", btn.dataset.c1);
+        tvThemeStage.style.setProperty("--accent-2", btn.dataset.c2);
         if (badgeEl && btn.dataset.label) badgeEl.textContent = btn.dataset.label;
       });
     });
