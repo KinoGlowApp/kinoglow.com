@@ -1,32 +1,35 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-type="software" data-radius="round" data-ground="sand" data-buttons="pill">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page Not Found — KinoGlow</title>
-  <meta name="theme-color" content="#08080c">
-  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
-  <link rel="stylesheet" href="/assets/styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page not found — KinoGlow</title>
+<meta name="theme-color" content="#f5f5f7">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/system.css">
+<style>
+:root {
+  --p-bg: #f5f5f7; --p-surface: #e8e8ea; --p-ink: #0e1014; --p-muted: #5b5d62;
+  --p-accent: #c44b19; --p-accent-ink: #ffffff; --p-action: #0e1014; --p-action-ink: #f5f5f7;
+  --font-display: "Instrument Sans", system-ui, sans-serif;
+  --font-text: "Instrument Sans", system-ui, sans-serif;
+  --display-weight: 500; --display-tracking: -0.028em;
+}
+body { display: grid; place-items: center; min-height: 100svh; text-align: center; padding: 24px; }
+main { display: grid; justify-items: center; gap: 16px; max-width: 440px; }
+img { width: 56px; height: 56px; border-radius: 14px; }
+p { color: var(--muted); }
+</style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav-inner">
-      <a class="brand-link" href="/">
-        <img src="/assets/icon-128.png" alt="KinoGlow icon" width="34" height="34">
-        <span>KinoGlow</span>
-      </a>
-    </div>
-  </header>
-  <main class="hero">
-    <div class="container">
-      <div class="eyebrow">404 • Not Found</div>
-      <h1>This channel is off the air.</h1>
-      <p class="hero-sub">The page you requested doesn't exist on kinoglow.com.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="/">Back to KinoGlow</a>
-        <a class="btn btn-secondary" href="/support">Visit Support</a>
-      </div>
-    </div>
-  </main>
+<main>
+  <img src="/assets/icon-128.png" alt="KinoGlow" width="56" height="56">
+  <h1>Page not found</h1>
+  <p>The page you asked for moved or does not exist.</p>
+  <a class="btn btn--primary" href="/">Back to KinoGlow</a>
+</main>
 </body>
 </html>
