@@ -23,7 +23,7 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
   <link rel="icon" type="image/png" sizes="128x128" href="/assets/icon-128.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/styles.css?v=9">
+  <link rel="stylesheet" href="/assets/styles.css?v=10">
 </head>
 <body>
   <header class="site-header">
@@ -379,7 +379,7 @@
               </div>
             </div>
             <div class="tv-chin" aria-hidden="true">
-              <span class="tv-chin-brand">KINOGLOW OLED</span>
+              <span class="tv-chin-brand">KinoGlow</span>
               <span class="tv-power-led" data-tv-led></span>
             </div>
           </div>
@@ -394,33 +394,25 @@
             <span aria-hidden="true">↻</span>
             <span data-i18n="tv.replay">Replay TV Startup</span>
           </button>
-          <button class="tv-ctrl-btn" type="button" data-tv-sound aria-pressed="true">
-            <span data-tv-sound-icon aria-hidden="true">🔊</span>
-            <span data-tv-sound-label data-i18n="tv.sound_on">Sound On</span>
-          </button>
         </div>
 
-        <!-- Theme Switcher -->
-        <div class="theme-picker" role="group" aria-label="Preview KinoGlow themes">
-          <span class="theme-picker-label" data-i18n="app.theme_label">Try a theme:</span>
-          <button class="theme-dot-btn active" type="button" data-theme-btn data-label="KinoGlow" data-c1="#FFB238" data-c2="#FF5E7E">
-            <span class="theme-swatch" style="background:linear-gradient(135deg,#FFB238,#FF5E7E)"></span>KinoGlow
-          </button>
-          <button class="theme-dot-btn" type="button" data-theme-btn data-label="Obsidian Aurora" data-c1="#22D3EE" data-c2="#7C3AED">
-            <span class="theme-swatch" style="background:linear-gradient(135deg,#22D3EE,#7C3AED)"></span>Obsidian Aurora
-          </button>
-          <button class="theme-dot-btn" type="button" data-theme-btn data-label="Crimson Velvet" data-c1="#E11D48" data-c2="#9F1239">
-            <span class="theme-swatch" style="background:linear-gradient(135deg,#E11D48,#9F1239)"></span>Crimson Velvet
-          </button>
-          <button class="theme-dot-btn" type="button" data-theme-btn data-label="Cobalt Prism" data-c1="#3B82F6" data-c2="#38BDF8">
-            <span class="theme-swatch" style="background:linear-gradient(135deg,#3B82F6,#38BDF8)"></span>Cobalt Prism
-          </button>
-          <button class="theme-dot-btn" type="button" data-theme-btn data-label="Emerald Pulse" data-c1="#10B981" data-c2="#06B6D4">
-            <span class="theme-swatch" style="background:linear-gradient(135deg,#10B981,#06B6D4)"></span>Emerald Pulse
-          </button>
-          <button class="theme-dot-btn" type="button" data-theme-btn data-label="Amethyst Mist" data-c1="#A855F7" data-c2="#6366F1">
-            <span class="theme-swatch" style="background:linear-gradient(135deg,#A855F7,#6366F1)"></span>Amethyst Mist
-          </button>
+        <!-- Animated Color Theme Slider -->
+        <div class="theme-slider-card" data-theme-slider aria-label="Preview KinoGlow themes">
+          <div class="theme-slider-header">
+            <div class="theme-slider-active">
+              <span class="theme-slider-swatch" data-theme-slider-swatch aria-hidden="true"></span>
+              <span class="theme-slider-title" data-theme-slider-name>KinoGlow</span>
+            </div>
+            <span class="theme-slider-hint" data-i18n="app.theme_label">Slide to preview themes</span>
+          </div>
+          <div class="theme-slider-track-wrap" data-theme-track role="slider" tabindex="0" aria-label="Color theme" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0" aria-valuetext="KinoGlow">
+            <div class="theme-slider-glow" data-theme-glow aria-hidden="true"></div>
+            <div class="theme-slider-rail" aria-hidden="true"></div>
+            <div class="theme-slider-stops" data-theme-stops aria-hidden="true"></div>
+            <div class="theme-slider-thumb" data-theme-thumb aria-hidden="true">
+              <span class="theme-slider-thumb-core"></span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -435,40 +427,70 @@
         </div>
 
         <div class="bento-grid">
-          <article class="bento-card spotlight-card reveal span-2" style="--delay:40ms">
-            <div class="card-icon" aria-hidden="true">▶</div>
-            <h3 data-i18n="feat.c1.title">Ultra-Smooth Playback — Up to 8K &amp; HDR</h3>
-            <p data-i18n="feat.c1.body">KinoGlow plays at the highest resolution and frame rate your connected playlist provides — from HD and 4K all the way up to 8K HDR. Watch up to four live streams at once with Multi-Screen or float a show in Picture-in-Picture.</p>
-            <div class="pill-list">
-              <span class="pill" data-i18n="feat.c1.p1">Up to 8K &amp; HDR (Source Dependent)</span>
-              <span class="pill" data-i18n="feat.c1.p2">Multi-Screen (Up to 4)</span>
-              <span class="pill" data-i18n="feat.c1.p3">Picture-in-Picture</span>
-              <span class="pill" data-i18n="feat.c1.p4">Instant Channel Switching</span>
+          <article class="bento-card spotlight-card reveal" style="--delay:40ms">
+            <div class="card-head-row">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+              </div>
+              <span class="feature-group-tag" data-i18n="feat.g1">Video</span>
             </div>
-          </article>
-
-          <article class="bento-card spotlight-card reveal" style="--delay:120ms">
-            <div class="card-icon" aria-hidden="true">▤</div>
-            <h3 data-i18n="feat.c2.title">TV Guide &amp; Recordings</h3>
-            <p data-i18n="feat.c2.body">Program schedules load automatically whenever included by your playlist or custom XMLTV guide. Pause and rewind live TV, replay missed shows, or schedule series recordings.</p>
+            <h3 data-i18n="feat.c1.title">Ultra-Smooth Playback — Up to 8K &amp; HDR</h3>
+            <p data-i18n="feat.c1.body">KinoGlow plays at the highest resolution and frame rate your connected playlist provides — from HD and 4K all the way up to 8K HDR, with Multi-Screen, Picture-in-Picture, and instant switching.</p>
           </article>
 
           <article class="bento-card spotlight-card reveal" style="--delay:80ms">
-            <div class="card-icon" aria-hidden="true">◎</div>
-            <h3 data-i18n="feat.c3.title">All Your Sources, One Place</h3>
-            <p data-i18n="feat.c3.body">Connect Xtream Codes, M3U playlists, XMLTV guides, Plex, Jellyfin, Emby, or local folders in seconds — or scan a QR code with your phone to skip typing long links.</p>
+            <div class="card-head-row">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              </div>
+              <span class="feature-group-tag" data-i18n="feat.g2">Audio</span>
+            </div>
+            <h3 data-i18n="feat.c2.title">Cinema Sound &amp; Night Mode</h3>
+            <p data-i18n="feat.c2.body">Send crisp surround sound directly to your receiver with passthrough, fine-tune audio sync in milliseconds, boost dialogue, or switch on Night Mode for late-night viewing.</p>
           </article>
 
-          <article class="bento-card spotlight-card reveal" style="--delay:150ms">
-            <div class="card-icon" aria-hidden="true">♪</div>
-            <h3 data-i18n="feat.c4.title">Big-Screen Casting &amp; Sound</h3>
-            <p data-i18n="feat.c4.body">Stream to your TV with AirPlay or Chromecast. Fine-tune audio sync, turn on Night Mode for late-night viewing, or send surround sound straight to your receiver.</p>
+          <article class="bento-card spotlight-card reveal" style="--delay:120ms">
+            <div class="card-head-row">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M9 4v16"/></svg>
+              </div>
+              <span class="feature-group-tag" data-i18n="feat.g3">TV Guide &amp; Recordings</span>
+            </div>
+            <h3 data-i18n="feat.c3.title">Live Guide, Timeshift &amp; DVR</h3>
+            <p data-i18n="feat.c3.body">Program schedules load automatically from your playlist or XMLTV link. Pause and rewind live TV, replay missed broadcasts with Catch-Up, or schedule automatic series recordings.</p>
           </article>
 
-          <article class="bento-card spotlight-card reveal" style="--delay:220ms">
-            <div class="card-icon" aria-hidden="true">✦</div>
-            <h3 data-i18n="feat.c5.title">Profiles for the Whole Home</h3>
-            <p data-i18n="feat.c5.body">Everyone gets their own favorites, watch progress, color theme, and language — with PIN-protected Kids mode, instant global search, and optional private cloud sync.</p>
+          <article class="bento-card spotlight-card reveal" style="--delay:160ms">
+            <div class="card-head-row">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-3.8 3.6-6.5 8-6.5s8 2.7 8 6.5"/></svg>
+              </div>
+              <span class="feature-group-tag" data-i18n="feat.g4">Profiles</span>
+            </div>
+            <h3 data-i18n="feat.c4.title">Profiles for the Whole Home</h3>
+            <p data-i18n="feat.c4.body">Everyone gets their own favorites, watch history, color theme, subtitle style, and language — complete with personal profile locks and a PIN-protected Kids mode.</p>
+          </article>
+
+          <article class="bento-card spotlight-card reveal" style="--delay:200ms">
+            <div class="card-head-row">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-15.5-6.3L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 15.5 6.3L21 16"/><path d="M16 16h5v5"/></svg>
+              </div>
+              <span class="feature-group-tag" data-i18n="feat.g5">Connectivity</span>
+            </div>
+            <h3 data-i18n="feat.c5.title">Sync Progress &amp; Quick Setup</h3>
+            <p data-i18n="feat.c5.body">Pick up right where you left off across all your devices with private cloud sync for watch progress, favorites, and profiles — plus effortless QR phone setup and encrypted backups.</p>
+          </article>
+
+          <article class="bento-card spotlight-card reveal" style="--delay:240ms">
+            <div class="card-head-row">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16.1A5 5 0 0 1 5.9 20"/><path d="M2 12.05A9 9 0 0 1 9.95 20"/><path d="M2 8V6a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6"/><line x1="2" y1="20" x2="2.01" y2="20"/></svg>
+              </div>
+              <span class="feature-group-tag" data-i18n="feat.g6">Casting</span>
+            </div>
+            <h3 data-i18n="feat.c6.title">AirPlay &amp; Chromecast</h3>
+            <p data-i18n="feat.c6.body">Move any live channel, movie, or episode to the biggest screen in the room in a single tap with native AirPlay and Chromecast support.</p>
           </article>
         </div>
       </div>
@@ -565,6 +587,54 @@
       </div>
     </section>
 
+    <!-- Available Everywhere (Moved Above Pricing) -->
+    <section class="section" id="platforms" aria-label="Supported platforms">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker" data-i18n="plat.kicker">Available Everywhere</div>
+          <h2 data-i18n="plat.title">Built natively for every screen you own.</h2>
+          <p data-i18n="plat.sub">One calm, private cinema experience across Mac, iPhone, iPad, Apple TV, and Android / Google TV — tailored to how you watch on each screen.</p>
+        </div>
+
+        <div class="platforms-grid">
+          <article class="platform-card spotlight-card reveal" style="--delay:40ms">
+            <span class="platform-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 19h20"/></svg></span>
+            <h3>Mac</h3>
+            <p data-i18n="plat.d1">At your desk or stretched out on the sofa — effortless desktop cinema with instant keyboard and trackpad control.</p>
+            <a class="platform-store-link" href="#pricing" data-store-link="mac" data-i18n="plat.cta_apple">App Store</a>
+          </article>
+
+          <article class="platform-card spotlight-card reveal" style="--delay:90ms">
+            <span class="platform-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
+            <h3>iPhone</h3>
+            <p data-i18n="plat.d2">Your entire library on the go — always ready in your pocket for flights, commutes, and quick catch-ups anywhere.</p>
+            <a class="platform-store-link" href="#pricing" data-store-link="iphone" data-i18n="plat.cta_apple">App Store</a>
+          </article>
+
+          <article class="platform-card spotlight-card reveal" style="--delay:140ms">
+            <span class="platform-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M11 18h2"/></svg></span>
+            <h3>iPad</h3>
+            <p data-i18n="plat.d3">Cinema at the touch of a finger — a luminous portable screen that feels made for travel and relaxed viewing anywhere at home.</p>
+            <a class="platform-store-link" href="#pricing" data-store-link="ipad" data-i18n="plat.cta_apple">App Store</a>
+          </article>
+
+          <article class="platform-card spotlight-card reveal" style="--delay:190ms">
+            <span class="platform-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg></span>
+            <h3>Apple TV</h3>
+            <p data-i18n="plat.d4">Built for movie night in the living room — lean back and glide through your channels and series with a single remote.</p>
+            <a class="platform-store-link" href="#pricing" data-store-link="appletv" data-i18n="plat.cta_apple">App Store</a>
+          </article>
+
+          <article class="platform-card spotlight-card reveal" style="--delay:240ms">
+            <span class="platform-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="12.5" rx="2"/><path d="M7 20l2-3"/><path d="M17 20l-2-3"/></svg></span>
+            <h3>Android &amp; Google TV</h3>
+            <p data-i18n="plat.d5">Turn any living-room television into a calm, responsive personal theater at the press of a button.</p>
+            <a class="platform-store-link" href="#pricing" data-store-link="androidtv" data-i18n="plat.cta_google">Google Play</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Pricing -->
     <section class="section" id="pricing">
       <div class="container">
@@ -622,153 +692,6 @@
         </div>
 
         <p class="trial-note reveal" data-i18n="price.note">Exact pricing in your local currency is shown automatically in your device's App Store.</p>
-      </div>
-    </section>
-
-    <!-- Platforms & Platform-Specific Feature Matrix -->
-    <section class="section" id="platforms" aria-label="Platforms and feature comparison">
-      <div class="container">
-        <div class="section-header reveal">
-          <div class="section-kicker" data-i18n="plat.kicker">Available Everywhere</div>
-          <h2 data-i18n="plat.title">Built natively for every screen you own.</h2>
-          <p data-i18n="plat.sub">One calm, private cinema experience across Mac, iPhone, iPad, Apple TV, and Android / Google TV — tailored to each device and remote.</p>
-        </div>
-
-        <div class="platforms-grid">
-          <article class="platform-card spotlight-card reveal" style="--delay:40ms">
-            <span class="platform-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 19h20"/></svg></span>
-            <h3>Mac</h3>
-            <p data-i18n="plat.d1">Native macOS app with multi-window viewing, 2×2 Multi-Screen, and local recording.</p>
-            <a class="platform-store-link" href="#pricing" data-store-link="mac" data-i18n="plat.cta_apple">App Store</a>
-          </article>
-
-          <article class="platform-card spotlight-card reveal" style="--delay:90ms">
-            <span class="platform-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
-            <h3>iPhone</h3>
-            <p data-i18n="plat.d2">Watch anywhere with smooth gestures, Picture-in-Picture, AirPlay, and QR playlist pairing.</p>
-            <a class="platform-store-link" href="#pricing" data-store-link="iphone" data-i18n="plat.cta_apple">App Store</a>
-          </article>
-
-          <article class="platform-card spotlight-card reveal" style="--delay:140ms">
-            <span class="platform-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M11 18h2"/></svg></span>
-            <h3>iPad</h3>
-            <p data-i18n="plat.d3">Desktop-class TV Guide, 2×2 Multi-Screen, split-view multitasking, and trackpad support.</p>
-            <a class="platform-store-link" href="#pricing" data-store-link="ipad" data-i18n="plat.cta_apple">App Store</a>
-          </article>
-
-          <article class="platform-card spotlight-card reveal" style="--delay:190ms">
-            <span class="platform-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg></span>
-            <h3>Apple TV</h3>
-            <p data-i18n="plat.d4">Living-room cinema tuned for Siri Remote, surround passthrough, and 2×2 Multi-Screen.</p>
-            <a class="platform-store-link" href="#pricing" data-store-link="appletv" data-i18n="plat.cta_apple">App Store</a>
-          </article>
-
-          <article class="platform-card spotlight-card reveal" style="--delay:240ms">
-            <span class="platform-card-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="12.5" rx="2"/><path d="M7 20l2-3"/><path d="M17 20l-2-3"/></svg></span>
-            <h3>Android &amp; Google TV</h3>
-            <p data-i18n="plat.d5">Fast D-pad remote experience for smart TVs and streaming boxes with QR setup and Chromecast.</p>
-            <a class="platform-store-link" href="#pricing" data-store-link="androidtv" data-i18n="plat.cta_google">Google Play</a>
-          </article>
-        </div>
-
-        <div class="platform-matrix-wrap reveal" style="--delay:100ms">
-          <table class="platform-matrix">
-            <thead>
-              <tr>
-                <th scope="col" data-i18n="mat.feature">Feature</th>
-                <th scope="col"><span class="matrix-th-inner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M2 19h20"/></svg><span>Mac</span></span></th>
-                <th scope="col"><span class="matrix-th-inner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span>iPhone</span></span></th>
-                <th scope="col"><span class="matrix-th-inner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M11 18h2"/></svg><span>iPad</span></span></th>
-                <th scope="col"><span class="matrix-th-inner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4" width="19" height="12" rx="2"/><path d="M8 20h8"/><path d="M12 16v4"/></svg><span>Apple TV</span></span></th>
-                <th scope="col"><span class="matrix-th-inner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="12.5" rx="2"/><path d="M7 20l2-3"/><path d="M17 20l-2-3"/></svg><span>Android TV</span></span></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td data-i18n="mat.r1">Live TV, Movies &amp; Series</td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-              </tr>
-              <tr>
-                <td data-i18n="mat.r2">Up to 8K, 4K &amp; HDR Playback*</td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-              </tr>
-              <tr>
-                <td data-i18n="mat.r3">TV Guide &amp; Catch-Up*</td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-              </tr>
-              <tr>
-                <td data-i18n="mat.r4">Multi-Screen (Up to 4 Streams)</td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-                <td><span class="matrix-tag">PiP</span></td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-              </tr>
-              <tr>
-                <td data-i18n="mat.r5">Picture-in-Picture</td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-              </tr>
-              <tr>
-                <td data-i18n="mat.r6">Recordings &amp; Live Timeshift</td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-                <td><span class="matrix-tag" data-i18n="mat.timeshift">Timeshift</span></td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-              </tr>
-              <tr>
-                <td data-i18n="mat.r7">AirPlay &amp; Chromecast</td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-                <td><span class="matrix-tag">AirPlay</span></td>
-                <td><span class="matrix-tag">Chromecast</span></td>
-              </tr>
-              <tr>
-                <td data-i18n="mat.r8">Phone QR Playlist Setup</td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-                <td><span class="matrix-tag" data-i18n="mat.sender">Sender</span></td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-              </tr>
-              <tr>
-                <td data-i18n="mat.r9">Family Profiles &amp; PIN Lock</td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-                <td><span class="matrix-check" aria-label="Included">✓</span></td>
-              </tr>
-              <tr>
-                <td data-i18n="mat.r10">Controls &amp; Navigation</td>
-                <td><span class="matrix-tag" data-i18n="mat.c_mac">Trackpad &amp; Keys</span></td>
-                <td><span class="matrix-tag" data-i18n="mat.c_touch">Touch</span></td>
-                <td><span class="matrix-tag" data-i18n="mat.c_ipad">Touch &amp; Trackpad</span></td>
-                <td><span class="matrix-tag">Siri Remote</span></td>
-                <td><span class="matrix-tag" data-i18n="mat.c_dpad">D-Pad Remote</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <p class="matrix-footnote reveal" data-i18n="mat.footnote">* Video resolution (HD, 4K, 8K, HDR), frame rate, TV guide listings, and catch-up depend on your connected playlist or media server.</p>
 
         <div class="disclaimer reveal" data-i18n="disclaimer">
           Important Notice: KinoGlow is a media player only. KinoGlow does not provide, sell, endorse, or include any TV channels, movies, shows, or playlists. You must connect your own legally obtained media sources.
@@ -793,7 +716,7 @@
     </div>
   </footer>
 
-  <script src="/assets/i18n.js?v=9" defer></script>
-  <script src="/assets/main.js?v=9" defer></script>
+  <script src="/assets/i18n.js?v=10" defer></script>
+  <script src="/assets/main.js?v=10" defer></script>
 </body>
 </html>

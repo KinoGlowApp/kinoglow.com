@@ -99,60 +99,47 @@
   const tvBoot = document.querySelector("[data-tv-boot]");
   const tvLed = document.querySelector("[data-tv-led]");
   const tvReplayBtn = document.querySelector("[data-tv-replay]");
-  const tvSoundBtn = document.querySelector("[data-tv-sound]");
-  const tvSoundIcon = document.querySelector("[data-tv-sound-icon]");
-  const tvSoundLabel = document.querySelector("[data-tv-sound-label]");
 
   if (tvStage && tvScreen && tvBoot) {
     const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const bootAudio = new Audio("/assets/kinoglow_boot_chime.m4a");
     const revealAudio = new Audio("/assets/kinoglow_reveal_chime.m4a");
-    bootAudio.volume = 0.48;
-    revealAudio.volume = 0.42;
+    bootAudio.volume = 0.5;
+    revealAudio.volume = 0.44;
     bootAudio.preload = "auto";
     revealAudio.preload = "auto";
 
-    let soundEnabled = true;
     let bootTimers = [];
     let hasAutoBooted = false;
+    let audioUnlocked = false;
 
     const clearBootTimers = () => {
       bootTimers.forEach((id) => clearTimeout(id));
       bootTimers = [];
     };
 
-    const updateSoundUI = (blockedByAutoplay = false) => {
-      if (!tvSoundBtn) return;
-      tvSoundBtn.setAttribute("aria-pressed", String(soundEnabled));
-      tvSoundBtn.classList.toggle("pulse-sound", blockedByAutoplay && soundEnabled);
-      if (tvSoundIcon) tvSoundIcon.textContent = soundEnabled ? "🔊" : "🔇";
-      if (tvSoundLabel) {
-        const lang = document.documentElement.lang || "en";
-        const t = dict[lang] || dict.en || {};
-        if (blockedByAutoplay && soundEnabled) {
-          tvSoundLabel.textContent = t["tv.enable_sound"] || "Play with Sound";
-        } else {
-          tvSoundLabel.textContent = soundEnabled ? (t["tv.sound_on"] || "Sound On") : (t["tv.sound_off"] || "Sound Off");
-        }
-      }
-    };
-
-    const tryPlayAudio = (audioEl, isBoot) => {
-      if (!soundEnabled) return;
+    const tryPlayAudio = (audioEl) => {
       try {
         audioEl.currentTime = 0;
         const p = audioEl.play();
-        if (p && typeof p.catch === "function") {
-          p.catch(() => {
-            if (isBoot) updateSoundUI(true);
-          });
+        if (p && typeof p.then === "function") {
+          p.then(() => {
+            audioUnlocked = true;
+          }).catch(() => {});
         }
-      } catch {
-        if (isBoot) updateSoundUI(true);
-      }
+      } catch {}
     };
 
-    const runTVBootSequence = (fromUserGesture = false) => {
+    const unlockAudioOnFirstGesture = () => {
+      if (audioUnlocked) return;
+      audioUnlocked = true;
+      bootAudio.load();
+      revealAudio.load();
+    };
+    window.addEventListener("pointerdown", unlockAudioOnFirstGesture, { once: true, passive: true });
+    window.addEventListener("keydown", unlockAudioOnFirstGesture, { once: true, passive: true });
+
+    const runTVBootSequence = () => {
       clearBootTimers();
       if (prefersReduced) {
         if (tvLed) tvLed.classList.add("on");
@@ -163,7 +150,6 @@
       tvScreen.classList.remove("is-ready");
       tvBoot.classList.remove("boot-active", "boot-ignited", "boot-wordmark");
       if (tvLed) tvLed.classList.remove("on");
-      if (fromUserGesture) updateSoundUI(false);
 
       void tvBoot.offsetWidth;
 
@@ -174,7 +160,7 @@
 
       bootTimers.push(setTimeout(() => {
         tvBoot.classList.add("boot-ignited");
-        tryPlayAudio(bootAudio, true);
+        tryPlayAudio(bootAudio);
       }, 520));
 
       bootTimers.push(setTimeout(() => {
@@ -182,7 +168,7 @@
       }, 760));
 
       bootTimers.push(setTimeout(() => {
-        tryPlayAudio(revealAudio, false);
+        tryPlayAudio(revealAudio);
         tvScreen.classList.add("is-ready");
       }, 2250));
     };
@@ -193,7 +179,7 @@
           entries.forEach((entry) => {
             if (entry.isIntersecting && !hasAutoBooted) {
               hasAutoBooted = true;
-              runTVBootSequence(false);
+              runTVBootSequence();
               tvObserver.unobserve(tvStage);
             }
           });
@@ -203,30 +189,14 @@
       tvObserver.observe(tvStage);
     } else {
       hasAutoBooted = true;
-      runTVBootSequence(false);
+      runTVBootSequence();
     }
 
     if (tvReplayBtn) {
       tvReplayBtn.addEventListener("click", () => {
         hasAutoBooted = true;
-        runTVBootSequence(true);
-      });
-    }
-
-    if (tvSoundBtn) {
-      tvSoundBtn.addEventListener("click", () => {
-        if (tvSoundBtn.classList.contains("pulse-sound")) {
-          soundEnabled = true;
-          updateSoundUI(false);
-          runTVBootSequence(true);
-          return;
-        }
-        soundEnabled = !soundEnabled;
-        if (!soundEnabled) {
-          bootAudio.pause();
-          revealAudio.pause();
-        }
-        updateSoundUI(false);
+        audioUnlocked = true;
+        runTVBootSequence();
       });
     }
   }
@@ -306,20 +276,114 @@
     });
   });
 
-  // 6. Interactive KinoGlow Color Theme Switcher
-  const themeButtons = document.querySelectorAll("[data-theme-btn]");
+  // 6. Animated KinoGlow Color Theme Spectrum Slider
+  const themeSlider = document.querySelector("[data-theme-slider]");
+  const themeTrack = document.querySelector("[data-theme-track]");
+  const themeThumb = document.querySelector("[data-theme-thumb]");
+  const themeStopsEl = document.querySelector("[data-theme-stops]");
+  const themeSliderName = document.querySelector("[data-theme-slider-name]");
   const tvThemeStage = document.querySelector("[data-tv-stage]");
   const badgeEl = document.querySelector("[data-theme-name]");
-  if (themeButtons.length && tvThemeStage) {
-    themeButtons.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        themeButtons.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        tvThemeStage.style.setProperty("--accent-1", btn.dataset.c1);
-        tvThemeStage.style.setProperty("--accent-2", btn.dataset.c2);
-        if (badgeEl && btn.dataset.label) badgeEl.textContent = btn.dataset.label;
-      });
+
+  const THEMES = [
+    { label: "KinoGlow", c1: "#FFB238", c2: "#FF5E7E" },
+    { label: "Obsidian Aurora", c1: "#22D3EE", c2: "#7C3AED" },
+    { label: "Crimson Velvet", c1: "#E11D48", c2: "#9F1239" },
+    { label: "Cobalt Prism", c1: "#3B82F6", c2: "#38BDF8" },
+    { label: "Emerald Pulse", c1: "#10B981", c2: "#06B6D4" },
+    { label: "Amber Cinema", c1: "#F59E0B", c2: "#EA580C" },
+    { label: "Amethyst Mist", c1: "#A855F7", c2: "#6366F1" },
+    { label: "Rose Quartz", c1: "#F472B6", c2: "#EC4899" },
+    { label: "Titanium Frost", c1: "#CBD5E1", c2: "#64748B" },
+  ];
+
+  if (themeSlider && themeTrack && themeThumb && tvThemeStage) {
+    let activeThemeIndex = 0;
+    let isDraggingSlider = false;
+
+    if (themeStopsEl) {
+      themeStopsEl.innerHTML = THEMES.map(
+        (_, i) => `<span class="theme-slider-stop${i === 0 ? " active" : ""}" data-stop-idx="${i}"></span>`
+      ).join("");
+    }
+    const stopDots = themeStopsEl ? themeStopsEl.querySelectorAll("[data-stop-idx]") : [];
+
+    const positionThumb = (ratio) => {
+      const clamped = Math.max(0, Math.min(1, ratio));
+      const pad = 13;
+      const w = themeTrack.getBoundingClientRect().width || 300;
+      const px = pad + clamped * Math.max(1, w - pad * 2);
+      themeThumb.style.left = `${(px / w) * 100}%`;
+    };
+
+    const applyThemeByIndex = (idx, continuousRatio = null) => {
+      const safeIdx = Math.max(0, Math.min(THEMES.length - 1, idx));
+      activeThemeIndex = safeIdx;
+      const theme = THEMES[safeIdx];
+      tvThemeStage.style.setProperty("--accent-1", theme.c1);
+      tvThemeStage.style.setProperty("--accent-2", theme.c2);
+      if (badgeEl) badgeEl.textContent = theme.label;
+      if (themeSliderName) themeSliderName.textContent = theme.label;
+      themeTrack.setAttribute("aria-valuenow", String(safeIdx));
+      themeTrack.setAttribute("aria-valuetext", theme.label);
+      stopDots.forEach((dot, i) => dot.classList.toggle("active", i === safeIdx));
+      const ratio = continuousRatio !== null ? continuousRatio : safeIdx / (THEMES.length - 1);
+      positionThumb(ratio);
+    };
+
+    const ratioFromPointer = (clientX) => {
+      const rect = themeTrack.getBoundingClientRect();
+      const pad = 13;
+      const usable = Math.max(1, rect.width - pad * 2);
+      return Math.max(0, Math.min(1, (clientX - rect.left - pad) / usable));
+    };
+
+    const updateFromClientX = (clientX, snap = false) => {
+      const ratio = ratioFromPointer(clientX);
+      const nearest = Math.round(ratio * (THEMES.length - 1));
+      applyThemeByIndex(nearest, snap ? null : ratio);
+    };
+
+    themeTrack.addEventListener("pointerdown", (e) => {
+      isDraggingSlider = true;
+      themeTrack.classList.add("dragging");
+      themeTrack.setPointerCapture(e.pointerId);
+      updateFromClientX(e.clientX, false);
     });
+
+    themeTrack.addEventListener("pointermove", (e) => {
+      if (!isDraggingSlider) return;
+      updateFromClientX(e.clientX, false);
+    });
+
+    const endDrag = (e) => {
+      if (!isDraggingSlider) return;
+      isDraggingSlider = false;
+      themeTrack.classList.remove("dragging");
+      updateFromClientX(e.clientX, true);
+    };
+
+    themeTrack.addEventListener("pointerup", endDrag);
+    themeTrack.addEventListener("pointercancel", endDrag);
+
+    themeTrack.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+        e.preventDefault();
+        applyThemeByIndex(activeThemeIndex + 1);
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+        e.preventDefault();
+        applyThemeByIndex(activeThemeIndex - 1);
+      } else if (e.key === "Home") {
+        e.preventDefault();
+        applyThemeByIndex(0);
+      } else if (e.key === "End") {
+        e.preventDefault();
+        applyThemeByIndex(THEMES.length - 1);
+      }
+    });
+
+    window.addEventListener("resize", () => applyThemeByIndex(activeThemeIndex));
+    applyThemeByIndex(0);
   }
 
   // 7. Auto-detected International Currency Display (Apple App Store equalized tiers)
