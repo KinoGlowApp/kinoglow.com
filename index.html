@@ -1,563 +1,534 @@
 <!doctype html>
-<html lang="en" data-type="software" data-radius="round" data-ground="sand" data-buttons="pill" data-motion>
+<html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>KinoGlow — Live TV and media player for your own playlists</title>
-<meta name="description" content="Watch live TV, movies and series from your own playlists with a clean TV guide, multi-screen viewing and built-in recording. Free for 7 days, zero ads and zero tracking.">
-<meta name="site-kind" content="software">
-<meta name="page-type" content="software">
-<meta name="page-kind" content="software">
-<meta name="theme-color" content="#f5f5f7">
-<link rel="canonical" href="https://kinoglow.com/">
-<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://kinoglow.com/">
-<meta property="og:title" content="KinoGlow — Live TV and media in one app">
-<meta property="og:description" content="Play live channels, movies and shows from your own playlists with zero ads, zero tracking and a 7-day free trial.">
-<meta property="og:image" content="https://kinoglow.com/assets/og-image.jpg">
-<meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/system.css">
-<link rel="stylesheet" href="assets/ui/cards.css">
-<link rel="stylesheet" href="assets/motion/motion.css">
-<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
-<link rel="stylesheet" href="assets/layout/layout.css">
-<link rel="stylesheet" href="assets/icons/icon.css">
-<style>
-:root {
-  --p-bg: #f5f5f7; --p-surface: #e8e8ea; --p-ink: #0e1014; --p-muted: #424449;
-  --p-accent: #c44b19; --p-accent-ink: #ffffff; --p-action: #0e1014; --p-action-ink: #f5f5f7;
-  --p-inv-bg: #0e1014; --p-inv-surface: #1b1d21; --p-inv-ink: #f5f5f7; --p-inv-muted: #b8bbc2;
-  --p-inv-accent: #f08a4b; --p-inv-accent-ink: #0e1014; --p-inv-action: #f5f5f7; --p-inv-action-ink: #0e1014;
-  --font-display: "Instrument Sans", system-ui, sans-serif;
-  --font-text: "Instrument Sans", system-ui, sans-serif;
-  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
-  --display-weight: 500;
-  --display-tracking: -0.028em;
-  --display-tracking-xl: -0.036em;
-  --display-stretch: 96%;
-  --ly-scale: 1.04;
-}
-</style>
-<link rel="stylesheet" href="assets/kinoglow.css">
-<script src="assets/backgrounds/backgrounds.js"></script>
-<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-<link rel="modulepreload" href="assets/moments/moments.js">
-<link rel="modulepreload" href="assets/moments/lib.js">
-<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KinoGlow — Cinema Media &amp; Live TV</title>
+  <meta name="description" content="KinoGlow is a fast, native cinema media and IPTV player built for all your screens. 4K HDR playback, TV Guide, recordings, AirPlay, Chromecast, and complete privacy.">
+  <meta name="theme-color" content="#08080c">
+  <link rel="canonical" href="https://kinoglow.com/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kinoglow.com/">
+  <meta property="og:title" content="KinoGlow — Cinema Media &amp; Live TV">
+  <meta property="og:description" content="A fast, native cinema media player built for every screen. 4K HDR playback, Live TV &amp; Guide, recordings, Multi-Screen, and private by design.">
+  <meta property="og:image" content="https://kinoglow.com/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KinoGlow — Cinema Media &amp; Live TV">
+  <meta name="twitter:description" content="A fast, native cinema player for your playlists, Plex, Jellyfin, and local libraries.">
+  <meta name="twitter:image" content="https://kinoglow.com/assets/og-image.jpg">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="128x128" href="/assets/icon-128.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/styles.css?v=7">
 </head>
 <body>
-<header class="nav nav--centre">
-  <div class="wrap nav__bar">
-    <a class="skip-link" href="#top" data-i18n="nav.skip">Skip to content</a>
-    <a class="nav__logo" href="#top"><img class="kg-logo-img" src="assets/icon-128.png" alt="" width="28" height="28">KinoGlow</a>
-    <nav class="nav__links" aria-label="Main">
-      <div class="nav__item"><a class="nav__link" href="#features" data-i18n="nav.features">Features</a></div>
-      <div class="nav__item"><a class="nav__link" href="#player" data-i18n="nav.player">Player</a></div>
-      <div class="nav__item"><a class="nav__link" href="#pricing" data-i18n="nav.pricing">Pricing</a></div>
-      <div class="nav__item"><a class="nav__link" href="#questions" data-i18n="nav.questions">Questions</a></div>
-      <div class="nav__item"><a class="nav__link" href="/support" data-i18n="nav.support">Support</a></div>
-    </nav>
-    <div class="nav__actions">
-      <div class="lang-wrap">
-        <button class="lang-btn" type="button" data-lang-toggle aria-haspopup="menu" aria-expanded="false" aria-label="Choose language">
-          <svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7"/><path d="M2.2 9h13.6M9 2a10.5 10.5 0 0 1 0 14M9 2a10.5 10.5 0 0 0 0 14"/></svg>
-          <span data-lang-current>EN</span>
-        </button>
-        <div class="lang-menu" role="menu" data-lang-menu hidden>
-          <button class="lang-opt" type="button" role="menuitem" data-lang-pick="en" aria-current="true">English <small>EN</small></button>
-          <button class="lang-opt" type="button" role="menuitem" data-lang-pick="nl">Nederlands <small>NL</small></button>
-          <button class="lang-opt" type="button" role="menuitem" data-lang-pick="de">Deutsch <small>DE</small></button>
-          <button class="lang-opt" type="button" role="menuitem" data-lang-pick="fr">Français <small>FR</small></button>
-          <button class="lang-opt" type="button" role="menuitem" data-lang-pick="es">Español <small>ES</small></button>
-          <button class="lang-opt" type="button" role="menuitem" data-lang-pick="it">Italiano <small>IT</small></button>
-        </div>
-      </div>
-      <a class="btn btn--primary" href="#pricing" data-i18n="cta.primary">Start 7-day free trial</a>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand-link" href="/">
+        <img src="/assets/icon-128.png" alt="KinoGlow icon" width="34" height="34">
+        <span>KinoGlow</span>
+      </a>
+      <button class="mobile-menu-btn" type="button" aria-label="Toggle navigation" aria-expanded="false" data-menu-toggle>☰</button>
+      <nav aria-label="Main navigation">
+        <ul class="nav-links" data-nav-links>
+          <li><a href="#features" data-i18n="nav.features">Features</a></li>
+          <li><a href="#privacy" data-i18n="nav.privacy">Privacy</a></li>
+          <li><a href="#pricing" data-i18n="nav.pricing">Pricing</a></li>
+          <li><a href="/support" data-i18n="nav.support">Support</a></li>
+          <li><a href="/press" data-i18n="nav.press">Press Kit</a></li>
+          <li class="lang-wrap">
+            <button class="lang-btn" type="button" aria-label="Choose language" aria-haspopup="true" aria-expanded="false" data-lang-btn>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M2 12h20"></path>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+              <span data-lang-code>EN</span>
+            </button>
+            <div class="lang-menu" role="menu" data-lang-menu>
+              <button class="lang-option active" type="button" role="menuitem" data-lang-choice="en"><span>English</span><span class="lang-option-code">EN</span></button>
+              <button class="lang-option" type="button" role="menuitem" data-lang-choice="nl"><span>Nederlands</span><span class="lang-option-code">NL</span></button>
+              <button class="lang-option" type="button" role="menuitem" data-lang-choice="de"><span>Deutsch</span><span class="lang-option-code">DE</span></button>
+              <button class="lang-option" type="button" role="menuitem" data-lang-choice="fr"><span>Français</span><span class="lang-option-code">FR</span></button>
+              <button class="lang-option" type="button" role="menuitem" data-lang-choice="es"><span>Español</span><span class="lang-option-code">ES</span></button>
+              <button class="lang-option" type="button" role="menuitem" data-lang-choice="it"><span>Italiano</span><span class="lang-option-code">IT</span></button>
+            </div>
+          </li>
+          <li><a class="nav-cta" href="#pricing" data-i18n="nav.cta">Try Free 7 Days</a></li>
+        </ul>
+      </nav>
     </div>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
-  </div>
-</header>
+  </header>
 
-<main id="top">
-  <!-- Screen 1: Dealt hero (centred) with silk-folds lit frame and rising KinoGlow app window -->
-  <section class="hero hero--centred" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text">
-      <div class="hero__c">
-        <a class="pill" href="#pricing"><span data-i18n="hero.pill1">First on Mac</span><span class="muted" data-i18n="hero.pill2">iPhone, iPad, Apple TV and Android TV next</span></a>
-        <h1 id="hero-h"><img class="kg-hero-mark" src="assets/icon-128.png" alt="" width="60" height="60"><span data-i18n="hero.h1">Live TV and media in one app</span></h1>
-        <p class="hero__lead" data-i18n="hero.lead">Play live channels, movies and series from your own playlists with a clean TV guide and built-in recording. Free for 7 days, no card required.</p>
-        <div class="btn-row">
-          <a class="btn btn--primary" href="#pricing" data-i18n="cta.primary">Start 7-day free trial</a>
-          <a class="btn btn--secondary" href="#player" data-i18n="hero.secondary">See the player</a>
-        </div>
-      </div>
-      <div class="hero__window" data-visual data-fx="silk-folds" data-fx-seed="11" data-fx-palette='{"bg":"#dfd4c5","surface":"#ebe3d8","ink":"#231f1b","accent":"#c47e4e"}' data-fx-params='{"tone":1,"speed":0.22}' role="img" aria-label="KinoGlow playing Cinema One live beside a channel list">
-        <div class="ly-piece ui kg-win" aria-hidden="true">
-          <div class="kg-win__bar">
-            <span class="kg-win__dots"><i></i><i></i><i></i></span>
-            <span><b>KinoGlow</b> · Live TV</span>
-            <span class="kg-win__sp"></span>
-            <span class="kg-win__pill"><i></i>4K · 50 fps</span>
-          </div>
-          <div class="kg-win__body">
-            <div class="kg-win__side">
-              <div class="kg-ch is-on"><span class="kg-ch__ico" style="background:#f0c38e">C1</span><b>Cinema One</b><time>4K</time><span>Alpine Horizon</span></div>
-              <div class="kg-ch"><span class="kg-ch__ico" style="background:#a7d4b8">ES</span><b>Euro Sport</b><time>50p</time><span>Champions Evening</span></div>
-              <div class="kg-ch"><span class="kg-ch__ico" style="background:#a5c4e8">WE</span><b>Wild Earth</b><time>4K</time><span>Northern Fjords</span></div>
-              <div class="kg-ch"><span class="kg-ch__ico" style="background:#d9c0a8">WN</span><b>World News</b><time>HD</time><span>Evening Headlines</span></div>
-            </div>
-            <div class="kg-win__stage">
-              <div class="kg-stream">
-                <div class="kg-stream__top">
-                  <span>Cinema One · Now playing</span>
-                  <span class="kg-stream__tags"><span>Live</span><span>Dolby 5.1</span><span>Subtitles</span></span>
-                </div>
-                <div>
-                  <div class="kg-stream__title">Alpine Horizon — Director’s Cut</div>
-                  <div class="kg-stream__meta">20:00 – 22:15 · Next: Night Express</div>
-                  <div class="kg-prog"><i></i></div>
-                </div>
-              </div>
-              <div class="kg-stream__row">
-                <span>English audio · Dutch subtitles</span>
-                <span class="kg-stream__btns"><span>Record</span><span>2×2 View</span><span>Cast</span></span>
-              </div>
-            </div>
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-icon-wrap hero-anim-1">
+          <div class="hero-icon-glow" aria-hidden="true"></div>
+          <div class="hero-icon-rim" aria-hidden="true"></div>
+          <div class="hero-icon-frame">
+            <img class="hero-icon" src="/assets/icon-256.png" alt="KinoGlow App Icon" width="112" height="112">
           </div>
         </div>
-      </div>
-    </div></div>
-  </section>
-
-  <!-- Screen 2: Features 2x2 (open cards, still gradient-mesh grounds, one loop on search) -->
-  <section class="section g2" id="features" aria-labelledby="features-h">
-    <div class="wrap">
-      <div class="group">
-        <div class="section-head">
-          <h2 id="features-h" data-i18n-html="feat.h2">Watch, record and organise. <span class="muted">Live TV, movies, shows and family profiles in one place.</span></h2>
-        </div>
-        <div class="grid">
-          <article class="card card--open card--row span-6 m-nolift">
-            <h3 data-i18n="feat.c1.t">Multi-screen live TV player</h3>
-            <p data-i18n="feat.c1.d">Open up to four live streams side by side and switch audio between them with a single tap.</p>
-            <div class="panel" data-fx="gradient-mesh" data-fx-seed="21" data-fx-palette='{"bg":"#d9ccb7","surface":"#e9e0d2","ink":"#2a2622","accent":"#a8794a"}' data-fx-params='{"drift":0}' role="img" aria-label="Four live channels playing together in a 2 by 2 grid with Euro Sport audio active">
-              <div class="stage stage--fade-br">
-                <div class="at-corner" style="--ax: 32px; --ay: 36px">
-                  <div class="ui kg-quad" aria-hidden="true">
-                    <div class="kg-quad__bar"><b>Multi-Screen · 4 live streams</b><span>Audio: Euro Sport</span></div>
-                    <div class="kg-quad__grid">
-                      <div class="kg-tile is-audio"><div class="kg-tile__top"><span>50 fps</span><span>Audio on</span></div><div><b>Euro Sport</b><small>Champions Evening · 68’</small></div></div>
-                      <div class="kg-tile"><div class="kg-tile__top"><span>4K HDR</span><span>Muted</span></div><div><b>Cinema One</b><small>Alpine Horizon</small></div></div>
-                      <div class="kg-tile"><div class="kg-tile__top"><span>HD</span><span>Muted</span></div><div><b>World News</b><small>Evening Headlines</small></div></div>
-                      <div class="kg-tile"><div class="kg-tile__top"><span>4K</span><span>Muted</span></div><div><b>Wild Earth</b><small>Northern Fjords</small></div></div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-
-          <article class="card card--open card--row span-6 m-nolift">
-            <h3 data-i18n="feat.c2.t">Live channel and media search</h3>
-            <p data-i18n="feat.c2.d">Search across every live channel, movie library and guide entry in one list.</p>
-            <div class="panel" data-fx="gradient-mesh" data-fx-seed="34" data-fx-palette='{"bg":"#c6d3df","surface":"#d6e0e9","ink":"#25303a","accent":"#3f6a92"}' data-fx-params='{"drift":0}' role="img" aria-label="Search bar matching live channels, movies and guide entries for Alpine">
-              <div class="stage stage--fade-b">
-                <div class="at-rise fit to-edge" style="--fit-max: 396px; --ax: max(24px, 50% - 198px); --ay: 44px; --ay-sm: 24px">
-                  <div class="ui ui-panel ui-search" data-ui="search" data-ui-loop aria-hidden="true">
-                    <div class="ui-search__field">
-                      <svg class="ui-icon" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
-                      <span class="ui-search__q"><span data-search-q>alpine</span><i class="ui-search__caret"></i></span>
-                    </div>
-                    <div class="ui-search__group">Channels and library</div>
-                    <ul class="ui-search__list" data-search-list>
-                      <li class="ui-search__row is-sel"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 3.5v9l8-4.5z"/></svg></span><span class="ui-search__t"><b>Alpine</b> Horizon · Cinema One</span><span class="ui-search__m">Live</span></li>
-                      <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><rect x="2.5" y="3.5" width="11" height="9" rx="1.5"/></svg></span><span class="ui-search__t"><b>Alpine</b> Trails · Season 2</span><span class="ui-search__m">Series</span></li>
-                      <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg></span><span class="ui-search__t"><b>Alpine</b> Crossing · 21:30</span><span class="ui-search__m">Guide</span></li>
-                      <li class="ui-search__row"><span class="ui-search__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="M4 3.5v9l8-4.5z"/></svg></span><span class="ui-search__t"><b>Alpine</b> Rally · Euro Sport</span><span class="ui-search__m">Replay</span></li>
-                    </ul>
-                    <div class="ui-search__foot"><span>4 matches across 2 playlists</span><span>Live and library</span></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <div class="grid">
-        <article class="card card--open card--row span-6 m-nolift">
-          <h3 data-i18n="feat.c3.t">Audio, subtitle and player profiles</h3>
-          <p data-i18n="feat.c3.d">Keep separate watch lists for the family, lock channels with a PIN and pick preferred tracks.</p>
-          <div class="panel" data-fx="gradient-mesh" data-fx-seed="52" data-fx-palette='{"bg":"#cdd6c6","surface":"#dce3d6","ink":"#262d24","accent":"#6c8e63"}' data-fx-params='{"drift":0}' role="img" aria-label="Playback and family profile toggles inside KinoGlow">
-            <div class="stage stage--fade-b">
-              <div class="at-right to-edge" style="--ax: 32px; --ay: 44px; --ay-sm: 24px">
-                <div class="ui ui-panel ui-toggles" data-ui="toggles" aria-hidden="true">
-                  <div class="ui-head">
-                    <svg class="ui-icon ui-toggles__ico" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="6" r="2.5"/><path d="M3.5 13.5c.6-2.3 2.4-3.5 4.5-3.5s3.9 1.2 4.5 3.5"/></svg>
-                    <div class="ui-title">Living room profile</div>
-                    <span class="ui-spacer"></span>
-                    <div class="ui-meta" data-tg-count>4 of 5 on</div>
-                  </div>
-                  <ul class="ui-toggles__list">
-                    <li class="ui-tg">
-                      <span class="ui-tg__text"><span class="ui-tg__label">Auto-select subtitles</span><span class="ui-tg__sub">English or Dutch when available</span></span>
-                      <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Auto-select subtitles"><i></i></button>
-                    </li>
-                    <li class="ui-tg">
-                      <span class="ui-tg__text"><span class="ui-tg__label">Resume where you left off</span><span class="ui-tg__sub">Movies, episodes and recordings</span></span>
-                      <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Resume where you left off"><i></i></button>
-                    </li>
-                    <li class="ui-tg">
-                      <span class="ui-tg__text"><span class="ui-tg__label">PIN lock for adult categories</span><span class="ui-tg__sub">Four-digit family code</span></span>
-                      <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="PIN lock for adult categories"><i></i></button>
-                    </li>
-                    <li class="ui-tg">
-                      <span class="ui-tg__text"><span class="ui-tg__label">Match display frame rate</span><span class="ui-tg__sub">Smooth 24p and 50p motion</span></span>
-                      <button class="ui-switch is-on" type="button" role="switch" aria-checked="true" aria-label="Match display frame rate"><i></i></button>
-                    </li>
-                    <li class="ui-tg">
-                      <span class="ui-tg__text"><span class="ui-tg__label">Auto-play next episode</span><span class="ui-tg__sub">Wait 10 seconds at credits</span></span>
-                      <button class="ui-switch" type="button" role="switch" aria-checked="false" aria-label="Auto-play next episode"><i></i></button>
-                    </li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <article class="card card--open card--row span-6 m-nolift">
-          <h3 data-i18n="feat.c4.t">Live guide recorder and QR playlist sync</h3>
-          <p data-i18n="feat.c4.d">Schedule recordings from the TV guide and pair your playlist from a phone without typing long links.</p>
-          <div class="panel" data-fx="gradient-mesh" data-fx-seed="68" data-fx-palette='{"bg":"#dcd2c7","surface":"#ebe4dc","ink":"#29241f","accent":"#b06e46"}' data-fx-params='{"drift":0}' role="img" aria-label="KinoGlow status updates for scheduled recording, QR playlist import and TV guide refresh">
-            <div class="stage stage--fade-b">
-              <div class="at-rise fit" style="--fit-max: 392px; --ax: max(24px, 50% - 196px); --ay: calc(100% - 208px); --ay-sm: calc(100% - 192px)">
-                <div class="ui ui-notify" data-ui="notify" aria-hidden="true">
-                  <ul class="ui-notify__list" data-notify-list>
-                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="4.5" fill="currentColor"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Recording started<time>now</time></span><span class="ui-note__body">Wild Earth · Northern Fjords (1h 00m)</span></span><span class="ui-btn ui-btn--sm ui-note__btn">Watch</span></li>
-                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><path d="m3.5 8.4 2.8 2.8 6.2-6.4"/></svg></span><span class="ui-note__text"><span class="ui-note__title">Playlist paired from phone<time>2m</time></span><span class="ui-note__body">Home Fibre · 148 channels added</span></span></li>
-                    <li class="ui-note"><span class="ui-note__ico"><svg class="ui-icon" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><path d="M8 5v3l2 1.5"/></svg></span><span class="ui-note__text"><span class="ui-note__title">TV guide updated<time>8m</time></span><span class="ui-note__body">7 days of schedule ready offline</span></span></li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- Screen 3: Interactive app-frame on our ONE dark-band (.ground-inverse) -->
-  <section class="section ground-inverse" id="player" aria-labelledby="player-h">
-    <div class="wrap">
-      <div class="grid">
-        <div class="span-5">
-          <h2 id="player-h" data-i18n="player.h2">One window for live TV and libraries</h2>
-        </div>
-        <div class="span-6 start-7 stack-4">
-          <p class="t-lead muted" data-i18n="player.lead">Switch between channels, browse the full TV guide, open movies or jump into a 2×2 multi-screen grid. Try the controls below.</p>
-          <p><a class="link" href="#pricing" data-i18n="player.link">See pricing and free trial</a></p>
-        </div>
-      </div>
-
-      <div class="app ui fill" data-kg-app data-visual role="region" aria-label="Interactive KinoGlow player preview">
-        <div class="app__pane app__pane--list">
-          <div class="app-chrome">
-            <span class="kg-win__dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <b>KinoGlow</b>
-            <span class="app-chrome__sp"></span>
-            <div class="app-swatches" role="group" aria-label="Accent colour">
-              <button class="app-swatch" type="button" data-swatch="#f08a4b" aria-pressed="true" aria-label="Warm amber" style="background:#f08a4b"></button>
-              <button class="app-swatch" type="button" data-swatch="#5fa8d3" aria-pressed="false" aria-label="Sky blue" style="background:#5fa8d3"></button>
-              <button class="app-swatch" type="button" data-swatch="#6fb88a" aria-pressed="false" aria-label="Forest green" style="background:#6fb88a"></button>
-              <button class="app-swatch" type="button" data-swatch="#d8c3a5" aria-pressed="false" aria-label="Warm sand" style="background:#d8c3a5"></button>
-            </div>
-          </div>
-          <div class="app-list-body">
-            <div class="app-nav" role="tablist" aria-label="Player sections">
-              <button class="app-nav__btn" type="button" role="tab" data-app-tab="live" aria-selected="true" data-i18n="app.tab.live">Live TV <em>6</em></button>
-              <button class="app-nav__btn" type="button" role="tab" data-app-tab="guide" aria-selected="false" data-i18n="app.tab.guide">TV Guide</button>
-              <button class="app-nav__btn" type="button" role="tab" data-app-tab="movies" aria-selected="false" data-i18n="app.tab.movies">Movies</button>
-              <button class="app-nav__btn" type="button" role="tab" data-app-tab="recordings" aria-selected="false" data-i18n="app.tab.rec">Recordings</button>
-            </div>
-            <ul class="app-channels" aria-label="Live channels">
-              <li><button class="app-ch-btn" type="button" data-ch="cinema" aria-pressed="true"><span class="kg-ch__ico" style="background:#f0c38e">C1</span><b>Cinema One</b><time>4K</time><span>Alpine Horizon</span></button></li>
-              <li><button class="app-ch-btn" type="button" data-ch="sport" aria-pressed="false"><span class="kg-ch__ico" style="background:#a7d4b8">ES</span><b>Euro Sport</b><time>50p</time><span>Champions Evening</span></button></li>
-              <li><button class="app-ch-btn" type="button" data-ch="nature" aria-pressed="false"><span class="kg-ch__ico" style="background:#a5c4e8">WE</span><b>Wild Earth</b><time>4K</time><span>Northern Fjords</span></button></li>
-              <li><button class="app-ch-btn" type="button" data-ch="news" aria-pressed="false"><span class="kg-ch__ico" style="background:#d9c0a8">WN</span><b>World News</b><time>HD</time><span>Evening Headlines</span></button></li>
-              <li><button class="app-ch-btn" type="button" data-ch="music" aria-pressed="false"><span class="kg-ch__ico" style="background:#e5b8b8">CH</span><b>Concert Hall</b><time>HD</time><span>Philharmonie Live</span></button></li>
-              <li><button class="app-ch-btn" type="button" data-ch="science" aria-pressed="false"><span class="kg-ch__ico" style="background:#b9cfcf">HD</span><b>Horizon Doc</b><time>4K</time><span>Deep Space Array</span></button></li>
-              <li><button class="app-ch-btn" type="button" data-ch="cinema" aria-pressed="false"><span class="kg-ch__ico" style="background:#d4c89e">C2</span><b>Cinema Classic</b><time>HD</time><span>Harbour Lights</span></button></li>
-              <li><button class="app-ch-btn" type="button" data-ch="nature" aria-pressed="false"><span class="kg-ch__ico" style="background:#a9c6b4">OS</span><b>Ocean World</b><time>4K</time><span>Pacific Shelf</span></button></li>
-              <li><button class="app-ch-btn" type="button" data-ch="sport" aria-pressed="false"><span class="kg-ch__ico" style="background:#c9b8a8">S2</span><b>Track Sports</b><time>50p</time><span>Grand Prix Replay</span></button></li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="app__pane app__pane--open">
-          <div class="app-chrome">
-            <b data-live-title>Cinema One</b>
-            <span>· Home playlist</span>
-            <span class="app-chrome__sp"></span>
-            <div class="app-seg" role="group" aria-label="View layout">
-              <button type="button" data-layout="single" aria-pressed="true" data-i18n="app.single">Single</button>
-              <button type="button" data-layout="multi" aria-pressed="false" data-i18n="app.multi">2×2 Grid</button>
-            </div>
-          </div>
-
-          <div class="app-open-body">
-            <!-- Live TV view -->
-            <div class="app-view" data-app-view="live">
-              <div data-live-single>
-                <div class="app-screen">
-                  <div class="app-toolbar">
-                    <span class="app-screen__badge"><i></i><span data-live-badge>Live · 4K HDR</span></span>
-                    <span class="kg-win__pill">AirPlay &amp; Cast ready</span>
-                  </div>
-                  <div>
-                    <div class="app-screen__title" data-live-show>Alpine Horizon — Director’s Cut</div>
-                    <p data-live-meta>20:00 – 22:15 · English &amp; Dutch subtitles</p>
-                    <div class="app-prog"><i data-live-prog style="width:64%"></i></div>
-                  </div>
-                </div>
-                <div class="app-meta-strip" style="margin-top:14px">
-                  <div>Up next<b data-live-next>22:15 · Night Express</b></div>
-                  <div>Audio track<b data-live-audio>Dolby 5.1 · English</b></div>
-                  <div>Video stream<b data-live-quality>2160p · 50 fps</b></div>
-                </div>
-              </div>
-
-              <div class="app-multi" data-live-multi hidden>
-                <div class="kg-tile is-audio"><div class="kg-tile__top"><span>4K HDR</span><span>Audio on</span></div><div><b>Cinema One</b><small>Alpine Horizon</small></div></div>
-                <div class="kg-tile"><div class="kg-tile__top"><span>50 fps</span><span>Muted</span></div><div><b>Euro Sport</b><small>Champions Evening</small></div></div>
-                <div class="kg-tile"><div class="kg-tile__top"><span>4K</span><span>Muted</span></div><div><b>Wild Earth</b><small>Northern Fjords</small></div></div>
-                <div class="kg-tile"><div class="kg-tile__top"><span>HD</span><span>Muted</span></div><div><b>World News</b><small>Evening Headlines</small></div></div>
-              </div>
-            </div>
-
-            <!-- TV Guide view -->
-            <div class="app-view" data-app-view="guide" hidden>
-              <div class="app-epg-rows">
-                <div class="app-epg-row"><span class="app-epg-ch">Cinema One</span><div class="app-epg-slot is-now">Alpine Horizon<small>20:00 – 22:15 · Live now</small></div><div class="app-epg-slot">Night Express<small>22:15 – 00:05 · Record</small></div></div>
-                <div class="app-epg-row"><span class="app-epg-ch">Euro Sport</span><div class="app-epg-slot is-now">Champions Evening<small>20:45 – 22:45 · Live now</small></div><div class="app-epg-slot">Post-Match Analysis<small>22:45 – 23:30</small></div></div>
-                <div class="app-epg-row"><span class="app-epg-ch">Wild Earth</span><div class="app-epg-slot is-now">Northern Fjords<small>19:30 – 20:30 · Recording</small></div><div class="app-epg-slot">Ocean Deep<small>20:30 – 21:30</small></div></div>
-                <div class="app-epg-row"><span class="app-epg-ch">World News</span><div class="app-epg-slot is-now">Evening Headlines<small>20:00 – 21:00 · Live now</small></div><div class="app-epg-slot">Business Today<small>21:00 – 22:00</small></div></div>
-              </div>
-            </div>
-
-            <!-- Movies view -->
-            <div class="app-view" data-app-view="movies" hidden>
-              <div class="app-cards-row">
-                <div class="app-poster"><b>Alpine Horizon</b><small>2025 · 4K · 42 min left</small></div>
-                <div class="app-poster"><b>Harbour Lights</b><small>2024 · HD · Resume</small></div>
-                <div class="app-poster"><b>Winter Crossing</b><small>2026 · 4K · Subtitles</small></div>
-              </div>
-              <div class="app-meta-strip" style="margin-top:14px">
-                <div>Continue watching<b>3 films in progress</b></div>
-                <div>Audio &amp; captions<b>Saved per language</b></div>
-                <div>Library sync<b>Your playlists only</b></div>
-              </div>
-            </div>
-
-            <!-- Recordings view -->
-            <div class="app-view" data-app-view="recordings" hidden>
-              <div class="app-epg-rows">
-                <div class="app-epg-row"><span class="app-epg-ch">Recording</span><div class="app-epg-slot is-now">Northern Fjords · Wild Earth<small>41 min recorded · Saved locally</small></div><div class="app-epg-slot">Stop or watch live<small>Timeshift enabled</small></div></div>
-                <div class="app-epg-row"><span class="app-epg-ch">Scheduled</span><div class="app-epg-slot">Night Express · Cinema One<small>Tonight 22:15 – 00:05</small></div><div class="app-epg-slot">Ready on device<small>Auto-stop after credits</small></div></div>
-                <div class="app-epg-row"><span class="app-epg-ch">Saved</span><div class="app-epg-slot">Grand Prix Highlights<small>Yesterday · 52 min · 1080p</small></div><div class="app-epg-slot">Watched 18 min<small>Resume anytime offline</small></div></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Screen 4: Dealt scroll moment (word-highlight) -->
-  <section class="section statement" id="philosophy" data-moment="word-highlight" aria-label="Our approach">
-    <div class="wrap">
-      <p class="t-label" data-i18n="phil.label">One app, nothing held back</p>
-      <p class="mo-wh__text" data-i18n-html="phil.text">KinoGlow plays your own playlists with zero ads, zero tracking and zero locked tiers. Try every feature free for seven days, then keep <strong>the full app</strong>.</p>
-    </div>
-  </section>
-
-  <!-- Screen 5: Pricing (pricing-three) + international currency switcher -->
-  <section class="section bg-mist" id="pricing" aria-labelledby="pricing-h">
-    <div class="wrap">
-      <div class="pricing-bar">
-        <div class="section-head">
-          <h2 id="pricing-h" data-i18n="price.h2">Simple pricing</h2>
-          <p data-i18n="price.lead">Start with 7 days free and every feature open, no card required. After 7 days, pick a plan to keep watching. No locked tiers, no ads, no data collected.</p>
-        </div>
-        <div class="curr-tabs" role="tablist" aria-label="Currency">
-          <button class="curr-tab" type="button" role="tab" data-currency="USD" aria-selected="true">USD $</button>
-          <button class="curr-tab" type="button" role="tab" data-currency="EUR" aria-selected="false">EUR €</button>
-          <button class="curr-tab" type="button" role="tab" data-currency="GBP" aria-selected="false">GBP £</button>
-        </div>
-      </div>
-
-      <div class="grid" style="margin-top: var(--s-5)">
-        <article class="card card--plan span-4 m-nolift">
-          <h3 data-i18n="price.m.name">Monthly plan</h3>
-          <p class="muted" data-i18n="price.m.for">Pay month by month and cancel whenever you like.</p>
-          <div class="price"><span class="t-stat" data-price-usd="$2.49" data-price-eur="€2.49" data-price-gbp="£1.99">$2.49</span><span class="t-small muted" data-i18n="price.per.month">/ month</span></div>
-          <p class="t-small muted" data-i18n="price.trial">7-day free trial included</p>
-          <a class="btn btn--secondary" href="/support#download" data-i18n="price.m.cta">Choose Monthly</a>
-          <ul class="checks">
-            <li data-i18n="price.inc.1">Every feature included, no add-ons</li>
-            <li data-i18n="price.inc.2">Live TV, TV guide, movies and series</li>
-            <li data-i18n="price.inc.3">Multi-screen viewing and local recording</li>
-            <li data-i18n="price.inc.5">Zero ads and zero data collection</li>
-          </ul>
-        </article>
-
-        <article class="card card--plan is-featured span-4 m-nolift">
-          <div class="plan-head"><h3 data-i18n="price.y.name">Yearly plan</h3><span class="badge" data-i18n="price.popular">Most popular</span></div>
-          <p class="muted" data-i18n="price.y.for">Save 33% compared with monthly billing.</p>
-          <div class="price"><span class="t-stat" data-price-usd="$19.99" data-price-eur="€19.99" data-price-gbp="£17.99">$19.99</span><span class="t-small muted" data-i18n="price.per.year">/ year</span></div>
-          <p class="t-small muted" data-i18n="price.trial">7-day free trial included</p>
-          <a class="btn btn--primary" href="/support#download" data-i18n="price.y.cta">Choose Yearly</a>
-          <ul class="checks">
-            <li data-i18n="price.inc.1">Every feature included, no add-ons</li>
-            <li data-i18n="price.inc.2">Live TV, TV guide, movies and series</li>
-            <li data-i18n="price.inc.3">Multi-screen viewing and local recording</li>
-            <li data-i18n="price.inc.5">Zero ads and zero data collection</li>
-          </ul>
-        </article>
-
-        <article class="card card--plan span-4 m-nolift">
-          <h3 data-i18n="price.l.name">Lifetime plan</h3>
-          <p class="muted" data-i18n="price.l.for">Pay once and use KinoGlow with no renewals.</p>
-          <div class="price"><span class="t-stat" data-price-usd="$29.99" data-price-eur="€29.99" data-price-gbp="£24.99">$29.99</span><span class="t-small muted" data-i18n="price.once">once</span></div>
-          <p class="t-small muted" data-i18n="price.family">Family Sharing included</p>
-          <a class="btn btn--secondary" href="/support#download" data-i18n="price.l.cta">Choose Lifetime</a>
-          <ul class="checks">
-            <li data-i18n="price.inc.1">Every feature included, no add-ons</li>
-            <li data-i18n="price.inc.2">Live TV, TV guide, movies and series</li>
-            <li data-i18n="price.inc.6">Share with up to 5 family members</li>
-            <li data-i18n="price.inc.5">Zero ads and zero data collection</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="pricing-note">
-        <span data-i18n-html="price.platforms"><strong>Platforms:</strong> Launching on Mac first, with iPhone, iPad, Apple TV and Android TV coming next.</span>
-        <span class="platform-strip" data-visual>
-          <span data-i18n="price.taxes">Prices shown match standard regional store tiers.</span>
-          <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2.5" y="4" width="15" height="10" rx="1.8"/><path d="M7 17h6M10 14v3"/></svg>
-        </span>
-      </div>
-    </div>
-  </section>
-
-  <!-- Screen 6: Questions (open FAQ, no accordion) -->
-  <section class="section" id="questions" aria-labelledby="faq-h">
-    <div class="wrap grid">
-      <div class="span-5 stack-4">
-        <h2 id="faq-h" data-i18n="faq.h2">Questions</h2>
-        <p class="t-lead muted" data-i18n="faq.lead">Plain answers on the free trial, playlists, privacy and supported devices.</p>
-        <p><a class="link" href="/support" data-i18n="faq.support">Visit Support</a></p>
-        <div class="faq-card" data-visual>
-          <img src="assets/icon-128.png" alt="KinoGlow app icon" width="40" height="40" loading="lazy">
-          <div>
-            <b data-i18n="faq.card.t">Direct support, zero tracking</b>
-            <span data-i18n="faq.card.d">Email support@kinoglow.com for setup help.</span>
-          </div>
-        </div>
-      </div>
-      <div class="span-6 start-7 faq">
-        <div class="faq__item">
-          <h3 data-i18n="faq.q1">What happens after the 7-day free trial?</h3>
-          <p data-i18n="faq.a1">The full app is open for 7 days with no card and no locked tiers. After 7 days, pick Monthly, Yearly or Lifetime.</p>
-        </div>
-        <div class="faq__item">
-          <h3 data-i18n="faq.q2">Does the media player include channels or movies?</h3>
-          <p data-i18n="faq.a2">No. KinoGlow is a media player only and includes no channels, films, shows or playlists. Connect your own authorised lists.</p>
-        </div>
-        <div class="faq__item">
-          <h3 data-i18n="faq.q4">Does the player collect personal data or show ads?</h3>
-          <p data-i18n="faq.a4">No. There are no ads, no tracking and no accounts. Your playlists, logins and watch history stay on your device.</p>
-        </div>
-        <div class="faq__item">
-          <h3 data-i18n="faq.q5">Which platforms does the media player run on?</h3>
-          <p data-i18n="faq.a5">KinoGlow launches on Mac first, followed by iPhone, iPad, Apple TV and Android TV.</p>
-        </div>
-        <div class="faq__item">
-          <h3 data-i18n="faq.q6">Can I cancel a plan or share with 5 family members?</h3>
-          <p data-i18n="faq.a6">Yes. Cancel subscriptions anytime in store settings, and Lifetime includes Family Sharing for up to 5 people.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-</main>
-
-<!-- Screen 7: Dealt close-word + footer-statement on warm sand ground -->
-<footer class="footer closing footer--statement" id="contact" aria-labelledby="close-h">
-  <div class="wrap">
-    <div class="closing__cta close--word">
-      <div class="close-head">
         <div>
-          <h2 id="close-h" data-i18n="close.h2">Try KinoGlow free for 7 days</h2>
-          <p data-i18n="close.lead">Seven days with the complete app, no card required. Zero ads and zero tracking.</p>
+          <div class="hero-wordmark" aria-hidden="true"><span>Kino</span><span class="hero-wordmark-glow">Glow</span></div>
         </div>
-        <a class="btn btn--primary" href="#pricing" data-i18n="cta.primary">Start 7-day free trial</a>
+        <div class="hero-anim-2">
+          <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> <span data-i18n="hero.eyebrow">Built for Every Screen • Launching First on Mac</span></span>
+        </div>
+        <h1 class="hero-anim-3"><span data-i18n="hero.title_pre">Your media, illuminated with </span><span class="gradient-text" data-i18n="hero.title_grad">cinema clarity.</span></h1>
+        <p class="hero-sub hero-anim-4" data-i18n="hero.sub">
+          A fast, native media player crafted for your screens. Bring your own playlists, TV guides, Plex, Jellyfin, and local libraries together in one calm, private app.
+        </p>
+        <div class="hero-actions hero-anim-5">
+          <a class="btn btn-primary" href="#pricing">
+            <span data-i18n="hero.btn_primary">Coming Soon — Starting on Mac</span>
+          </a>
+          <a class="btn btn-secondary" href="#features">
+            <span data-i18n="hero.btn_secondary">Explore Features</span>
+          </a>
+        </div>
+        <p class="hero-meta hero-anim-5" data-i18n="hero.meta">7 days free with everything included • No ads, no data collected • Mac first, expanding to iPhone, iPad, Apple TV &amp; Android TV</p>
       </div>
-      <div class="close__word" aria-hidden="true">KinoGlow</div>
+    </section>
+
+    <!-- 3D Scroll-Opening MacBook Pro + Interactive KinoGlow App -->
+    <section class="macbook-stage" data-macbook-stage aria-label="Interactive KinoGlow MacBook Pro preview">
+      <div class="container macbook-sticky">
+        <div class="macbook-scene">
+          <div class="macbook-halo" aria-hidden="true"></div>
+
+          <div class="macbook-lid">
+            <div class="macbook-notch" aria-hidden="true"></div>
+            <div class="macbook-screen">
+              <!-- macOS Window Bar -->
+              <div class="app-topbar">
+                <div class="traffic-lights" aria-hidden="true">
+                  <span class="tl-red"></span>
+                  <span class="tl-yellow"></span>
+                  <span class="tl-green"></span>
+                </div>
+                <div class="app-topbar-right">
+                  <button class="app-mini-btn" type="button" data-quad-toggle data-i18n="app.quad">⊞ 2×2 Multi-Screen</button>
+                  <span class="mac-badge" data-theme-name>KinoGlow</span>
+                </div>
+              </div>
+
+              <!-- Interactive KinoGlow Interface -->
+              <div class="app-shell">
+                <aside class="app-sidebar" aria-label="Preview sections">
+                  <div class="sidebar-heading" data-i18n="app.watch">Watch</div>
+                  <button class="sidebar-tab active" type="button" data-app-tab="live"><span data-i18n="app.live">Live TV</span><span class="sidebar-pill">4K</span></button>
+                  <button class="sidebar-tab" type="button" data-app-tab="guide"><span data-i18n="app.guide">TV Guide</span></button>
+                  <button class="sidebar-tab" type="button" data-app-tab="movies"><span data-i18n="app.movies">Movies &amp; Shows</span></button>
+                  <button class="sidebar-tab" type="button" data-app-tab="recordings"><span data-i18n="app.recordings">Recordings</span></button>
+                  <div class="sidebar-heading" data-i18n="app.sources">Sources</div>
+                  <div class="sidebar-static" data-i18n="app.playlists">My Playlists</div>
+                  <div class="sidebar-static">Plex &amp; Jellyfin</div>
+                  <div class="sidebar-static" data-i18n="app.local">Local Folders</div>
+                </aside>
+
+                <div class="app-content">
+                  <!-- Panel 1: Live TV -->
+                  <div class="app-panel active" data-app-panel="live">
+                    <div class="cinema-canvas" data-cinema-canvas>
+                      <div class="single-stage">
+                        <div class="player-top">
+                          <span class="live-chip"><span class="live-dot"></span> <span data-i18n="app.live_chip">Live • Pause &amp; Rewind</span></span>
+                          <div class="codec-tags">
+                            <span class="codec-tag" data-ch-quality>4K HDR</span>
+                            <span class="codec-tag" data-i18n="app.surround">Surround Sound</span>
+                            <span class="codec-tag">AirPlay</span>
+                          </div>
+                        </div>
+                        <div class="player-info">
+                          <h3 data-ch-title>Alpine Horizon — Cinema 4K</h3>
+                          <p data-ch-desc>Fluid 4K HDR playback with instant channel switching, Skip Intro, and custom subtitles.</p>
+                          <div class="player-controls-row">
+                            <button class="play-toggle-btn" type="button" data-play-toggle aria-label="Pause preview">❚❚</button>
+                            <div class="progress-track"><div class="progress-fill" data-ch-progress></div></div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <!-- Interactive 2x2 Multi-Screen Quad Mode -->
+                      <div class="quad-grid" aria-label="Multi-Screen 2 by 2 view">
+                        <div class="quad-cell focused">
+                          <span class="live-chip" style="width:fit-content;"><span class="live-dot"></span> Audio Active</span>
+                          <div><div class="quad-cell-title">Cinema 4K</div><div class="quad-cell-sub">Alpine Horizon • 4K HDR</div></div>
+                        </div>
+                        <div class="quad-cell">
+                          <span class="live-chip" style="width:fit-content;"><span class="live-dot"></span> Live</span>
+                          <div><div class="quad-cell-title">Sports Live</div><div class="quad-cell-sub">Grand Prix Qualifying • 60 fps</div></div>
+                        </div>
+                        <div class="quad-cell">
+                          <span class="live-chip" style="width:fit-content;"><span class="live-dot"></span> Live</span>
+                          <div><div class="quad-cell-title">Nature HDR</div><div class="quad-cell-sub">Northern Lights • Dolby Audio</div></div>
+                        </div>
+                        <div class="quad-cell">
+                          <span class="live-chip" style="width:fit-content;"><span class="live-dot"></span> Live</span>
+                          <div><div class="quad-cell-title">World News</div><div class="quad-cell-sub">Evening Briefing • Live</div></div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="channel-switcher" role="group" aria-label="Switch demo channel">
+                      <button class="channel-pill active" type="button" data-channel-btn data-title="Alpine Horizon — Cinema 4K" data-desc="Fluid 4K HDR playback with instant channel switching, Skip Intro, and custom subtitles." data-quality="4K HDR" data-progress="62%">
+                        <span class="channel-pill-tag">Ch 1 • 4K</span>
+                        <span class="channel-pill-name">Cinema 4K</span>
+                        <span class="channel-pill-show">Alpine Horizon</span>
+                      </button>
+                      <button class="channel-pill" type="button" data-channel-btn data-title="Grand Prix Qualifying — Sports Live" data-desc="Ultra-smooth 60 fps live sports with 2-hour pause and instant rewind." data-quality="4K 60fps" data-progress="44%">
+                        <span class="channel-pill-tag">Ch 2 • Live</span>
+                        <span class="channel-pill-name">Sports Live</span>
+                        <span class="channel-pill-show">Grand Prix Qualifying</span>
+                      </button>
+                      <button class="channel-pill" type="button" data-channel-btn data-title="Northern Lights — Nature HDR" data-desc="Rich HDR contrast and surround sound passthrough to your living room receiver." data-quality="HDR10" data-progress="78%">
+                        <span class="channel-pill-tag">Ch 3 • HDR</span>
+                        <span class="channel-pill-name">Nature HDR</span>
+                        <span class="channel-pill-show">Northern Lights</span>
+                      </button>
+                      <button class="channel-pill" type="button" data-channel-btn data-title="Evening Briefing — World News" data-desc="Keep live news floating in Picture-in-Picture while you multitask." data-quality="Full HD" data-progress="31%">
+                        <span class="channel-pill-tag">Ch 4 • HD</span>
+                        <span class="channel-pill-name">World News</span>
+                        <span class="channel-pill-show">Evening Briefing</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Panel 2: TV Guide -->
+                  <div class="app-panel" data-app-panel="guide">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <strong style="font-size:0.95rem;" data-i18n="app.guide_title">Tonight's TV Guide</strong>
+                      <span style="font-size:0.74rem;color:var(--ink-muted);" data-i18n="app.guide_hint">Click any program to watch</span>
+                    </div>
+                    <div class="guide-grid">
+                      <div class="guide-row">
+                        <div class="guide-ch">Cinema 4K</div>
+                        <button class="guide-slot live-now" type="button" data-play-item="Alpine Horizon — Cinema 4K" data-play-sub="Now playing • Live with Catch-Up available" data-play-quality="4K HDR">
+                          <span class="guide-slot-time">NOW • 20:00 – 21:45</span>
+                          <span class="guide-slot-title">Alpine Horizon</span>
+                        </button>
+                        <button class="guide-slot" type="button" data-play-item="Midnight Express — Reminder Set" data-play-sub="Starts at 21:45 • Tap to schedule recording" data-play-quality="4K HDR">
+                          <span class="guide-slot-time">UP NEXT • 21:45 – 23:30</span>
+                          <span class="guide-slot-title">Midnight Express</span>
+                        </button>
+                      </div>
+                      <div class="guide-row">
+                        <div class="guide-ch">Sports Live</div>
+                        <button class="guide-slot live-now" type="button" data-play-item="Grand Prix Qualifying — Sports Live" data-play-sub="Live in 60 fps • Rewind up to 2 hours" data-play-quality="4K 60fps">
+                          <span class="guide-slot-time">NOW • 19:30 – 21:00</span>
+                          <span class="guide-slot-title">Grand Prix Qualifying</span>
+                        </button>
+                        <button class="guide-slot" type="button" data-play-item="Post-Race Analysis — Sports Live" data-play-sub="Starts at 21:00 • Series recording ready" data-play-quality="4K 60fps">
+                          <span class="guide-slot-time">UP NEXT • 21:00 – 22:00</span>
+                          <span class="guide-slot-title">Post-Race Analysis</span>
+                        </button>
+                      </div>
+                      <div class="guide-row">
+                        <div class="guide-ch">Nature HDR</div>
+                        <button class="guide-slot live-now" type="button" data-play-item="Northern Lights — Nature HDR" data-play-sub="Now playing in HDR with surround sound" data-play-quality="HDR10">
+                          <span class="guide-slot-time">NOW • 20:15 – 21:15</span>
+                          <span class="guide-slot-title">Northern Lights</span>
+                        </button>
+                        <button class="guide-slot" type="button" data-play-item="Deep Pacific — Nature HDR" data-play-sub="Starts at 21:15 • Catch-Up enabled" data-play-quality="HDR10">
+                          <span class="guide-slot-time">UP NEXT • 21:15 – 22:30</span>
+                          <span class="guide-slot-title">Deep Pacific</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Panel 3: Movies & Shows -->
+                  <div class="app-panel" data-app-panel="movies">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <strong style="font-size:0.95rem;" data-i18n="app.movies_title">Continue Watching</strong>
+                      <span style="font-size:0.74rem;color:var(--ink-muted);" data-i18n="app.movies_hint">Click a title to preview playback</span>
+                    </div>
+                    <div class="poster-grid">
+                      <button class="poster-card" type="button" style="background:linear-gradient(150deg, rgba(255,178,56,0.34), rgba(14,12,22,0.94));" data-play-item="Solstice — Episode 4" data-play-sub="Resuming at 24:18 • Skip Intro &amp; Next Episode ready" data-play-quality="4K HDR">
+                        <span class="poster-meta">CONTINUE • S1 E4</span>
+                        <span class="poster-title">Solstice</span>
+                        <span class="poster-sub">Sci-Fi Drama • 4K HDR</span>
+                      </button>
+                      <button class="poster-card" type="button" style="background:linear-gradient(150deg, rgba(255,94,126,0.34), rgba(14,12,22,0.94));" data-play-item="Velvet Dusk" data-play-sub="From your Plex library • Subtitles synced" data-play-quality="4K Dolby">
+                        <span class="poster-meta">PLEX LIBRARY</span>
+                        <span class="poster-title">Velvet Dusk</span>
+                        <span class="poster-sub">Feature Film • 2h 08m</span>
+                      </button>
+                      <button class="poster-card" type="button" style="background:linear-gradient(150deg, rgba(139,92,246,0.38), rgba(14,12,22,0.94));" data-play-item="Beyond the Peaks" data-play-sub="From your local Mac folder • Instant playback" data-play-quality="4K HDR">
+                        <span class="poster-meta">LOCAL FOLDER</span>
+                        <span class="poster-title">Beyond the Peaks</span>
+                        <span class="poster-sub">Documentary • 54m</span>
+                      </button>
+                    </div>
+                  </div>
+
+                  <!-- Panel 4: Recordings -->
+                  <div class="app-panel" data-app-panel="recordings">
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <strong style="font-size:0.95rem;" data-i18n="app.rec_title">Saved &amp; Scheduled Recordings</strong>
+                      <span style="font-size:0.74rem;color:var(--ink-muted);">Local Library</span>
+                    </div>
+                    <div class="rec-list">
+                      <div class="rec-row">
+                        <div>
+                          <div class="rec-title">Grand Prix Weekend</div>
+                          <div class="rec-sub">Sports Live • Automatic Series Recording</div>
+                        </div>
+                        <span class="rec-badge">Series Rule</span>
+                      </div>
+                      <div class="rec-row">
+                        <div>
+                          <div class="rec-title">Northern Lights — Full Broadcast</div>
+                          <div class="rec-sub">Nature HDR • Recorded Today • 58 min</div>
+                        </div>
+                        <button class="app-mini-btn active" type="button" data-play-item="Northern Lights — Recorded" data-play-sub="Playing from your local Recordings folder" data-play-quality="HDR10">▶ Play</button>
+                      </div>
+                      <div class="rec-row">
+                        <div>
+                          <div class="rec-title">Midnight Express</div>
+                          <div class="rec-sub">Cinema 4K • Scheduled Tonight at 21:45</div>
+                        </div>
+                        <span class="rec-badge">Scheduled</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="macbook-hinge" aria-hidden="true"></div>
+          <div class="macbook-base" aria-hidden="true"></div>
+          <div class="macbook-shadow" aria-hidden="true"></div>
+        </div>
+
+        <button class="scroll-hint" type="button" data-open-now>↓ Scroll to open MacBook</button>
+
+        <!-- Theme Switcher -->
+        <div class="theme-picker" role="group" aria-label="Preview KinoGlow themes">
+          <span class="theme-picker-label" data-i18n="app.theme_label">Try a theme:</span>
+          <button class="theme-dot-btn active" type="button" data-theme-btn data-label="KinoGlow" data-c1="#FFB238" data-c2="#FF5E7E">
+            <span class="theme-swatch" style="background:linear-gradient(135deg,#FFB238,#FF5E7E)"></span>KinoGlow
+          </button>
+          <button class="theme-dot-btn" type="button" data-theme-btn data-label="Obsidian Aurora" data-c1="#22D3EE" data-c2="#7C3AED">
+            <span class="theme-swatch" style="background:linear-gradient(135deg,#22D3EE,#7C3AED)"></span>Obsidian Aurora
+          </button>
+          <button class="theme-dot-btn" type="button" data-theme-btn data-label="Crimson Velvet" data-c1="#E11D48" data-c2="#9F1239">
+            <span class="theme-swatch" style="background:linear-gradient(135deg,#E11D48,#9F1239)"></span>Crimson Velvet
+          </button>
+          <button class="theme-dot-btn" type="button" data-theme-btn data-label="Cobalt Prism" data-c1="#3B82F6" data-c2="#38BDF8">
+            <span class="theme-swatch" style="background:linear-gradient(135deg,#3B82F6,#38BDF8)"></span>Cobalt Prism
+          </button>
+          <button class="theme-dot-btn" type="button" data-theme-btn data-label="Emerald Pulse" data-c1="#10B981" data-c2="#06B6D4">
+            <span class="theme-swatch" style="background:linear-gradient(135deg,#10B981,#06B6D4)"></span>Emerald Pulse
+          </button>
+          <button class="theme-dot-btn" type="button" data-theme-btn data-label="Amethyst Mist" data-c1="#A855F7" data-c2="#6366F1">
+            <span class="theme-swatch" style="background:linear-gradient(135deg,#A855F7,#6366F1)"></span>Amethyst Mist
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker" data-i18n="feat.kicker">Designed for Cinema</div>
+          <h2 data-i18n="feat.title">Everything you love to watch. Nothing in your way.</h2>
+          <p data-i18n="feat.sub">Built natively from the ground up — fast, whisper-quiet, and effortless from the moment you press play.</p>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card spotlight-card reveal span-2" style="--delay:40ms">
+            <div class="card-icon" aria-hidden="true">▶</div>
+            <h3 data-i18n="feat.c1.title">Effortless 4K HDR Playback</h3>
+            <p data-i18n="feat.c1.body">Smooth, cool, and ultra-responsive playback across your devices. Watch up to four live channels at once with Multi-Screen or keep a show floating in Picture-in-Picture.</p>
+            <div class="pill-list">
+              <span class="pill">4K HDR</span>
+              <span class="pill" data-i18n="feat.c1.p2">Multi-Screen (Up to 4)</span>
+              <span class="pill" data-i18n="feat.c1.p3">Picture-in-Picture</span>
+              <span class="pill" data-i18n="feat.c1.p4">Instant Channel Switching</span>
+            </div>
+          </article>
+
+          <article class="bento-card spotlight-card reveal" style="--delay:120ms">
+            <div class="card-icon" aria-hidden="true">▤</div>
+            <h3 data-i18n="feat.c2.title">TV Guide &amp; Recordings</h3>
+            <p data-i18n="feat.c2.body">See what's on at a glance with smart guide matching. Pause and rewind live TV up to 2 hours, replay missed programs, or schedule automatic series recordings.</p>
+          </article>
+
+          <article class="bento-card spotlight-card reveal" style="--delay:80ms">
+            <div class="card-icon" aria-hidden="true">◎</div>
+            <h3 data-i18n="feat.c3.title">All Your Sources, One Place</h3>
+            <p data-i18n="feat.c3.body">Connect M3U and Xtream playlists, Plex, Jellyfin, or local and network folders in seconds — or scan a QR code with your phone to skip typing long links.</p>
+          </article>
+
+          <article class="bento-card spotlight-card reveal" style="--delay:150ms">
+            <div class="card-icon" aria-hidden="true">♪</div>
+            <h3 data-i18n="feat.c4.title">Big-Screen Casting &amp; Sound</h3>
+            <p data-i18n="feat.c4.body">Stream to your TV with AirPlay or Chromecast. Fine-tune audio sync, turn on Night Mode for late-night viewing, or send surround sound straight to your receiver.</p>
+          </article>
+
+          <article class="bento-card spotlight-card reveal" style="--delay:220ms">
+            <div class="card-icon" aria-hidden="true">✦</div>
+            <h3 data-i18n="feat.c5.title">Profiles for the Whole Home</h3>
+            <p data-i18n="feat.c5.body">Everyone gets their own favorites, watch progress, color theme, and language — with PIN-protected Kids mode, instant global search, and optional private cloud sync.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Privacy -->
+    <section class="section" id="privacy">
+      <div class="container">
+        <div class="privacy-banner spotlight-card reveal">
+          <div>
+            <div class="section-kicker" data-i18n="priv.kicker">Private by Design</div>
+            <h2 data-i18n="priv.title">No ads. No trackers. No accounts required.</h2>
+            <p data-i18n="priv.body">KinoGlow doesn't run central servers or collect any data. Your playlists, history, and passwords stay strictly yours.</p>
+            <a class="btn btn-secondary" href="/privacy" data-i18n="priv.btn">Read Privacy Policy →</a>
+          </div>
+          <ul class="check-list">
+            <li>
+              <span class="check-badge" aria-hidden="true">✓</span>
+              <span data-i18n="priv.b1">Encrypted On-Device Storage: Playlist passwords and keys stay encrypted directly in your device's secure keychain.</span>
+            </li>
+            <li>
+              <span class="check-badge" aria-hidden="true">✓</span>
+              <span data-i18n="priv.b2">Private Cloud Sync: Optionally sync profiles, favorites, and progress privately across your devices — passwords are never uploaded.</span>
+            </li>
+            <li>
+              <span class="check-badge" aria-hidden="true">✓</span>
+              <span data-i18n="priv.b3">Direct Connections Only: Your device connects straight to your own media servers, with nothing in between.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker" data-i18n="price.kicker">All or Nothing. Zero Catches.</div>
+          <h2 data-i18n="price.title">Try the full app free for 7 days.</h2>
+          <p data-i18n="price.sub">No tiers, no locked features, no upsells, no ads, and no data collected. Use everything free for 7 days — after that, choose how you'd like to keep using KinoGlow.</p>
+        </div>
+
+        <div class="currency-bar reveal" style="--delay:60ms">
+          <div class="currency-switch" role="group" aria-label="Display currency">
+            <button class="currency-btn active" type="button" data-currency-btn="USD">$ USD</button>
+            <button class="currency-btn" type="button" data-currency-btn="EUR">€ EUR</button>
+            <button class="currency-btn" type="button" data-currency-btn="GBP">£ GBP</button>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-card spotlight-card reveal" style="--delay:60ms">
+            <h3 data-i18n="price.m.title">Monthly</h3>
+            <div class="price-amount"><strong data-price-key="monthly">$2.49</strong> <span data-i18n="price.m.unit">/ month</span></div>
+            <p class="price-desc" data-i18n="price.m.desc">Full access to the complete app. Cancel anytime in your store settings.</p>
+            <ul class="price-features">
+              <li data-i18n="price.f1">The entire app — no locked features or tiers</li>
+              <li data-i18n="price.f2">Zero ads, zero tracking, zero fine print</li>
+              <li data-i18n="price.f3">All updates included</li>
+              <li data-i18n="price.f4">Cancel anytime via your app store account</li>
+            </ul>
+          </article>
+
+          <article class="price-card featured spotlight-card reveal" style="--delay:140ms">
+            <span class="price-tag" data-i18n="price.l.badge">One-Time Purchase</span>
+            <h3 data-i18n="price.l.title">Lifetime</h3>
+            <div class="price-amount"><strong data-price-key="lifetime">$29.99</strong> <span data-i18n="price.l.unit">once</span></div>
+            <p class="price-desc" data-i18n="price.l.desc">Pay once and keep full access forever — with Family Sharing supported where available.</p>
+            <ul class="price-features">
+              <li data-i18n="price.f1">The entire app — no locked features or tiers</li>
+              <li data-i18n="price.f2">Zero ads, zero tracking, zero fine print</li>
+              <li data-i18n="price.fl3">Family Sharing included where supported</li>
+              <li data-i18n="price.fl4">Pay once — no recurring subscription</li>
+            </ul>
+          </article>
+
+          <article class="price-card spotlight-card reveal" style="--delay:220ms">
+            <h3 data-i18n="price.y.title">Yearly</h3>
+            <div class="price-amount"><strong data-price-key="yearly">$19.99</strong> <span data-i18n="price.y.unit">/ year</span></div>
+            <p class="price-desc" data-i18n="price.y.desc">Full access to the complete app and save over 30% compared to monthly.</p>
+            <ul class="price-features">
+              <li data-i18n="price.f1">The entire app — no locked features or tiers</li>
+              <li data-i18n="price.f2">Zero ads, zero tracking, zero fine print</li>
+              <li data-i18n="price.f3">All updates included</li>
+              <li data-i18n="price.f4">Cancel anytime via your app store account</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="trial-note reveal" data-i18n="price.note">Exact pricing in your local currency is shown automatically in your device's App Store.</p>
+      </div>
+    </section>
+
+    <!-- Roadmap -->
+    <section class="section" aria-label="Platform roadmap">
+      <div class="container">
+        <div class="section-header reveal">
+          <div class="section-kicker" data-i18n="road.kicker">Platforms</div>
+          <h2 data-i18n="road.title">Starting on Mac. Built for every screen.</h2>
+          <p data-i18n="road.sub">We're launching on macOS first, then bringing the same calm, native cinema experience to all your devices.</p>
+        </div>
+
+        <div class="roadmap-grid">
+          <div class="roadmap-item current spotlight-card reveal" style="--delay:40ms">
+            <span class="roadmap-status" data-i18n="road.s1">Launching First</span>
+            <h3>Mac</h3>
+            <p data-i18n="road.d1">Native macOS app designed for Apple Silicon.</p>
+          </div>
+          <div class="roadmap-item spotlight-card reveal" style="--delay:110ms">
+            <span class="roadmap-status" data-i18n="road.s2">Next Up</span>
+            <h3>iPhone &amp; iPad</h3>
+            <p data-i18n="road.d2">Seamless watching on the go with private sync for your profiles and progress.</p>
+          </div>
+          <div class="roadmap-item spotlight-card reveal" style="--delay:180ms">
+            <span class="roadmap-status" data-i18n="road.s3">Planned</span>
+            <h3>Apple TV</h3>
+            <p data-i18n="road.d3">Big-screen cinema built for the living room and remote control.</p>
+          </div>
+          <div class="roadmap-item spotlight-card reveal" style="--delay:250ms">
+            <span class="roadmap-status" data-i18n="road.s3">Planned</span>
+            <h3>Android &amp; Google TV</h3>
+            <p data-i18n="road.d4">Bringing KinoGlow's clean viewing experience to smart TVs.</p>
+          </div>
+        </div>
+
+        <div class="disclaimer reveal" data-i18n="disclaimer">
+          Important Notice: KinoGlow is a media player only. KinoGlow does not provide, sell, endorse, or include any TV channels, movies, shows, or playlists. You must connect your own legally obtained media sources.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:var(--ink);">KinoGlow</strong> — <span data-i18n="footer.tag">Cinema Media &amp; Live TV</span><br>
+        <span data-i18n="footer.copy">© 2026 KinoGlow. All rights reserved.</span>
+      </div>
+      <div class="footer-links">
+        <a href="/support" data-i18n="nav.support">Support</a>
+        <a href="/privacy" data-i18n="nav.privacy">Privacy Policy</a>
+        <a href="/security" data-i18n="nav.security">Security</a>
+        <a href="/press" data-i18n="nav.press">Press Kit</a>
+        <a href="mailto:support@kinoglow.com">support@kinoglow.com</a>
+      </div>
     </div>
+  </footer>
 
-    <div class="closing__links">
-      <div class="grid">
-        <div class="span-4 stack-4">
-          <p class="footer__lede" data-i18n="footer.lede">A clean media player for live TV, movies and series from your own playlists.</p>
-        </div>
-        <div class="span-2 start-7 footer__col">
-          <h4 data-i18n="footer.col.product">Product</h4>
-          <ul>
-            <li><a href="#features" data-i18n="nav.features">Features</a></li>
-            <li><a href="#player" data-i18n="nav.player">Player</a></li>
-            <li><a href="#pricing" data-i18n="nav.pricing">Pricing</a></li>
-            <li><a href="#questions" data-i18n="nav.questions">Questions</a></li>
-          </ul>
-        </div>
-        <div class="span-2 footer__col">
-          <h4 data-i18n="footer.col.company">Company</h4>
-          <ul>
-            <li><a href="/support" data-i18n="nav.support">Support</a></li>
-            <li><a href="/press" data-i18n="footer.press">Press kit</a></li>
-            <li><a href="mailto:support@kinoglow.com">support@kinoglow.com</a></li>
-          </ul>
-        </div>
-        <div class="span-2 footer__col">
-          <h4 data-i18n="footer.col.legal">Legal</h4>
-          <ul>
-            <li><a href="/privacy" data-i18n="footer.privacy">Privacy</a></li>
-            <li><a href="/security" data-i18n="footer.security">Security</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer__legal">
-        <span>&copy; 2026 KinoGlow</span>
-        <span data-i18n="footer.disclaimer">KinoGlow is a media player only and does not provide, sell or include any TV channels, movies, shows or playlists.</span>
-      </div>
-    </div>
-  </div>
-</footer>
-
-<nav class="actionbar" aria-label="Quick actions">
-  <a class="btn btn--secondary" href="#pricing" data-i18n="nav.pricing">Pricing</a>
-  <a class="btn btn--primary" href="#pricing" data-i18n="cta.primary">Start 7-day free trial</a>
-</nav>
-
-<script src="assets/i18n.js"></script>
-<script src="assets/kinoglow.js"></script>
-<script type="module" src="assets/system.js"></script>
-<script type="module" src="assets/motion/motion.js"></script>
-<script type="module" src="assets/layout/layout.js"></script>
+  <script src="/assets/i18n.js?v=7" defer></script>
+  <script src="/assets/main.js?v=7" defer></script>
 </body>
 </html>
