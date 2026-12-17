@@ -394,7 +394,7 @@
   const currencyBtns = document.querySelectorAll("[data-currency-btn]");
   const priceEls = document.querySelectorAll("[data-price-key]");
   const CURRENCIES = {
-    USD: { monthly: "$2.49", yearly: "$19.99", lifetime: "$29.99" },
+    USD: { monthly: "$1.99", yearly: "$17.99", lifetime: "$24.99" },
     EUR: { monthly: "€2.49", yearly: "€19.99", lifetime: "€29.99" },
     GBP: { monthly: "£1.99", yearly: "£17.99", lifetime: "£24.99" },
   };
