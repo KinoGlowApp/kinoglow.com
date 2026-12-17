@@ -302,9 +302,13 @@
     let isDraggingSlider = false;
 
     if (themeStopsEl) {
-      themeStopsEl.innerHTML = THEMES.map(
-        (_, i) => `<span class="theme-slider-stop${i === 0 ? " active" : ""}" data-stop-idx="${i}"></span>`
-      ).join("");
+      const stopNodes = THEMES.map((_, i) => {
+        const stop = document.createElement("span");
+        stop.className = i === 0 ? "theme-slider-stop active" : "theme-slider-stop";
+        stop.dataset.stopIdx = String(i);
+        return stop;
+      });
+      themeStopsEl.replaceChildren(...stopNodes);
     }
     const stopDots = themeStopsEl ? themeStopsEl.querySelectorAll("[data-stop-idx]") : [];
 
